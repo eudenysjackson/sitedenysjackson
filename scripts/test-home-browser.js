@@ -97,7 +97,7 @@ async function main() {
         const photo = page.locator('[data-photo]').first();
         // The strip moves on its own and pauses under the pointer or keyboard focus.
         await photo.focus();
-        assert.equal(await page.locator('.review-marquee-track').evaluate(node => getComputedStyle(node).animationPlayState), 'paused');
+        assert.equal(await photo.evaluate(node => getComputedStyle(node.closest('.review-marquee-track')).animationPlayState), 'paused');
         await photo.click();
         assert(await page.locator('#lightbox').evaluate(node => node.open));
         await page.keyboard.press('Escape');

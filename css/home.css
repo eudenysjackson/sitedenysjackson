@@ -100,7 +100,19 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .review-marquee-photo { flex: none; width: 260px; aspect-ratio: 4 / 5; padding: 0; border: 1px solid rgba(255,255,255,.6); border-radius: 1rem; overflow: hidden; background: #1a1040; box-shadow: 0 10px 30px rgba(31,41,55,.12); cursor: zoom-in; }
 .review-marquee-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .review-marquee-photo:hover img { transform: scale(1.05); }
+.review-marquee-ig { position: relative; display: block; cursor: pointer; }
 @keyframes review-marquee { to { transform: translateX(calc(-50% - .625rem)); } }
+/* Second photo row runs the other way; rows sit close together. */
+.review-marquee-reverse .review-marquee-track { animation-direction: reverse; animation-duration: 80s; }
+.review-marquee + .review-marquee { margin-top: .25rem; }
+/* Videos glide like the photos (wider 16:9 cards, slower). */
+.review-marquee-videos .review-marquee-track { animation-duration: 110s; }
+.review-marquee-videos .review-video { flex: none; width: 360px; }
+
+/* ===== O show: informações rápidas e cards ===== */
+.review-facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+.review-fact { padding: .45rem .95rem; border-radius: 999px; background: rgba(67,56,202,.1); color: #4338ca; font-size: .8rem; font-weight: 700; }
+.review-show-card .section-label { display: block; }
 
 /* ===== Sobre: formação ===== */
 .review-training-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
@@ -179,6 +191,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4338ca; outline-offs
     .review-carousel-btn { display: none; }
     .review-marquee-photo { width: 200px; }
     .review-marquee-track { animation-duration: 55s; }
+    .review-marquee-reverse .review-marquee-track { animation-duration: 62s; }
+    .review-marquee-videos .review-video { width: 280px; }
+    .review-marquee-videos .review-marquee-track { animation-duration: 90s; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

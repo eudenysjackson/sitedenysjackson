@@ -574,6 +574,96 @@
       "pt": "Workshop online",
       "en": "Online workshop",
       "es": "Taller en línea"
+    },
+    "show_intro": {
+      "pt": "Na Ponta dos Pés é um espetáculo tributo a Michael Jackson criado por fãs e para fãs. Coreografias, figurinos, corpo de ballet, projeções, vídeos sincronizados e efeitos cênicos revisitam diferentes momentos da carreira do Rei do Pop. Com produção independente e linguagem adaptável a diferentes palcos, o projeto recria a atmosfera das grandes performances sem abrir mão de pesquisa, releitura e identidade própria.",
+      "en": "Na Ponta dos Pés is a Michael Jackson tribute show created by fans, for fans. Choreography, costumes, ballet dancers, projections, synchronized video and stage effects revisit different moments of the King of Pop’s career. Independently produced and adaptable to different stages, the project recreates the atmosphere of his great performances while keeping room for research, reinterpretation and its own identity.",
+      "es": "Na Ponta dos Pés es un espectáculo tributo a Michael Jackson creado por fans y para fans. Coreografías, vestuario, cuerpo de ballet, proyecciones, videos sincronizados y efectos escénicos recorren distintos momentos de la carrera del Rey del Pop. Con producción independiente y un lenguaje adaptable a distintos escenarios, el proyecto recrea la atmósfera de sus grandes actuaciones sin renunciar a la investigación, la relectura y la identidad propia."
+    },
+    "fact_duration": {
+      "pt": "Aproximadamente 90 minutos",
+      "en": "About 90 minutes",
+      "es": "Aproximadamente 90 minutos"
+    },
+    "fact_rating": {
+      "pt": "Classificação livre",
+      "en": "All ages",
+      "es": "Apto para todo público"
+    },
+    "fact_format": {
+      "pt": "Fonogramas e dublagem interpretativa",
+      "en": "Recorded tracks and interpretive lip-sync",
+      "es": "Fonogramas y doblaje interpretativo"
+    },
+    "fact_venues": {
+      "pt": "Teatros, arenas e festivais",
+      "en": "Theaters, arenas and festivals",
+      "es": "Teatros, arenas y festivales"
+    },
+    "card_bad_label": {
+      "pt": "Montagem 2026",
+      "en": "2026 production",
+      "es": "Montaje 2026"
+    },
+    "card_bad_title": {
+      "pt": "A era Bad",
+      "en": "The Bad era",
+      "es": "La era Bad"
+    },
+    "card_bad_body": {
+      "pt": "Repertório, figurinos e linguagem visual inspirados no fim dos anos 1980 e início dos anos 1990, com uma estética mais urbana, sombria e marcada pelo rock. A montagem incorpora referências da Bad World Tour e de trabalhos do período, como Captain EO e Speed Demon, e levou ao palco “We Are Here to Change the World”, do filme Captain EO.",
+      "en": "Repertoire, costumes and visual language inspired by the late 1980s and early 1990s, with a more urban, darker, rock-driven aesthetic. The production draws on the Bad World Tour and work from that period, such as Captain EO and Speed Demon, and brought “We Are Here to Change the World”, from the film Captain EO, to the stage.",
+      "es": "Repertorio, vestuario y lenguaje visual inspirados en finales de los años 1980 e inicios de los 1990, con una estética más urbana, oscura y marcada por el rock. El montaje incorpora referencias de la Bad World Tour y de trabajos de la época, como Captain EO y Speed Demon, y llevó al escenario “We Are Here to Change the World”, de la película Captain EO."
+    },
+    "card_dangerous_label": {
+      "pt": "Montagem anterior",
+      "en": "Previous production",
+      "es": "Montaje anterior"
+    },
+    "card_dangerous_title": {
+      "pt": "A era Dangerous",
+      "en": "The Dangerous era",
+      "es": "La era Dangerous"
+    },
+    "card_dangerous_body": {
+      "pt": "A montagem Dangerous revisitou a turnê de 1992 com números como Jam e Dangerous e quebrou o protocolo da turnê para incluir “They Don’t Care About Us”, um hino de resistência que pulsa no coração dos fãs. Bad e Dangerous podem alternar conforme a casa e as dimensões do palco.",
+      "en": "The Dangerous production revisited the 1992 tour with numbers such as Jam and Dangerous, and broke the tour’s set list to include “They Don’t Care About Us”, an anthem of resistance close to fans’ hearts. Bad and Dangerous can alternate depending on the venue and stage size.",
+      "es": "El montaje Dangerous revivió la gira de 1992 con números como Jam y Dangerous, y rompió el protocolo de la gira para incluir “They Don’t Care About Us”, un himno de resistencia que late en el corazón de los fans. Bad y Dangerous pueden alternarse según la sala y las dimensiones del escenario."
+    },
+    "card_effects_label": {
+      "pt": "No palco",
+      "en": "On stage",
+      "es": "En el escenario"
+    },
+    "card_effects_title": {
+      "pt": "Efeitos cênicos",
+      "en": "Stage effects",
+      "es": "Efectos escénicos"
+    },
+    "card_effects_body": {
+      "pt": "A sombra chinesa gigante de “Smooth Criminal” e o efeito de inclinação conhecido como The Lean recriam momentos das turnês originais e ainda surpreendem quem assiste de perto. Vídeos sincronizados e projeções ajudam a construir a narrativa de cada número.",
+      "en": "The giant shadow play in “Smooth Criminal” and the anti-gravity tilt known as The Lean recreate moments from the original tours and still surprise those watching up close. Synchronized video and projections help build the story of each number.",
+      "es": "La sombra chinesca gigante de “Smooth Criminal” y el efecto de inclinación conocido como The Lean recrean momentos de las giras originales y aún sorprenden a quien mira de cerca. Videos sincronizados y proyecciones ayudan a construir la narrativa de cada número."
+    },
+    "card_classics_label": {
+      "pt": "Repertório",
+      "en": "Repertoire",
+      "es": "Repertorio"
+    },
+    "card_classics_title": {
+      "pt": "Clássicos e novidades",
+      "en": "Classics and surprises",
+      "es": "Clásicos y novedades"
+    },
+    "card_classics_body": {
+      "pt": "Os passos e figurinos que marcaram época ganham vida no palco, de Billie Jean, Thriller e Beat It ao moonwalk e à parada na ponta dos pés que batiza o show. O espetáculo também tira do papel o que ficou só nos ensaios e transforma músicas como “Remember the Time” em uma performance completa.",
+      "en": "The moves and costumes that defined an era come alive on stage, from Billie Jean, Thriller and Beat It to the moonwalk and the toe stand that gives the show its name. The show also brings to life numbers that never left rehearsal, turning songs like “Remember the Time” into a full performance.",
+      "es": "Los pasos y el vestuario que marcaron época cobran vida en el escenario, de Billie Jean, Thriller y Beat It al moonwalk y la parada en la punta de los pies que da nombre al show. El espectáculo también hace realidad lo que quedó solo en los ensayos y convierte canciones como “Remember the Time” en una actuación completa."
+    },
+    "videos_hint": {
+      "pt": "Clique em um vídeo para assistir.",
+      "en": "Click a video to watch.",
+      "es": "Haz clic en un video para verlo."
     }
   },
   "materials": {

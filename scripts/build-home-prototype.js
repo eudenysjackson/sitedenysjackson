@@ -14,11 +14,31 @@ const ROUTES = [
     ['na-midia.html', 'nav_media'], ['contato.html', 'nav_contact']
 ];
 const FORM_ACTION = 'https://formspree.io/f/xwvwgzjp';
-// Stage videos published on Denys Jackson's own YouTube channel.
+// Stage videos from the "Na Ponta dos Pés" series on Denys's YouTube channel (@DenysJacksonn).
 const STAGE_VIDEOS = [
-    ['snguq71uAmo', 'Jam'], ['uNfDsWxDfVc', 'Smooth Criminal'],
-    ['2cI6ZoNTxPA', "They Don't Care About Us"], ['Jbhx3hliuDM', 'Remember the Time']
+    ['EdJmy1GW2JU', 'Dangerous'], ['sNOG6Jkn9KY', 'Medley Off the Wall'], ['Jbhx3hliuDM', 'Remember the Time'],
+    ['rUvqs14QX-g', 'Thriller'], ['qXv_edkh_g4', 'Beat It'], ['j4Dx8fnKdHg', 'The Way You Make Me Feel'],
+    ['vZAFp6L-mfQ', 'Medley J5'], ['uNfDsWxDfVc', 'Smooth Criminal'], ['9xXlivpEFoo', 'Human Nature'],
+    ['kYhQniqYlq4', "Wanna Be Startin' Somethin'"], ['KyDC9yynAgg', 'In the Closet'],
+    ['2cI6ZoNTxPA', "They Don't Care About Us"], ['snguq71uAmo', 'Jam']
 ];
+// Stage/show videos on Denys's Instagram (titles from his own captions). Poster: the post's own
+// cover saved at images/instagram/<code>.jpg; until then a gallery photo (index) stands in.
+const INSTAGRAM_POSTS = [
+    ['DcrbZThlsST', 'Dangerous', 1],
+    ['DcejesDRNCH', 'Evento privado na Barra da Tijuca', 3],
+    ['DcG_7xqp8QZ', 'We Are Here to Change the World', 5],
+    ['Dbs_H8dx9sH', 'Thriller — versão Bad Tour', 7],
+    ['DbMKCjphp2T', 'Músicas novas na Bad Tour', 11],
+    ['DbMJ85TRRFh', 'Human Nature', 4],
+    ['DbA5Dd0REL_', 'Another Part of Me', 6],
+    ['DbdNtfwxP0X', 'Surpresa no Teatro Mário Lago', 8],
+    ['Dbk96wKI-Y2', 'Moonwalk com Clarisse Louback', 9],
+    ['Da0ceC_xfKV', 'Bad Tour no Teatro Raul Cortez', 2],
+    ['DbGCjHQBfZt', 'A plateia na Bad Tour', 0]
+];
+// Recent stage photos on Denys's Instagram; shown only once their own image is saved locally.
+const INSTAGRAM_PHOTOS = ['DdrXomjCdKr', 'DcCM7T3iVY6', 'Db3-QvVCQ9N', 'DbBUtiDFvqC', 'DbZDBefiYUA', 'DbT_9qdj8Se', 'DbJA0PHFkvd', 'DavlwVUCYFr'];
 const PRESS_LINKS = [
     ['Rádio Nacional / EBC', 'radio', 'https://radionacional.ebc.com.br/programas/tarde-nacional-rio-de-janeiro/cover-de-michael-jackson-conquista-o-publico-no-rio'],
     ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html'],
@@ -88,7 +108,8 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
     let digits = String(site.phone || '').replace(/\D/g, '');
     if (!digits.startsWith('55')) digits = '55' + digits;
     const whatsapp = 'https://wa.me/' + digits;
-    const contact = `<a class="btn-primary" href="contato.html">${span('contact_cta')}</a>`;
+    // "Fale com a produção" opens a WhatsApp chat with the production team.
+    const contact = `<a class="btn-primary" href="${whatsapp}" target="_blank" rel="noopener">${span('contact_cta')}</a>`;
     // Card action: soft indigo pill, no arrows anywhere on the site (Denys, 29/11/2026).
     const more = (route, key) => `<a class="review-pill" href="${route}">${span(key)}</a>`;
     const section = (content, classes = 'max-w-6xl') => `<section class="py-3 md:py-4"><div class="${classes} mx-auto px-4">${content}</div></section>`;
@@ -129,23 +150,41 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
         const position = /^\d+(?:\.\d+)?% \d+(?:\.\d+)?%$/.test(p.position || '') ? p.position : '50% 50%';
         return { full: asset(p.image), image: asset(fs.existsSync(path.join(ROOT, thumb.slice(1))) ? thumb : p.image), caption: p.caption || 'Denys Jackson em cena', position };
     });
-    const instagramCard = `<a class="review-video" href="https://www.instagram.com/p/DbGCjHQBfZt/" target="_blank" rel="noopener"><img src="${photos[0].image}" alt="" loading="lazy" decoding="async" style="object-position:${photos[0].position}"><span class="review-video-shade" aria-hidden="true"></span><span class="review-video-badge">${ICONS.instagram}${span('instagram_badge')}</span><span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">Smooth Criminal — Bad</span></a>`;
-    const carousel = (cards, label) => `<div class="review-carousel" data-carousel><button type="button" class="review-carousel-btn" data-dir="-1" aria-label="${text('prev')}">${ICONS.chevronLeft}</button><div class="review-carousel-track" role="list" aria-label="${esc(label)}">${cards.map(card => `<div class="review-carousel-item" role="listitem">${card}</div>`).join('')}</div><button type="button" class="review-carousel-btn" data-dir="1" aria-label="${text('next')}">${ICONS.chevronRight}</button></div>`;
-    // Photos glide slowly in a loop, pause on hover, and open enlarged on click.
-    const marquee = () => {
-        const set = (hidden) => photos.map((p, i) => `<button type="button" class="review-marquee-photo" data-photo="${p.full}" data-caption="${esc(p.caption)}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${text('photo_open')} ${i + 1}"`}><img src="${p.image}" alt="${hidden ? '' : esc(p.caption)}" loading="lazy" decoding="async" style="object-position:${p.position}"></button>`).join('');
-        return `<div class="review-marquee"><div class="review-marquee-track">${set(false)}${set(true)}</div></div>`;
+    // Stage videos open where they were published (YouTube or Instagram), in a new tab.
+    const linkCard = (href, title, poster, platform, hidden, position = '50% 50%') => `<a class="review-video" href="${esc(href)}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${poster}" alt="" loading="lazy" decoding="async" style="object-position:${position}"><span class="review-video-shade" aria-hidden="true"></span><span class="review-video-badge">${ICONS[platform]}${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span><span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${esc(title)}</span>${hidden ? '' : `<span class="sr-only"> — ${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span>`}</a>`;
+    const igPoster = code => fs.existsSync(path.join(ROOT, 'images', 'instagram', code + '.jpg')) ? asset('/images/instagram/' + code + '.jpg') : null;
+    const stageVideos = hidden => [
+        ...STAGE_VIDEOS.map(([id, title]) => linkCard(`https://www.youtube.com/watch?v=${id}`, title, thumbnail(id), 'youtube', hidden)),
+        ...INSTAGRAM_POSTS.map(([code, title, index]) => { const own = igPoster(code); const p = photos[index % photos.length]; return linkCard(`https://www.instagram.com/p/${code}/`, title, own || p.image, 'instagram', hidden, own ? '50% 30%' : p.position); })
+    ];
+    // Alternate YouTube and Instagram so both platforms are evenly spread along the strip.
+    const mix = cards => { const yt = cards.slice(0, STAGE_VIDEOS.length), ig = cards.slice(STAGE_VIDEOS.length), out = []; while (yt.length || ig.length) { if (yt.length) out.push(yt.shift()); if (ig.length) out.push(ig.shift()); } return out; };
+    const videoMarquee = () => `<div class="review-marquee review-marquee-videos"><div class="review-marquee-track">${mix(stageVideos(false)).join('')}${mix(stageVideos(true)).join('')}</div></div>`;
+    // Photos glide slowly in two rows moving in opposite directions; pause on hover; enlarge on click.
+    // Instagram stage photos (link to the post) mixed into the rows once their images are saved.
+    const igPhotos = INSTAGRAM_PHOTOS.map(code => ({ code, image: igPoster(code) })).filter(p => p.image);
+    const photoTile = (p, n, hidden) => p.code
+        ? `<a class="review-marquee-photo review-marquee-ig" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${p.image}" alt="${hidden ? '' : 'Denys Jackson no palco — Instagram'}" loading="lazy" decoding="async"><span class="review-video-badge">${ICONS.instagram}Instagram</span></a>`
+        : `<button type="button" class="review-marquee-photo" data-photo="${p.full}" data-caption="${esc(p.caption)}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${text('photo_open')} ${n}"`}><img src="${p.image}" alt="${hidden ? '' : esc(p.caption)}" loading="lazy" decoding="async" style="object-position:${p.position}"></button>`;
+    const photoRow = (list, reverse) => {
+        const set = hidden => list.map(([p, n]) => photoTile(p, n, hidden)).join('');
+        return `<div class="review-marquee${reverse ? ' review-marquee-reverse' : ''}"><div class="review-marquee-track">${set(false)}${set(true)}</div></div>`;
     };
+    const tiles = photos.map((p, i) => [p, i + 1]);
+    const half = Math.ceil(tiles.length / 2), igHalf = Math.ceil(igPhotos.length / 2);
+    const weave = (own, ig) => { const out = []; own.forEach((t, i) => { out.push(t); if (i % 2 === 1 && ig.length) out.push([ig.shift()]); }); return out.concat(ig.map(p => [p])); };
+    const marquee = () => photoRow(weave(tiles.slice(0, half), igPhotos.slice(0, igHalf)), false) + photoRow(weave(tiles.slice(half), igPhotos.slice(igHalf)), true);
     const photoDialog = `<dialog id="lightbox" class="items-center justify-center p-4" aria-label="Fotografia"><button id="lightbox-close" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fechar">×</button><img id="lightbox-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" alt=""><p id="lightbox-caption" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-center"></p></dialog>`;
     const videoDialog = `<dialog id="video-dialog" class="review-video-dialog" aria-label="Vídeo"><button type="button" id="video-close" class="review-video-close" aria-label="${text('video_close')}">×</button><div class="review-video-frame"></div></dialog>`;
-    const stageCards = [instagramCard, ...STAGE_VIDEOS.map(([id, title]) => videoCard(id, title))];
 
     /* ---------- Pages ---------- */
     const homePage = `<section id="home" class="hero-section"><picture class="review-hero-art"><source media="(max-width:767px)" srcset="${asset(site.hero_image_mobile)}"><img src="${asset(site.hero_image)}" alt="Denys Jackson" fetchpriority="high"></picture><div class="hero-overlay"></div><h1 class="sr-only">Denys Jackson — Na Ponta dos Pés</h1></section>` + section(`<div class="text-center"><span class="section-label">Denys Jackson</span><h2 class="section-title">Na Ponta dos Pés</h2><p class="text-slate-500 mt-3">${span('independent')}</p><div class="flex flex-wrap justify-center gap-4 review-intro-actions"><a class="btn-primary" href="contato.html">${span('hire')}</a><a class="review-btn-glass" href="na-ponta-dos-pes.html">${span('discover')}</a></div></div>`) + section(`<div class="grid md:grid-cols-2 gap-6"><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_artist">${text('label_artist')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Denys Jackson</h2>${paragraph('artist_body')}<div class="mt-6">${more('denys-jackson.html', 'learn_artist')}</div></article><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_show">${text('label_show')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Na Ponta dos Pés</h2>${paragraph('show_body')}<div class="mt-6">${more('na-ponta-dos-pes.html', 'discover')}</div></article></div>`);
 
-    const showPage = section(header('label_show', 'show_title') + `<div class="glass-strong p-6 md:p-10 review-copy">${paragraph('show_body')}${paragraph('format')}</div><div class="grid md:grid-cols-2 gap-6 mt-6"><article class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-3" data-i18n="home.bad_label">${text('bad_label')}</h2>${paragraph('bad_body', 'text-slate-500 text-sm leading-relaxed')}</article><article class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-3">Bad & Dangerous</h2>${paragraph('bad_note','text-slate-500 text-sm leading-relaxed')}</article></div>`)
-        + section(`<div class="text-center mb-6"><h2 class="section-title" data-i18n="home.video_title">${text('video_title')}</h2></div>${carousel(stageCards, text('video_title'))}`)
-        + `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4 text-center mb-6"><h2 class="section-title" data-i18n="home.gallery_title">${text('gallery_title')}</h2></div>${marquee()}<div class="text-center mt-10">${contact}</div></section>` + photoDialog + videoDialog;
+    const facts = ['fact_duration', 'fact_rating', 'fact_format', 'fact_venues'].map(key => `<li class="review-fact" data-i18n="home.${key}">${text(key)}</li>`).join('');
+    const showCard = name => `<article class="glass p-6 md:p-8 review-show-card"><span class="section-label" data-i18n="home.card_${name}_label">${text('card_' + name + '_label')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-3" data-i18n="home.card_${name}_title">${text('card_' + name + '_title')}</h2>${paragraph('card_' + name + '_body')}</article>`;
+    const showPage = section(header('label_show', 'show_title') + `<div class="glass-strong p-6 md:p-10 review-copy">${paragraph('show_intro')}<ul class="review-facts">${facts}</ul></div><div class="grid md:grid-cols-2 gap-6 mt-6">${['bad', 'dangerous', 'effects', 'classics'].map(showCard).join('')}</div>`)
+        + `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4 text-center review-heading"><h2 class="section-title" data-i18n="home.video_title">${text('video_title')}</h2><p class="text-slate-500 mt-3" data-i18n="home.videos_hint">${text('videos_hint')}</p></div>${videoMarquee()}</section>`
+        + `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4 text-center review-heading"><h2 class="section-title" data-i18n="home.gallery_title">${text('gallery_title')}</h2></div>${marquee()}<div class="text-center mt-10">${contact}</div></section>` + photoDialog;
 
     const showDate = date => {
         const [y, m, d] = date.split('-').map(Number);

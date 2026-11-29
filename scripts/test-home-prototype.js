@@ -42,8 +42,13 @@ for (const lang of ['pt','en','es']) {
     const show = pages['na-ponta-dos-pes.html'];
     assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-label=/g) || []).length, data.gallery.photos.length, 'Every gallery photo moves in the strip');
     assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-hidden="true"/g) || []).length, data.gallery.photos.length, 'Loop copy is hidden from assistive tech');
-    assert((show.match(/data-video="/g) || []).length >= 4, 'Stage videos have previews');
-    assert(show.includes('id="video-dialog"'));
+    const videoLinks = [...show.matchAll(/<a class="review-video" href="([^"]+)" target="_blank" rel="noopener">/g)].map(m => m[1]);
+    assert(videoLinks.length >= 15, 'Stage videos move in a strip with previews');
+    assert(videoLinks.every(href => /^https:\/\/www\.(youtube\.com\/watch\?v=|instagram\.com\/p\/)/.test(href)), 'Videos open where they were published');
+    assert(videoLinks.some(href => href.includes('instagram.com')) && videoLinks.some(href => href.includes('youtube.com')));
+    assert(!show.includes('id="video-dialog"'), 'Show page links out instead of playing inside');
+    assert.equal((show.match(/class="review-marquee review-marquee-reverse"/g) || []).length, 1, 'Second photo row moves the other way');
+    assert.equal((show.match(/review-show-card/g) || []).length, 4, 'Four show cards');
     const media = pages['na-midia.html'];
     assert.equal((media.match(/class="review-media-card"/g) || []).length, 3, 'TV reports shown as video previews');
     assert.equal((media.match(/class="review-press-row"/g) || []).length, 3);
