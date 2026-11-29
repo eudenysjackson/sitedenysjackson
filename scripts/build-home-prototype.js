@@ -70,11 +70,18 @@ const ICONS = {
     threads: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 11.2c-.4-2.3-2-3.5-4.3-3.5-2.6 0-4.2 1.8-4.2 4.3s1.7 4.3 4.2 4.3c2.2 0 3.6-1.2 3.6-2.8 0-1.4-1.2-2.4-3.4-2.4-1.6 0-2.6.7-2.6 1.6 0 .8.7 1.4 1.9 1.4 2.4 0 4.1-2.2 4.1-5.3C15.8 5.9 13.9 4 11.6 4 7.4 4 5 7.3 5 12c0 4.8 2.6 8 7 8 3.2 0 5.6-1.7 6.4-4.3"/></svg>',
     link: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
 };
-function asset(value) {
+function assetPath(value) {
     if (!/^\/images\/[\w .()\/-]+\.(?:jpe?g|png|webp)$/i.test(value || '') || value.includes('..')) throw new Error('Invalid prototype image path');
     if (!fs.existsSync(path.join(ROOT, value.slice(1)))) throw new Error('Missing prototype image: ' + value);
-    return '..' + encodeURI(value);
+    return encodeURI(value);
 }
+// Production URLs (clean, Portuguese) for each page.
+const SITE_URL = 'https://denysjackson.com.br';
+const PROD_URLS = {
+    'index.html': '/', 'denys-jackson.html': '/sobre/', 'na-ponta-dos-pes.html': '/o-show/',
+    'agenda.html': '/agenda/', 'na-midia.html': '/midia/', 'contato.html': '/contato/',
+    'material-contratante-np26.html': '/material-contratante-np26/'
+};
 function external(value, host) {
     const url = new URL(value);
     if (url.protocol !== 'https:' || (host && url.hostname !== host)) throw new Error('Invalid professional material URL');
@@ -101,8 +108,11 @@ function extract(html, id) {
     const e = element(html, id);
     return html.slice(e.start, e.after);
 }
-function renderReviewPages(data, lang = 'pt', now = new Date()) {
+function renderReviewPages(data, lang = 'pt', now = new Date(), { production = false } = {}) {
     if (!['pt', 'en', 'es'].includes(lang)) throw new Error('Unsupported prototype language');
+    // Review pages live in /prototipo/ (relative ".."); production pages use root-absolute paths.
+    const base = production ? '' : '..';
+    const asset = value => base + assetPath(value);
     const { home, site, about, gallery, social_proof } = data;
     if (!/^[^\s<>"'@]+@[^\s<>"'@]+$/.test(site.email || '')) throw new Error('Invalid contact email');
     // Validate every managed material/image, even if a particular page omits it.
@@ -137,7 +147,7 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
     artist = replaceContent(artist, 'about-mission', span('about_mission'));
     artist = replaceContent(artist, 'about-objective', span('about_objective'));
     artist = replaceContent(artist, 'about-community', span('community_body'));
-    artist = artist.replace(/src="(\/images\/[^"\n]+)"/g, (_, url) => `src="..${url}"`);
+    artist = artist.replace(/src="(\/images\/[^"\n]+)"/g, (_, url) => `src="${base}${url}"`);
     const navMarkup = route => {
         const desktop = ROUTES.map(([url, key]) => `<a href="${url}" class="nav-link${url === route ? ' active' : ''}"${url === route ? ' aria-current="page"' : ''}>${span(key)}</a>`).join('');
         const mobile = ROUTES.map(([url, key]) => `<a href="${url}" class="mobile-nav-link"${url === route ? ' aria-current="page"' : ''}>${span(key)}</a>`).join('');
@@ -146,7 +156,7 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
         const from = nav.indexOf('                <!-- Desktop Nav -->');
         const to = nav.indexOf('                <!-- Mobile Menu Button -->');
         nav = nav.slice(0, from) + `<div class="review-desktop-nav items-center review-nav-links">${desktop}${languages}</div>\n` + nav.slice(to);
-        nav = nav.replace('href="#home"', 'href="index.html"').replace(/src="images\//g, 'src="../images/');
+        nav = nav.replace('href="#home"', 'href="index.html"').replace(/src="images\//g, `src="${base}/images/`);
         nav = nav.replace('id="menu-toggle" class="md:hidden p-2" aria-label="Menu"', 'id="menu-toggle" class="review-menu-toggle p-2" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"');
         if (route !== 'index.html') nav = nav.replace('id="navbar"', 'id="navbar" class="scrolled"').replace('class="scrolled" class="', 'class="scrolled ');
         return nav + `<div id="mobile-overlay" hidden></div><aside id="mobile-menu" class="review-mobile-menu" aria-label="Menu" hidden><div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><strong class="text-dj-indigo">MENU</strong><button id="sidebar-close" class="p-2" aria-label="Fechar"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 6 12 12M6 18 18 6" stroke-width="2"/></svg></button></div><div class="flex flex-col gap-3">${mobile}</div><div class="mt-6 pt-4 border-t border-slate-200">${languages}</div></aside>`;
@@ -190,7 +200,7 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
     const videoDialog = `<dialog id="video-dialog" class="review-video-dialog" aria-label="Vídeo"><button type="button" id="video-close" class="review-video-close" aria-label="${text('video_close')}">×</button><div class="review-video-frame"></div></dialog>`;
 
     /* ---------- Pages ---------- */
-    const homePage = `<section id="home" class="hero-section"><picture class="review-hero-art"><source media="(max-width:767px)" srcset="${asset(site.hero_image_mobile)}"><img src="${asset(site.hero_image)}" alt="Denys Jackson" fetchpriority="high"></picture><div class="hero-overlay"></div><h1 class="sr-only">Denys Jackson — Na Ponta dos Pés</h1></section>` + section(`<div class="text-center"><span class="section-label">Denys Jackson</span><h2 class="section-title">Na Ponta dos Pés</h2><p class="text-slate-500 mt-3">${span('independent')}</p><div class="flex flex-wrap justify-center gap-4 review-intro-actions"><a class="btn-primary" href="contato.html">${span('hire')}</a><a class="review-btn-glass" href="na-ponta-dos-pes.html">${span('discover')}</a></div></div>`) + section(`<div class="grid md:grid-cols-2 gap-6"><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_artist">${text('label_artist')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Denys Jackson</h2>${paragraph('artist_body')}<div class="mt-6">${more('denys-jackson.html', 'learn_artist')}</div></article><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_show">${text('label_show')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Na Ponta dos Pés</h2>${paragraph('show_body')}<div class="mt-6">${more('na-ponta-dos-pes.html', 'discover')}</div></article></div>`);
+    const homePage = `<section id="home" class="hero-section"><picture class="review-hero-art"><source media="(max-width:767px)" srcset="${asset(site.hero_image_mobile)}"><img src="${asset(site.hero_image)}" alt="Denys Jackson" fetchpriority="high"></picture><div class="hero-overlay"></div><h1 class="sr-only">Denys Jackson — Na Ponta dos Pés, espetáculo tributo a Michael Jackson</h1></section>` + section(`<div class="text-center"><span class="section-label">Denys Jackson</span><h2 class="section-title">Na Ponta dos Pés</h2><p class="text-slate-500 mt-3">${span('independent')}</p><div class="flex flex-wrap justify-center gap-4 review-intro-actions"><a class="btn-primary" href="contato.html">${span('hire')}</a><a class="review-btn-glass" href="na-ponta-dos-pes.html">${span('discover')}</a></div></div>`) + section(`<div class="grid md:grid-cols-2 gap-6"><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_artist">${text('label_artist')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Denys Jackson</h2>${paragraph('artist_body')}<div class="mt-6">${more('denys-jackson.html', 'learn_artist')}</div></article><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_show">${text('label_show')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Na Ponta dos Pés</h2>${paragraph('show_body')}<div class="mt-6">${more('na-ponta-dos-pes.html', 'discover')}</div></article></div>`);
 
     // Duration and format break into two balanced lines on phones ("Aproximadamente / 90 minutos").
     const facts = ['fact_duration', 'fact_rating', 'fact_format', 'fact_venues'].map(key => `<li class="review-fact${['fact_duration', 'fact_format'].includes(key) ? ' review-fact-split' : ''}"><span data-i18n="home.${key}">${text(key)}</span></li>`).join('');
@@ -286,9 +296,55 @@ ${field('message', '<textarea id="f-message" name="message" required rows="5" cl
         const scriptOnly = route === 'contato.html' ? ['sending', 'sent', 'send_error', 'select_placeholder', 'date_placeholder', 'date_today', 'date_clear', 'date_choose'] : [];
         const used = new Set([...(nav + bodies[i] + footer + span('skip') + scriptOnly.map(span).join('')).matchAll(/data-i18n="home\.([a-z_0-9]+)"/g)].map(m => m[1]));
         const localized = JSON.stringify(Object.fromEntries([...used].map(key => [key, copy[key]]))).replace(/</g, () => String.fromCharCode(92) + 'u003c');
-        pages[route] = `<!doctype html>\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${homeRoute ? 'Denys Jackson — Na Ponta dos Pés' : text(titleKey) + ' | Denys Jackson'}</title><meta name="description" content="${text(descriptions[i])}"><link rel="icon" href="${asset(site.favicon)}"><script>(function(d){d.classList.add('review-js');d.style.setProperty('--hero-h',innerHeight+'px');})(document.documentElement)</script><link rel="preload" href="../css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/review-utilities.css"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><script src="../js/i18n.js" defer></script><script src="../js/home.js" defer></script></head><body class="font-inter antialiased ${homeRoute ? 'review-home' : 'review-inner'}"><a class="review-skip" href="#conteudo">${span('skip')}</a>${nav}<main id="conteudo">${bodies[i]}</main>${footer}<button id="back-to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-dj-indigo text-white shadow-lg flex items-center justify-center" aria-label="Topo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 12 6-6 6 6M12 6v14" stroke-width="2"/></svg></button><script id="review-copy" type="application/json">${localized}</script></body></html>\n`;
+        // Head: review pages are never indexed; production pages carry full SEO (except the booking kit).
+        const isBooking = route === BOOKING_ROUTE;
+        const seo = (home.seo || {})[route];
+        const title = production && seo ? esc(seo.title) : homeRoute ? 'Denys Jackson — Na Ponta dos Pés' : text(titleKey) + ' | Denys Jackson';
+        const description = production && seo ? esc(seo.description) : text(descriptions[i]).replace(/\n/g, ' ');
+        let seoHead = `<meta name="robots" content="noindex, nofollow">`;
+        if (production) {
+            const url = SITE_URL + PROD_URLS[route];
+            const image = SITE_URL + assetPath(site.hero_image);
+            seoHead = isBooking ? `<meta name="robots" content="noindex, nofollow">` : `<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Denys Jackson — Na Ponta dos Pés"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}">`;
+            const graph = structuredData(route, url, image);
+            if (graph.length && !isBooking) seoHead += `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+        }
+        // Old one-page anchors (/#agenda, /#contato...) now open the matching page.
+        const legacyAnchors = production && homeRoute ? `<script>(function(h){var m={'#sobre':'/sobre/','#tributo':'/o-show/','#agenda':'/agenda/','#midias':'/midia/','#contato':'/contato/'};if(m[h])location.replace(m[h]);})(location.hash)</script>` : '';
+        let html = `<!doctype html>\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${seoHead}<title>${title}</title><meta name="description" content="${description}"><link rel="icon" href="${asset(site.favicon)}">${legacyAnchors}<script>(function(d){d.classList.add('review-js');d.style.setProperty('--hero-h',innerHeight+'px');})(document.documentElement)</script><link rel="preload" href="${base}/css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${base}/css/review-utilities.css"><link rel="stylesheet" href="${base}/css/style.css"><link rel="stylesheet" href="${base}/css/home.css"><script src="${base}/js/i18n.js" defer></script><script src="${base}/js/home.js" defer></script></head><body class="font-inter antialiased ${homeRoute ? 'review-home' : 'review-inner'}"><a class="review-skip" href="#conteudo">${span('skip')}</a>${nav}<main id="conteudo">${bodies[i]}</main>${footer}<button id="back-to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-dj-indigo text-white shadow-lg flex items-center justify-center" aria-label="Topo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 12 6-6 6 6M12 6v14" stroke-width="2"/></svg></button><script id="review-copy" type="application/json">${localized}</script></body></html>\n`;
+        if (production) html = html.replace(/href="([a-z0-9-]+\.html)"/g, (match, file) => PROD_URLS[file] ? `href="${PROD_URLS[file]}"` : match);
+        pages[route] = html;
     });
     return pages;
+
+    // Schema.org data: artist and site on the Home; one event per upcoming confirmed show on the Agenda.
+    function structuredData(route, url, image) {
+        const person = { '@type': 'Person', '@id': SITE_URL + '/#denys-jackson', name: 'Denys Jackson', url: SITE_URL + '/', image, jobTitle: 'Artista tributo a Michael Jackson e produtor cultural', description: copy.artist_body.pt, address: { '@type': 'PostalAddress', addressLocality: 'Rio de Janeiro', addressRegion: 'RJ', addressCountry: 'BR' }, sameAs: Object.values(site.social) };
+        if (route === 'index.html') return [{ '@type': 'WebSite', '@id': SITE_URL + '/#website', name: 'Denys Jackson — Na Ponta dos Pés', url: SITE_URL + '/', inLanguage: 'pt-BR' }, person];
+        if (route === 'denys-jackson.html') return [{ ...person, description: copy.bio_origin.pt }];
+        if (route === 'agenda.html') return upcomingShows(data.shows.shows, now).filter(s => s.status !== 'cancelado').map(s => {
+            const time = String(s.time || '').match(/(\d{1,2})(?:[:h](\d{2}))?/);
+            const start = time ? `${s.date}T${time[1].padStart(2, '0')}:${time[2] || '00'}:00-03:00` : s.date;
+            const event = { '@type': 'TheaterEvent', name: 'Na Ponta dos Pés — Tributo a Michael Jackson', startDate: start, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: s.venue, address: { '@type': 'PostalAddress', addressLocality: s.city, addressCountry: 'BR' } }, performer: { '@id': SITE_URL + '/#denys-jackson' }, organizer: { '@type': 'Organization', name: 'Denys Jackson — Na Ponta dos Pés', url: SITE_URL + '/' }, image, url };
+            if (s.ticket_url) event.offers = { '@type': 'Offer', url: s.ticket_url, availability: s.status === 'esgotado' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' };
+            return event;
+        }).concat(upcomingShows(data.shows.shows, now).length ? [person] : []);
+        return [];
+    }
+}
+// Production site: the new pages at their final addresses, plus sitemap.xml (public pages only).
+function buildSite(output = path.join(ROOT, '_site'), now = new Date()) {
+    if (path.resolve(output) !== path.join(ROOT, '_site')) throw new Error('Invalid site output');
+    const pages = renderReviewPages(loadReviewData(), 'pt', now, { production: true });
+    for (const [route, html] of Object.entries(pages)) {
+        const dir = path.join(output, PROD_URLS[route]);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), html);
+    }
+    const day = todayInRio(now);
+    const urls = Object.entries(PROD_URLS).filter(([route]) => route !== BOOKING_ROUTE).map(([, url]) => `  <url>\n    <loc>${SITE_URL}${url}</loc>\n    <lastmod>${day}</lastmod>\n  </url>`);
+    fs.writeFileSync(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+    return Object.keys(pages).length;
 }
 function loadReviewData() {
     return Object.fromEntries(['home','about','gallery','shows','tribute','videos','site','social_proof'].map(name => [name, read(name)]));
@@ -304,4 +360,4 @@ function buildHomePrototype(output = path.join(ROOT, '_site', 'prototipo')) {
     console.log(`Development review generated: ${Object.keys(pages).length} separate pages using original components.`);
 }
 if (require.main === module) buildHomePrototype(process.argv.includes('--source') ? path.join(ROOT, 'prototipo') : undefined);
-module.exports = { renderReviewPages, buildHomePrototype, loadReviewData, upcomingShows, todayInRio, ROUTES, BOOKING_ROUTE };
+module.exports = { renderReviewPages, buildHomePrototype, buildSite, loadReviewData, upcomingShows, todayInRio, ROUTES, BOOKING_ROUTE, PROD_URLS, SITE_URL };

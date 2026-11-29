@@ -85,19 +85,25 @@ function render(source, data) {
     html = html.replace(/class="([^"]*)"/g, (_, c) => 'class="' + c.split(/\s+/).filter(x => x !== 'fade-in').join(' ') + '"');
     return html;
 }
-function build(output = path.join(ROOT, '_site')) {
+// Builds the public site into _site: the new multi-page site at its final addresses
+// (/, /sobre/, /o-show/, /agenda/, /midia/, /contato/) plus assets and sitemap.xml.
+// The review copy (_site/prototipo) is added only for local work; `--production` leaves it out.
+function build(output = path.join(ROOT, '_site'), { production = process.argv.includes('--production') } = {}) {
     output = path.resolve(output);
     if (output !== path.join(ROOT, '_site')) throw new Error('Build output must be the project _site directory');
     const data = Object.fromEntries(['about', 'gallery', 'shows', 'tribute', 'videos', 'site', 'social_proof'].map(name => [name, read(name)]));
+    // Legacy one-page render: kept for the CMS rendering tests and as a source of shared components.
     const html = render(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), data);
     // Publish only public assets. Git, dependencies, local APIs and backups stay out.
+    fs.rmSync(path.join(output, 'prototipo'), { recursive: true, force: true });
     fs.mkdirSync(output, { recursive: true });
-    for (const name of ['admin', 'content', 'css', 'js', 'images', 'CNAME', 'robots.txt', 'sitemap.xml']) {
+    for (const name of ['admin', 'content', 'css', 'js', 'images', 'CNAME', 'robots.txt']) {
         fs.cpSync(path.join(ROOT, name), path.join(output, name), { recursive: true, filter: p => !p.endsWith('.bak') });
     }
-    fs.writeFileSync(path.join(output, 'index.html'), html);
-    require('./build-home-prototype').buildHomePrototype();
-    console.log('Static HTML generated: ' + data.gallery.photos.length + ' photos; CMS content included.');
+    const site = require('./build-home-prototype');
+    const pages = site.buildSite(output);
+    if (!production) site.buildHomePrototype();
+    console.log(`Site generated: ${pages} pages at final addresses, sitemap.xml${production ? '' : ', review copy in /prototipo/'}.`);
     return html;
 }
 module.exports = { build, render, element };

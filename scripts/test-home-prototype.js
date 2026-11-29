@@ -71,6 +71,33 @@ for (const lang of ['pt','en','es']) {
     for (const name of ['name', 'email', 'whatsapp', 'subject', 'cidade_evento', 'local_evento', 'data_evento', 'venda_ingressos', 'message', '_gotcha']) assert(contact.includes(`name="${name}"`), 'Form field ' + name);
     assert.equal((contact.match(/class="social-link"/g) || []).length, Object.keys(data.site.social).length);
 }
+// Production build: final addresses, full SEO on public pages, booking kit hidden from search.
+{
+    const { PROD_URLS, SITE_URL } = require('./build-home-prototype');
+    const prod = renderReviewPages(data, 'pt', new Date('2026-11-29T12:00:00Z'), { production: true });
+    const titles = new Set();
+    for (const [route, html] of Object.entries(prod)) {
+        assert(!/(src|href)="\.\.\//.test(html), route + ' uses root-absolute paths');
+        assert(!/href="[a-z0-9-]+\.html"/.test(html), route + ' links to clean URLs');
+        assert.equal(html.match(/<title>(.*?)<\/title>/)[1], data.home.seo[route].title.replace(/&/g, '&amp;'));
+        titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+        if (route === BOOKING_ROUTE) {
+            assert(html.includes('content="noindex, nofollow"') && !html.includes('rel="canonical"'), 'Booking kit stays out of search');
+        } else {
+            assert(html.includes('content="index, follow'), route + ' is indexable');
+            assert(html.includes(`<link rel="canonical" href="${SITE_URL}${PROD_URLS[route]}">`), route + ' canonical');
+            assert(html.includes('property="og:image" content="https://denysjackson.com.br/images/'), route + ' share preview');
+            assert(data.home.seo[route].description.length <= 160, route + ' description length');
+        }
+    }
+    assert.equal(titles.size, Object.keys(prod).length, 'Unique titles');
+    const homeLd = JSON.parse(prod['index.html'].match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.deepEqual(homeLd['@graph'].map(g => g['@type']), ['WebSite', 'Person']);
+    assert(prod['index.html'].includes("'#agenda':'/agenda/'"), 'Old one-page anchors redirect to the new pages');
+    const withEvent = renderReviewPages({ ...data, shows: { shows: [{ date: '2026-12-20', time: '20h', venue: 'Teatro A', city: 'Rio de Janeiro', status: 'confirmado', ticket_url: 'https://example.com/a' }] } }, 'pt', new Date('2026-11-29T12:00:00Z'), { production: true })['agenda.html'];
+    const ev = JSON.parse(withEvent.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'][0];
+    assert.equal(ev['@type'], 'TheaterEvent'); assert.equal(ev.startDate, '2026-12-20T20:00:00-03:00'); assert.equal(ev.location.name, 'Teatro A');
+}
 // Agenda: a show is listed through its own day (Rio time) and disappears the next day.
 const sample = [
     { date: '2026-12-20', venue: 'Teatro A', city: 'Rio de Janeiro', status: 'confirmado', ticket_url: 'https://example.com/a' },

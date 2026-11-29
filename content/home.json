@@ -909,5 +909,35 @@
       "hours": 4,
       "year": 2024
     }
-  ]
+  ],
+  "seo": {
+    "index.html": {
+      "title": "Denys Jackson | Tributo a Michael Jackson no Rio de Janeiro",
+      "description": "Na Ponta dos Pés: espetáculo tributo a Michael Jackson com Denys Jackson, ballet, figurinos e efeitos cênicos. Contrate o show para teatros, arenas e eventos."
+    },
+    "denys-jackson.html": {
+      "title": "Sobre Denys Jackson | Cover de Michael Jackson no Rio",
+      "description": "Conheça Denys Jackson, artista tributo a Michael Jackson desde 2015 e criador do espetáculo Na Ponta dos Pés, com passagens pela TV Globo, Record e Multishow."
+    },
+    "na-ponta-dos-pes.html": {
+      "title": "Na Ponta dos Pés | Show tributo a Michael Jackson",
+      "description": "Espetáculo tributo a Michael Jackson com coreografias, ballet, figurinos e efeitos cênicos. Montagens Bad e Dangerous para teatros, arenas e festivais."
+    },
+    "agenda.html": {
+      "title": "Agenda de shows | Tributo a Michael Jackson | Denys Jackson",
+      "description": "Próximas apresentações de Na Ponta dos Pés, o show tributo a Michael Jackson de Denys Jackson: datas, locais e ingressos. Leve o show para a sua cidade."
+    },
+    "na-midia.html": {
+      "title": "Denys Jackson na mídia | TV, rádio e jornais",
+      "description": "Reportagens e matérias sobre Denys Jackson e o espetáculo Na Ponta dos Pés na TV Globo, TV Record, Multishow, Rádio Nacional, O Dia e outros veículos."
+    },
+    "contato.html": {
+      "title": "Contrate o show tributo a Michael Jackson | Denys Jackson",
+      "description": "Fale com a produção de Na Ponta dos Pés para contratar o show tributo a Michael Jackson para teatros, arenas, festivais e eventos. WhatsApp e e-mail."
+    },
+    "material-contratante-np26.html": {
+      "title": "Material para contratantes | Denys Jackson",
+      "description": "Apresentação, formatos, vídeos e documentos técnicos do espetáculo Na Ponta dos Pés."
+    }
+  }
 }
