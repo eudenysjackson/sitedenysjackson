@@ -40,11 +40,18 @@ const INSTAGRAM_POSTS = [
 ];
 // Recent stage photos on Denys's Instagram; shown only once their own image is saved locally.
 const INSTAGRAM_PHOTOS = ['DdrXomjCdKr', 'DcCM7T3iVY6', 'Db3-QvVCQ9N', 'DbBUtiDFvqC', 'DbZDBefiYUA', 'DbT_9qdj8Se', 'DbJA0PHFkvd', 'DavlwVUCYFr'];
+// Press coverage, newest first: outlet, type, link, headline as published, summary, date
+// (headlines/dates checked on each page, 29/11/2026; summaries follow each article's own lead).
 const PRESS_LINKS = [
-    ['Rádio Nacional / EBC', 'radio', 'https://radionacional.ebc.com.br/programas/tarde-nacional-rio-de-janeiro/cover-de-michael-jackson-conquista-o-publico-no-rio'],
-    ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html'],
-    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/']
+    ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html', 'Teatro Raul Cortez, em Caxias, recebe tributo a Michael Jackson', 'Na Ponta dos Pés em destaque na programação do Teatro Raul Cortez, em Duque de Caxias.', 'Jul 2026'],
+    ['Prefeitura de Duque de Caxias', 'government', 'https://portal.duquedecaxias.rj.gov.br/noticia/tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao-7130', 'Tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'O Teatro Raul Cortez preparou um final de semana especial para os fãs do Rei do Pop.', 'Jul 2026'],
+    ['Site da Baixada', 'website', 'https://sitedabaixada.com.br/cultura/2026/07/07/em-nova-data-tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao', 'Em nova data, tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'A nova data do espetáculo no Teatro Raul Cortez, em Duque de Caxias.', 'Jul 2026'],
+    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/imperator-anuncia-tributo-a-michael-jackson-repleto-de-sucessos/', 'Imperator anuncia tributo a Michael Jackson repleto de sucessos', 'Depois de quase um ano, Na Ponta dos Pés – Tributo ao Rei do Pop volta ao Imperator, no Méier.', 'Out 2025'],
+    ['Rádio Nacional / EBC', 'radio', 'https://radios.ebc.com.br/tarde-nacional-rio-de-janeiro/2024/12/cover-de-michael-jackson-conquista-publico-no-rio', 'Cover de Michael Jackson conquista o público no Rio', 'Denys Jackson e o espetáculo Na Ponta dos Pés, com presença constante em festivais de rock, festas e arenas culturais.', 'Dez 2024'],
+    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/', 'Tributo a Michael Jackson chega ao Imperator no Méier', 'O anúncio da apresentação de 12 de dezembro no Imperator.', 'Out 2024']
 ];
+// Trimmed, lightweight TV logos (images/media) so they sit centred in the badge.
+const TV_LOGOS = { Globo: 'globo', Multishow: 'multishow', Record: 'record' };
 const ICONS = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
     chevronLeft: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
@@ -216,11 +223,16 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
 
     const tvCards = social_proof.logos.filter(logo => /youtube\.com|youtu\.be/.test(logo.url)).map(logo => {
         const key = logo.name.includes('Globo') ? 'globo_context' : logo.name.includes('Record') ? 'record_context' : 'multishow_context';
-        const badge = `<span class="review-video-logo"><img src="${asset(logo.image)}" alt="${esc(logo.name)}" loading="lazy"></span>`;
-        return `<article class="review-media-card">${videoCard(youtubeId(logo.url), logo.name, badge)}${paragraph(key, 'text-slate-500 text-sm leading-relaxed mt-3 px-1')}</article>`;
+        const slug = Object.entries(TV_LOGOS).find(([k]) => logo.name.includes(k))?.[1];
+        const logoSrc = slug && fs.existsSync(path.join(ROOT, 'images', 'media', slug + '.png')) ? asset('/images/media/' + slug + '.png') : asset(logo.image);
+        const badge = `<span class="review-video-logo"><img src="${logoSrc}" alt="${esc(logo.name)}" loading="lazy"></span>`;
+        // TV reports open on YouTube, like the stage videos (Denys, 29/11/2026).
+        const id = youtubeId(logo.url);
+        const card = `<a class="review-video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="${thumbnail(id)}" alt="" loading="lazy" decoding="async"><span class="review-video-shade" aria-hidden="true"></span>${badge}<span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${esc(logo.name)}</span><span class="sr-only"> — YouTube</span></a>`;
+        return `<article class="review-media-card">${card}${paragraph(key, 'text-slate-500 text-sm leading-relaxed mt-3 px-1')}</article>`;
     }).join('');
-    const pressRows = PRESS_LINKS.map(([name, type, url]) => `<a class="review-press-row" href="${external(url)}" target="_blank" rel="noopener"><span><strong>${esc(name)}</strong><small data-i18n="home.${type}">${text(type)}</small></span></a>`).join('');
-    const mediaPage = section(header('label_media', 'media_heading') + `<h2 class="review-subtitle" data-i18n="home.media_tv">${text('media_tv')}</h2><div class="grid md:grid-cols-3 gap-6">${tvCards}</div><h2 class="review-subtitle mt-10" data-i18n="home.media_press">${text('media_press')}</h2><div class="glass p-2 md:p-3">${pressRows}</div>`) + videoDialog;
+    const pressCards = PRESS_LINKS.map(([name, type, url, headline, summary, date]) => `<article class="glass review-press-card"><div class="review-press-top"><span class="section-label" data-i18n="home.${type}">${text(type)}</span><span class="review-press-date">${esc(date)}</span></div><strong class="review-press-outlet">${esc(name)}</strong><h3>${esc(headline)}</h3><p class="review-press-summary">${esc(summary)}</p><div class="review-press-action"><a class="review-pill" href="${external(url)}" target="_blank" rel="noopener">${span('read_article')}</a></div></article>`).join('');
+    const mediaPage = section(header('label_media', 'media_heading') + `<h2 class="review-subtitle" data-i18n="home.media_tv">${text('media_tv')}</h2><div class="grid md:grid-cols-3 gap-6">${tvCards}</div><h2 class="review-subtitle mt-10" data-i18n="home.media_press">${text('media_press')}</h2><div class="grid md:grid-cols-3 gap-6">${pressCards}</div>`);
 
     const field = (key, input) => `<div><label class="form-label" for="f-${key}" data-i18n="home.field_${key}">${text('field_' + key)}</label>${input}</div>`;
     const option = (value, key) => `<option value="${value}" data-i18n="home.${key}">${text(key)}</option>`;

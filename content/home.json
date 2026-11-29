@@ -96,19 +96,19 @@
       "es": "En los medios"
     },
     "globo_context": {
-      "pt": "Reportagem sobre o espetáculo",
-      "en": "Coverage of the show",
-      "es": "Reportaje sobre el espectáculo"
+      "pt": "Reportagem da TV Globo sobre o show de Na Ponta dos Pés no Teatro Raul Cortez, em Duque de Caxias.",
+      "en": "TV Globo report on the Na Ponta dos Pés show at Teatro Raul Cortez, in Duque de Caxias.",
+      "es": "Reportaje de TV Globo sobre el show Na Ponta dos Pés en el Teatro Raul Cortez, en Duque de Caxias."
     },
     "record_context": {
-      "pt": "Cobertura do trabalho de Denys Jackson",
-      "en": "Coverage of Denys Jackson’s work",
-      "es": "Cobertura del trabajo de Denys Jackson"
+      "pt": "Reportagem da TV Record sobre o show no Teatro Raul Cortez, em Duque de Caxias.",
+      "en": "TV Record report on the show at Teatro Raul Cortez, in Duque de Caxias.",
+      "es": "Reportaje de TV Record sobre el show en el Teatro Raul Cortez, en Duque de Caxias."
     },
     "multishow_context": {
-      "pt": "Participação no programa Te Vejo no After",
-      "en": "Appearance on Te Vejo no After",
-      "es": "Participación en Te Vejo no After"
+      "pt": "Participação de Denys Jackson no programa Te Vejo no After, do Multishow.",
+      "en": "Denys Jackson on Multishow’s Te Vejo no After.",
+      "es": "Participación de Denys Jackson en el programa Te Vejo no After, de Multishow."
     },
     "view_report": {
       "pt": "Ver reportagem",
@@ -669,6 +669,16 @@
       "pt": "Leve o show para sua cidade",
       "en": "Bring the show to your city",
       "es": "Lleva el show a tu ciudad"
+    },
+    "read_article": {
+      "pt": "Ler matéria",
+      "en": "Read article",
+      "es": "Leer nota"
+    },
+    "government": {
+      "pt": "Prefeitura",
+      "en": "City hall",
+      "es": "Alcaldía"
     }
   },
   "materials": {

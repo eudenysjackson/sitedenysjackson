@@ -51,7 +51,12 @@ for (const lang of ['pt','en','es']) {
     assert.equal((show.match(/review-show-card/g) || []).length, 4, 'Four show cards');
     const media = pages['na-midia.html'];
     assert.equal((media.match(/class="review-media-card"/g) || []).length, 3, 'TV reports shown as video previews');
-    assert.equal((media.match(/class="review-press-row"/g) || []).length, 3);
+    assert.equal((media.match(/class="glass review-press-card"/g) || []).length, 6, 'Press coverage as cards with headline');
+    assert.equal((media.match(/class="review-press-summary"/g) || []).length, 6, 'Every article has a summary');
+    assert(media.includes('../images/media/globo.png'), 'Trimmed TV logos are used');
+    assert(media.includes('Teatro Raul Cortez, em Caxias, recebe tributo a Michael Jackson'));
+    assert(!media.includes('id="video-dialog"') && !media.includes('data-video='), 'TV reports open on YouTube');
+    assert.equal((media.match(/<a class="review-video" href="https:\/\/www\.youtube\.com\/watch\?v=/g) || []).length, 3);
     const contact = pages['contato.html'];
     assert(contact.includes('id="contact-form" action="https://formspree.io/f/xwvwgzjp" method="POST"'), 'Original form service restored');
     for (const name of ['name', 'email', 'whatsapp', 'subject', 'cidade_evento', 'local_evento', 'data_evento', 'venda_ingressos', 'message', '_gotcha']) assert(contact.includes(`name="${name}"`), 'Form field ' + name);
