@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { render, element } = require('./build-static');
+const { instagramCode, flyerPath } = require('./fetch-show-flyers');
 const ROOT = path.resolve(__dirname, '..');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const read = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', name + '.json'), 'utf8'));
@@ -187,20 +188,31 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
         + `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4 text-center review-heading"><h2 class="section-title" data-i18n="home.video_title">${text('video_title')}</h2><p class="text-slate-500 mt-3" data-i18n="home.videos_hint">${text('videos_hint')}</p></div>${videoMarquee()}</section>`
         + `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4 text-center review-heading"><h2 class="section-title" data-i18n="home.gallery_title">${text('gallery_title')}</h2></div>${marquee()}<div class="text-center mt-10">${contact}</div></section>` + photoDialog;
 
-    const showDate = date => {
-        const [y, m, d] = date.split('-').map(Number);
-        const month = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][m - 1];
-        if (!y || !month || !d) throw new Error('Invalid show date: ' + date);
-        return `<div class="show-date"><span class="day">${d}</span><span class="month">${month}</span></div>`;
-    };
+    // Agenda: every show is a 4:5 card (Instagram post format). Flyer source, in order: the
+    // Instagram post's image (saved by fetch-show-flyers.js), an uploaded flyer, or a poster
+    // generated in the site's colours.
+    const MONTHS = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
     const showCards = upcomingShows(data.shows.shows, now).map(s => {
-        const info = `${showDate(s.date)}<div class="show-info"><div class="venue">${esc(s.venue)}</div><div class="city">${esc(s.city)}</div>${s.time ? `<div class="time">${esc(s.time)}</div>` : ''}</div>`;
-        const ticket = s.ticket_url && s.status !== 'esgotado' ? `<a href="${external(s.ticket_url)}" target="_blank" rel="noopener" class="${s.banner ? 'show-banner-btn' : 'btn-primary text-sm py-2 px-4'}">${span('buy_ticket')}</a>` : s.status === 'esgotado' ? '<span class="show-status esgotado">Esgotado</span>' : '';
-        if (s.banner) return `<div class="show-card-banner" data-show-date="${s.date}"><img src="${asset(s.banner)}" alt="${esc(s.venue)}" class="show-banner-img"><div class="show-banner-overlay">${s.hide_info ? '' : `<div class="show-banner-info">${info}</div>`}${ticket}</div></div>`;
-        return `<div class="glass show-card" data-show-date="${s.date}">${info}${ticket}</div>`;
+        const [y, m, d] = s.date.split('-').map(Number);
+        if (!y || !MONTHS[m - 1] || !d) throw new Error('Invalid show date: ' + s.date);
+        const code = s.instagram_url ? instagramCode(s.instagram_url) : null;
+        if (s.instagram_url && !code) throw new Error('Invalid Instagram post link: ' + s.instagram_url);
+        const post = code ? `https://www.instagram.com/p/${code}/` : '';
+        const flyer = code && fs.existsSync(flyerPath(code)) ? asset('/images/shows/' + code + '.jpg') : s.banner ? asset(s.banner) : '';
+        const label = `${d} ${MONTHS[m - 1]}${s.time ? ' · ' + s.time : ''} — ${s.venue}, ${s.city}`;
+        const art = flyer
+            ? `<img src="${flyer}" alt="Flyer: ${esc(label)}" loading="lazy" decoding="async">`
+            : `<div class="review-poster" role="img" aria-label="${esc(label)}"><span class="review-poster-brand">Na Ponta dos Pés</span><span class="review-poster-day">${d}</span><span class="review-poster-month">${MONTHS[m - 1]} ${y}</span><span class="review-poster-venue">${esc(s.venue)}</span><span class="review-poster-city">${esc(s.city)}${s.time ? ' · ' + esc(s.time) : ''}</span></div>`;
+        const flyerBox = post ? `<a class="review-flyer" href="${post}" target="_blank" rel="noopener">${art}</a>` : `<div class="review-flyer">${art}</div>`;
+        // The action is always "Comprar ingresso" (Denys, 29/11/2026); until the ticket link is
+        // filled in the editor it shows disabled. Only a sold-out show replaces it.
+        const action = s.status === 'esgotado' ? `<span class="review-sold-out">Esgotado</span>`
+            : s.ticket_url ? `<a href="${external(s.ticket_url)}" target="_blank" rel="noopener" class="btn-primary w-full">${span('buy_ticket')}</a>`
+            : `<span class="btn-primary w-full review-btn-disabled" aria-disabled="true">${span('buy_ticket')}</span>`;
+        return `<article class="review-show" data-show-date="${s.date}">${flyerBox}${action ? `<div class="review-show-action">${action}</div>` : ''}</article>`;
     });
-    const agendaEmpty = `<div id="shows-empty" class="text-center py-12"${showCards.length ? ' hidden' : ''}><span class="review-empty-icon">${ICONS.calendar}</span><p class="text-slate-500 text-lg font-semibold" data-i18n="home.agenda_soon">${text('agenda_soon')}</p><p class="text-slate-400 text-sm mt-2" data-i18n="home.agenda_follow">${text('agenda_follow')}</p><div class="flex flex-wrap gap-3 justify-center mt-6"><a class="review-btn-glass" href="${external(site.social.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}Instagram</a></div></div>`;
-    const agendaPage = section(header('label_agenda', 'agenda_heading') + `<div class="glass-strong p-6 md:p-8"><div id="shows-list" class="space-y-4">${showCards.join('')}</div>${agendaEmpty}</div>`, 'max-w-4xl');
+    const agendaEmpty = `<div id="shows-empty" class="glass-strong p-6 md:p-8 text-center py-12"${showCards.length ? ' hidden' : ''}><span class="review-empty-icon">${ICONS.calendar}</span><p class="text-slate-500 text-lg font-semibold" data-i18n="home.agenda_soon">${text('agenda_soon')}</p><p class="text-slate-400 text-sm mt-2" data-i18n="home.agenda_follow">${text('agenda_follow')}</p><div class="flex flex-wrap gap-3 justify-center mt-6"><a class="btn-primary" href="${whatsapp}" target="_blank" rel="noopener">${span('agenda_city')}</a><a class="review-btn-glass" href="${external(site.social.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}Instagram</a></div></div>`;
+    const agendaPage = section(header('label_agenda', 'agenda_heading') + `<div id="shows-list" class="review-shows-grid">${showCards.join('')}</div>${agendaEmpty}`, 'max-w-5xl');
 
     const tvCards = social_proof.logos.filter(logo => /youtube\.com|youtu\.be/.test(logo.url)).map(logo => {
         const key = logo.name.includes('Globo') ? 'globo_context' : logo.name.includes('Record') ? 'record_context' : 'multishow_context';

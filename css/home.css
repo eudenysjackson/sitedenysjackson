@@ -129,9 +129,26 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .review-hours { display: inline-flex; padding: .3rem .8rem; border-radius: 999px; background: rgba(67,56,202,.1); color: #4338ca; font-size: .75rem; font-weight: 800; }
 .review-heading h2.section-title { margin-top: .5rem; }
 
-/* ===== Agenda ===== */
+/* ===== Agenda: shows as 4:5 posts ===== */
+.max-w-5xl { max-width: 64rem; }
 .review-empty-icon { display: block; width: 56px; height: 56px; margin: 0 auto 1rem; color: #cbd5e1; }
 #shows-list:empty { display: none; }
+.review-shows-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+.review-show { display: flex; flex-direction: column; gap: .9rem; }
+.review-flyer { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.25rem; border: 1px solid rgba(255,255,255,.7); background: #1a1040; box-shadow: 0 12px 34px rgba(31,41,55,.14); }
+.review-flyer img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+a.review-flyer:hover img { transform: scale(1.03); }
+.review-show-action { display: flex; justify-content: center; }
+.review-show-action .btn-primary, .review-show-action .review-btn-glass { width: 100%; }
+.review-btn-disabled, .review-btn-disabled:hover { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; background: #4338ca; }
+.review-sold-out { display: inline-flex; padding: .7rem 1.4rem; border-radius: 999px; background: rgba(220,38,38,.1); color: #b91c1c; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+/* Poster generated when a show has no flyer yet (same 4:5 format). */
+.review-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.5rem; text-align: center; color: #fff; background: radial-gradient(120% 80% at 50% 0%, rgba(201,169,110,.35), transparent 60%), linear-gradient(160deg, #1a1040 0%, #2d2066 55%, #4338ca 100%); }
+.review-poster-brand { font-size: .7rem; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; color: #c9a96e; }
+.review-poster-day { margin-top: 1.25rem; font-size: 5rem; font-weight: 900; line-height: .9; }
+.review-poster-month { margin-top: .35rem; font-size: .95rem; font-weight: 800; letter-spacing: .3em; }
+.review-poster-venue { margin-top: 1.75rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+.review-poster-city { margin-top: .4rem; font-size: .85rem; color: rgba(255,255,255,.75); }
 
 /* ===== Mídia: rádio, jornais e portais ===== */
 .review-press-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-radius: .75rem; color: #1f2937; transition: background .2s, color .2s; }
@@ -203,6 +220,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4338ca; outline-offs
     .review-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
     .review-fact { display: flex; align-items: center; justify-content: center; text-align: center; padding: .6rem .7rem; border-radius: .9rem; font-size: .75rem; line-height: 1.3; }
     .review-fact-split span { display: block; max-width: 15ch; text-wrap: balance; }
+    /* Agenda: stacked buttons share one width. */
+    #shows-empty .btn-primary, #shows-empty .review-btn-glass { width: 100%; max-width: 280px; }
     /* Long video titles wrap to two lines instead of being cut off. */
     .review-video-title { font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .review-marquee-videos .review-marquee-track { animation-duration: 90s; }

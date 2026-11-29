@@ -157,12 +157,17 @@ collections:
               - { label: "Horário", name: "time", widget: "string", hint: "Ex: 20:00", required: false }
               - { label: "Local", name: "venue", widget: "string", hint: "Nome do teatro/casa de show" }
               - { label: "Cidade", name: "city", widget: "string", hint: "Ex: Rio de Janeiro, RJ" }
-              - { label: "Link p/ Ingresso", name: "ticket_url", widget: "string", required: false }
-              - label: "Banner do Evento"
+              - { label: "Link p/ Ingresso", name: "ticket_url", widget: "string", required: false, hint: "Vira o botão Comprar ingresso embaixo do card. Enquanto estiver vazio, o botão aparece desativado." }
+              - label: "Post do Instagram com o flyer"
+                name: "instagram_url"
+                widget: "string"
+                required: false
+                hint: "Cole o link do post do flyer (ex.: https://www.instagram.com/p/XXXX/). O site baixa a imagem e mostra o card no formato 4:5. Com este campo, não é preciso enviar o banner."
+              - label: "Flyer do Evento (opcional)"
                 name: "banner"
                 widget: "image"
                 required: false
-                hint: "Imagem do banner/flyer do evento. Recomendado: 1600x800px (2:1), JPG ou WebP"
+                hint: "Use só se o flyer não estiver no Instagram. Formato de post 4:5 (1080x1350px), JPG ou WebP."
               - label: "Esconder texto informativo?"
                 name: "hide_info"
                 widget: "boolean"

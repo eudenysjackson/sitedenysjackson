@@ -67,7 +67,21 @@ assert.equal(todayInRio(new Date('2026-12-21T02:30:00Z')), '2026-12-20', 'Evenin
 assert.deepEqual(upcomingShows(sample, new Date('2026-11-29T12:00:00Z')).map(s => s.venue), ['Teatro A'], 'Past and cancelled shows are hidden even when marked confirmed');
 assert.deepEqual(upcomingShows(sample, new Date('2026-12-21T12:00:00Z')), []);
 const withShow = renderReviewPages({ ...data, shows: { shows: sample } }, 'pt', new Date('2026-11-29T12:00:00Z'))['agenda.html'];
-assert(withShow.includes('data-show-date="2026-12-20"') && withShow.includes('Teatro A'), 'Upcoming show uses the original card');
+assert(withShow.includes('data-show-date="2026-12-20"') && withShow.includes('Teatro A'), 'Upcoming show is listed');
+assert(withShow.includes('class="review-flyer"') && withShow.includes('class="review-poster"'), 'Show without flyer gets a generated 4:5 poster');
+assert(withShow.includes('href="https://example.com/a"') && withShow.includes('btn-primary w-full'), 'Ticket button under the card');
+// Instagram flyer link → 4:5 card linking to the post (image downloaded by fetch-show-flyers.js).
+const { instagramCode } = require('./fetch-show-flyers');
+assert.equal(instagramCode('https://www.instagram.com/p/DbT_9qdj8Se/'), 'DbT_9qdj8Se');
+assert.equal(instagramCode('https://instagram.com/reel/DcrbZThlsST/?igsh=abc'), 'DcrbZThlsST');
+assert.equal(instagramCode('https://evil.example/p/DbT_9qdj8Se/'), null);
+assert.equal(instagramCode('javascript:alert(1)'), null);
+const igShow = [{ date: '2026-12-20', venue: 'Teatro A', city: 'Rio', status: 'confirmado', instagram_url: 'https://www.instagram.com/p/ZZZtest123/' }];
+const igAgenda = renderReviewPages({ ...data, shows: { shows: igShow } }, 'pt', new Date('2026-11-29T12:00:00Z'))['agenda.html'];
+assert(igAgenda.includes('href="https://www.instagram.com/p/ZZZtest123/"'), 'Card links to the Instagram post');
+assert(igAgenda.includes('review-btn-disabled') && igAgenda.includes('Comprar ingresso'), 'Without a ticket link the button still reads "Comprar ingresso", disabled');
+assert(!/review-show-action"><a[^>]+instagram/.test(igAgenda), 'The action button never switches to Instagram');
+assert.throws(() => renderReviewPages({ ...data, shows: { shows: [{ ...igShow[0], instagram_url: 'https://evil.example/x' }] } }, 'pt', new Date('2026-11-29T12:00:00Z')), /Instagram post link/);
 assert(!withShow.includes('Teatro B') && !withShow.includes('Teatro C'));
 assert(/id="shows-empty"[^>]*hidden/.test(withShow), 'Empty state hidden when a show exists');
 const noShow = renderReviewPages({ ...data, shows: { shows: sample } }, 'pt', new Date('2026-12-21T12:00:00Z'))['agenda.html'];

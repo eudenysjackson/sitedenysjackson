@@ -47,6 +47,7 @@ async function main() {
             ]);
             if (site.ok && api.ok && cms.ok && (await api.json()).ok) {
                 console.log('PRONTO: site, API e CMS local respondem. Nenhum conteúdo foi publicado.');
+                watchShows();
                 return;
             }
         } catch {}
@@ -54,5 +55,20 @@ async function main() {
     }
     console.error('Serviços não ficaram prontos no prazo.');
     stop(1);
+}
+// When a show is saved in the CMS, download any new Instagram flyer and rebuild the review pages.
+function watchShows() {
+    const { fetchShowFlyers } = require('./fetch-show-flyers');
+    const file = path.join(ROOT, 'content', 'shows.json');
+    let timer = 0;
+    const refresh = async () => {
+        try {
+            await fetchShowFlyers({ log: message => console.log('[agenda] ' + message) });
+            delete require.cache[require.resolve('./build-home-prototype')];
+            require('./build-home-prototype').buildHomePrototype(path.join(ROOT, 'prototipo'));
+        } catch (error) { console.error('[agenda] ' + error.message); }
+    };
+    refresh();
+    fs.watch(file, () => { clearTimeout(timer); timer = setTimeout(refresh, 600); });
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

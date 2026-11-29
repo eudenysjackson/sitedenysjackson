@@ -664,6 +664,11 @@
       "pt": "Clique em um vídeo para assistir.",
       "en": "Click a video to watch.",
       "es": "Haz clic en un video para verlo."
+    },
+    "agenda_city": {
+      "pt": "Leve o show para sua cidade",
+      "en": "Bring the show to your city",
+      "es": "Lleva el show a tu ciudad"
     }
   },
   "materials": {
