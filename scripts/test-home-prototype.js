@@ -2,10 +2,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { renderReviewPages, loadReviewData, upcomingShows, todayInRio, ROUTES } = require('./build-home-prototype');
+const { renderReviewPages, loadReviewData, upcomingShows, todayInRio, ROUTES, BOOKING_ROUTE } = require('./build-home-prototype');
 const data = loadReviewData();
 for (const lang of ['pt','en','es']) {
-    const pages = renderReviewPages(data, lang);
+    const all = renderReviewPages(data, lang);
+    // Booking kit: separate page, sent by link only.
+    const booking = all[BOOKING_ROUTE];
+    assert(booking, 'Booking kit page exists');
+    assert(booking.includes('name="robots" content="noindex, nofollow"'), 'Booking kit is not indexed');
+    assert.equal((booking.match(/class="glass review-doc"/g) || []).length, 5, 'Five documents to download');
+    assert(booking.includes('review-doc-wide') && booking.includes('drive.google.com/drive/folders/'), 'Press photos folder');
+    assert(booking.includes('href="https://wa.me/'), 'WhatsApp contact');
+    for (const [name, html] of Object.entries(all)) assert(!html.includes('href="' + BOOKING_ROUTE + '"'), name + ' never links to the booking kit');
+    const pages = Object.fromEntries(Object.entries(all).filter(([name]) => name !== BOOKING_ROUTE));
     assert.equal(Object.keys(pages).length, 6);
     assert(!('imprensa-contratacao.html' in pages), 'Press/booking page withheld until its access model is decided');
     const titles = new Set();

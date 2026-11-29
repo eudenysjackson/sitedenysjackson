@@ -704,6 +704,76 @@
       "pt": "Escolher data",
       "en": "Choose date",
       "es": "Elegir fecha"
+    },
+    "label_booking": {
+      "pt": "Material para contratantes",
+      "en": "Booking kit",
+      "es": "Material para contratantes"
+    },
+    "booking_title": {
+      "pt": "Na Ponta dos Pés",
+      "en": "Na Ponta dos Pés",
+      "es": "Na Ponta dos Pés"
+    },
+    "booking_intro": {
+      "pt": "Tudo o que você precisa para avaliar e programar o espetáculo:\napresentação, formatos, vídeos e documentos técnicos.",
+      "en": "Everything you need to evaluate and book the show:\noverview, formats, videos and technical documents.",
+      "es": "Todo lo que necesitas para evaluar y programar el espectáculo:\npresentación, formatos, videos y documentos técnicos."
+    },
+    "booking_formats_title": {
+      "pt": "Formatos e estrutura",
+      "en": "Formats and set-up",
+      "es": "Formatos y estructura"
+    },
+    "booking_formats_body": {
+      "pt": "O espetáculo se adapta a teatros, arenas e festivais. A montagem (Bad ou Dangerous), o tamanho do ballet e os recursos cênicos são definidos com a produção conforme o espaço, as dimensões do palco e a estrutura técnica da casa. O rider técnico traz as necessidades de som, luz, palco e camarins.",
+      "en": "The show adapts to theaters, arenas and festivals. The production (Bad or Dangerous), the size of the ballet and the stage resources are defined with our team according to the venue, stage size and technical set-up. The technical rider lists sound, lighting, stage and dressing-room needs.",
+      "es": "El espectáculo se adapta a teatros, arenas y festivales. El montaje (Bad o Dangerous), el tamaño del ballet y los recursos escénicos se definen con producción según el espacio, las dimensiones del escenario y la estructura técnica. El rider técnico detalla las necesidades de sonido, luz, escenario y camerinos."
+    },
+    "booking_videos": {
+      "pt": "Vídeos do espetáculo",
+      "en": "Show videos",
+      "es": "Videos del espectáculo"
+    },
+    "booking_docs": {
+      "pt": "Documentos",
+      "en": "Documents",
+      "es": "Documentos"
+    },
+    "booking_photos": {
+      "pt": "Fotos e vídeos para divulgação",
+      "en": "Photos and videos for promotion",
+      "es": "Fotos y videos para difusión"
+    },
+    "booking_photos_body": {
+      "pt": "Pasta com fotos e vídeos em alta resolução para material de divulgação.",
+      "en": "Folder with high-resolution photos and videos for promotional use.",
+      "es": "Carpeta con fotos y videos en alta resolución para difusión."
+    },
+    "download": {
+      "pt": "Baixar",
+      "en": "Download",
+      "es": "Descargar"
+    },
+    "open_folder": {
+      "pt": "Abrir pasta",
+      "en": "Open folder",
+      "es": "Abrir carpeta"
+    },
+    "large_file": {
+      "pt": "PDF · arquivo grande",
+      "en": "PDF · large file",
+      "es": "PDF · archivo grande"
+    },
+    "booking_contact_title": {
+      "pt": "Vamos levar o show para o seu evento?",
+      "en": "Shall we bring the show to your event?",
+      "es": "¿Llevamos el show a tu evento?"
+    },
+    "booking_contact_body": {
+      "pt": "Fale com a produção para consultar datas, formatos e condições.",
+      "en": "Talk to our production team about dates, formats and terms.",
+      "es": "Habla con producción para consultar fechas, formatos y condiciones."
     }
   },
   "materials": {
@@ -711,7 +781,8 @@
     "media_kit": "https://drive.google.com/file/d/1AtByZEfUu7iLB3RwfpdvW74_4BgLxElW/view",
     "synopsis": "https://drive.google.com/file/d/1TwG1evkEzEm4G8NLfuLtN8GfC9-SJfeD/view",
     "credits": "https://drive.google.com/file/d/1rZC9AQk5F2yxurMFr08a0A1JPT5t4FfL/view",
-    "rider": "https://drive.google.com/file/d/1VCsT6gTsZ3wt3yMBIlSJpXcPNIEdYzcf/view"
+    "rider": "https://drive.google.com/file/d/1VCsT6gTsZ3wt3yMBIlSJpXcPNIEdYzcf/view",
+    "photos": "https://drive.google.com/drive/folders/1VKnQE7eK_s35VMi1c1CLgT4x7lsawTrO"
   },
   "training": [
     {

@@ -15,6 +15,8 @@ const ROUTES = [
     ['na-midia.html', 'nav_media'], ['contato.html', 'nav_contact']
 ];
 const FORM_ACTION = 'https://formspree.io/f/xwvwgzjp';
+// Booking kit for contractors: not in the menu, not indexed, sent by the production team by link.
+const BOOKING_ROUTE = 'material-contratante-np26.html';
 // Stage videos from the "Na Ponta dos Pés" series on Denys's YouTube channel (@DenysJacksonn).
 const STAGE_VIDEOS = [
     ['EdJmy1GW2JU', 'Dangerous'], ['sNOG6Jkn9KY', 'Medley Off the Wall'], ['Jbhx3hliuDM', 'Remember the Time'],
@@ -259,10 +261,22 @@ ${field('message', '<textarea id="f-message" name="message" required rows="5" cl
     if (training.length && !Number.isFinite(totalHours)) throw new Error('Invalid training hours');
     const courseCards = training.map(c => `<article class="glass review-course"><span class="review-hours">${c.hours}h</span><h3 data-i18n="home.${c.course}">${text(c.course)}</h3><p class="review-course-type" data-i18n="home.${c.type}">${text(c.type)}</p><p class="review-course-meta">${esc(c.institution)} · ${Number(c.year)}</p></article>`).join('');
     const trainingSection = training.length ? section(`<div class="text-center review-heading"><span class="section-label" data-i18n="home.label_training">${text('label_training')}</span><h2 class="section-title" data-i18n="home.training_title">${text('training_title')}</h2><p class="text-slate-500 mt-3" data-i18n="home.training_intro">${text('training_intro')}</p></div><div class="review-training-grid">${courseCards}</div>`) : '';
-    const bodies = [homePage, artist + trainingSection, showPage, agendaPage, mediaPage, contactPage];
-    const descriptions = ['hero_description', 'artist_body', 'show_body', 'agenda_follow', 'globo_context', 'contact_body'];
+    // Booking kit page (sent by link; never linked from the public pages).
+    const docTypes = { release: 'pdf', media_kit: 'large_file', synopsis: 'pdf', credits: 'pdf', rider: 'pdf' };
+    const docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+    const folderIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+    const docCards = Object.keys(docTypes).filter(key => home.materials[key]).map(key => `<article class="glass review-doc"><span class="review-doc-icon">${docIcon}</span><h3 data-i18n="home.${key}">${text(key)}</h3><p data-i18n="home.${docTypes[key]}">${text(docTypes[key])}</p><a class="review-pill" href="${external(home.materials[key], 'drive.google.com')}" target="_blank" rel="noopener">${span('download')}</a></article>`).join('');
+    const photosCard = home.materials.photos ? `<article class="glass review-doc review-doc-wide"><span class="review-doc-icon">${folderIcon}</span><div><h3 data-i18n="home.booking_photos">${text('booking_photos')}</h3><p data-i18n="home.booking_photos_body">${text('booking_photos_body')}</p></div><a class="review-pill" href="${external(home.materials.photos, 'drive.google.com')}" target="_blank" rel="noopener">${span('open_folder')}</a></article>` : '';
+    const bookingVideos = ['EdJmy1GW2JU', 'uNfDsWxDfVc', 'rUvqs14QX-g'].map(id => STAGE_VIDEOS.find(v => v[0] === id)).filter(Boolean).map(([id, title]) => linkCard(`https://www.youtube.com/watch?v=${id}`, title, thumbnail(id), 'youtube', false)).join('');
+    const bookingPage = section(header('label_booking', 'booking_title') + `<p class="text-slate-500 text-center max-w-2xl mx-auto mb-8 review-booking-intro" data-i18n="home.booking_intro">${text('booking_intro')}</p><div class="glass-strong p-6 md:p-10 review-copy">${paragraph('show_intro')}<ul class="review-facts">${facts}</ul></div><div class="grid md:grid-cols-2 gap-6 mt-6">${showCard('bad')}<article class="glass p-6 md:p-8 review-show-card"><span class="section-label" data-i18n="home.label_booking">${text('label_booking')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-3" data-i18n="home.booking_formats_title">${text('booking_formats_title')}</h2>${paragraph('booking_formats_body')}</article></div>`)
+        + section(`<h2 class="review-subtitle" data-i18n="home.booking_videos">${text('booking_videos')}</h2><div class="grid md:grid-cols-3 gap-6">${bookingVideos}</div>`)
+        + section(`<h2 class="review-subtitle" data-i18n="home.booking_docs">${text('booking_docs')}</h2><div class="review-docs-grid">${docCards}${photosCard}</div>`)
+        + section(`<div class="glass-strong p-6 md:p-10 text-center"><h2 class="text-2xl font-black text-slate-800" data-i18n="home.booking_contact_title">${text('booking_contact_title')}</h2><p class="text-slate-500 mt-3" data-i18n="home.booking_contact_body">${text('booking_contact_body')}</p><div class="flex flex-wrap gap-3 justify-center mt-6"><a class="btn-primary" href="${whatsapp}" target="_blank" rel="noopener">${span('contact_cta')}</a><a class="review-btn-glass" href="mailto:${esc(site.email)}">${ICONS.mail}${esc(site.email)}</a></div></div>`);
+
+    const bodies = [homePage, artist + trainingSection, showPage, agendaPage, mediaPage, contactPage, bookingPage];
+    const descriptions = ['hero_description', 'artist_body', 'show_body', 'agenda_follow', 'globo_context', 'contact_body', 'booking_intro'];
     const pages = {};
-    ROUTES.forEach(([route, titleKey], i) => {
+    [...ROUTES, [BOOKING_ROUTE, 'label_booking']].forEach(([route, titleKey], i) => {
         const homeRoute = i === 0;
         const nav = navMarkup(route);
         const footer = `<footer class="footer pt-4 pb-4"><div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400"><p>© ${now.getFullYear()} <span data-i18n="footer.copyright">Criado por Denys Jackson</span></p><p class="mt-1">CNPJ ${esc(site.cnpj)}</p></div></footer>`;
@@ -288,4 +302,4 @@ function buildHomePrototype(output = path.join(ROOT, '_site', 'prototipo')) {
     console.log(`Development review generated: ${Object.keys(pages).length} separate pages using original components.`);
 }
 if (require.main === module) buildHomePrototype(process.argv.includes('--source') ? path.join(ROOT, 'prototipo') : undefined);
-module.exports = { renderReviewPages, buildHomePrototype, loadReviewData, upcomingShows, todayInRio, ROUTES };
+module.exports = { renderReviewPages, buildHomePrototype, loadReviewData, upcomingShows, todayInRio, ROUTES, BOOKING_ROUTE };
