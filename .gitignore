@@ -1,1 +1,26 @@
 _site/
+
+# Segredos e credenciais: nunca enviar
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials*.json
+*token*.txt
+
+# Material privado e de trabalho local
+CLAUDE.md
+.claude/
+conversations*.json
+*.docx
+*.xlsx
+*.bak
+test-results/
+
+# Dependências e ferramentas locais
+node_modules/
