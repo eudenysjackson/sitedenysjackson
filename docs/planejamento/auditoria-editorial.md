@@ -4,9 +4,9 @@
 
 Foram catalogadas 2.408 entradas nas listagens públicas de 127 pastas, incluindo pastas e arquivos, sem baixar o acervo bruto. Treze pastas do acervo retornam exatamente 50 itens: a listagem pública pode representar apenas uma página; não há garantia de inventário integral do acervo. O catálogo amplo permanece no workspace, fora do Git.
 
-A pasta profissional retornou 51 entradas: duas subpastas, seis PDFs, uma imagem “Leia primeiro”, 36 fotos (34 JPEG e dois CR2) e seis vídeos MOV. O CSV registra todas essas entradas, links, data de modificação e grau de inspeção. A data de modificação é metadata do Drive; não prova versão editorial nem aprovação.
+A pasta profissional retornou 51 entradas: duas subpastas, seis PDFs, uma imagem “Leia primeiro”, 36 fotos (34 JPEG e dois CR2) e seis vídeos MOV. O CSV registra todas essas entradas, data de modificação e grau de inspeção; os links do acervo ficam só no Drive. A data de modificação é metadata do Drive; não prova versão editorial nem aprovação.
 
-Foram lidos integralmente os textos dos seis PDFs e inspecionados o guia inicial, páginas selecionadas do kit e miniaturas dos 34 JPEGs. PDFs escaneados em outras pastas não foram procurados por OCR em massa. Os seis MOV foram listados, não assistidos. Os RAW não foram abertos. Os sete certificados ligados ao kit foram lidos localmente; seus originais e dados pessoais não são copiados para o repositório.
+Foram lidos integralmente os textos dos seis PDFs e inspecionados o guia inicial, páginas selecionadas do kit e miniaturas dos 34 JPEGs. PDFs escaneados em outras pastas não foram procurados por OCR em massa. Os seis MOV foram listados, não assistidos. Os RAW não foram abertos. Documentos pessoais não são copiados para o repositório.
 
 ## Fontes profissionais principais
 
@@ -17,7 +17,7 @@ Foram lidos integralmente os textos dos seis PDFs e inspecionados o guia inicial
 | Sinopse 2026 | 1 | Página do espetáculo e ficha de apresentação | [Sinopse](https://drive.google.com/file/d/1TwG1evkEzEm4G8NLfuLtN8GfC9-SJfeD/view) |
 | Ficha técnica e elenco 2026 | 1 | Créditos, produção e equipe variável | [Ficha técnica](https://drive.google.com/file/d/1rZC9AQk5F2yxurMFr08a0A1JPT5t4FfL/view) |
 | Rider técnico 2026 | 4 | Download de produção e informações técnicas contextualizadas | [Rider](https://drive.google.com/file/d/1VCsT6gTsZ3wt3yMBIlSJpXcPNIEdYzcf/view) |
-| Projeto pedagógico / SALIC 573382 | 2 | Contexto de ação formativa proposta; não tratar como programação confirmada | [Projeto pedagógico](https://drive.google.com/file/d/19KDvrdfqG71AaT7lpXxGcq6NckPczjOO/view) |
+| Projeto pedagógico / SALIC 573382 | 2 | Contexto de ação formativa proposta; não tratar como programação confirmada | Somente no Drive |
 
 O mídia kit tem 71.087.912 bytes (cerca de 67,8 MiB). Para download no site, preparar futuramente versão otimizada e informar tamanho; não substituir o original do Drive nesta etapa.
 
@@ -27,7 +27,7 @@ O mídia kit tem 71.087.912 bytes (cerca de 67,8 MiB). Para download no site, pr
 |---|---|---|---|
 | Apresentação da capa | H1 vazio, campos e botões desativados | Identificação clara de artista/espetáculo | Criar H1 e CTAs em HTML |
 | Artista/produtor | Biografia longa e genérica em alguns trechos | Trajetória datada e formação cultural | Organizar biografia própria e linha do tempo |
-| Formação | Texto genérico sobre estudos | 464h declaradas; soma confere nos sete certificados | Usar resumo de formação complementar, sem equiparar a diploma |
+| Formação | Texto genérico sobre estudos | 464h declaradas no mídia kit | Usar resumo de formação complementar, sem equiparar a diploma |
 | Espetáculo | Cards centrados em Dangerous | Bad como montagem 2026; alternância Bad/Dangerous | Atualizar destaque e preservar histórico contextualizado |
 | Formato | Não explica de modo direto todos os dados de contratação | 90 min, livre, fonogramas e dublagem interpretativa | Adicionar ficha clara na página do espetáculo |
 | Vídeos | Dois vídeos Dangerous | Seis MOV Bad e quatro links Instagram na p. 5 do kit | Selecionar conteúdo atual; decidir edição/hospedagem antes de incorporar |

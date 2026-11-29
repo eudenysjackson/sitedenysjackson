@@ -44,7 +44,7 @@ Revise `git diff` e envie somente as alterações desejadas à branch de desenvo
 git push origin development/novo-site
 ```
 
-Não envie chats privados, certificados ou acervo bruto. O workflow de desenvolvimento valida e gera arquivos, sem deploy. Não abra merge/push para main para testar. Nunca use o painel oficial antigo para homologação: ele permanece inalterado e pode gravar em produção.
+Não envie chats privados, documentos pessoais ou acervo bruto. O workflow de desenvolvimento valida e gera arquivos, sem deploy. Não abra merge/push para main para testar. Nunca use o painel oficial antigo para homologação: ele permanece inalterado e pode gravar em produção.
 
 ## Limites de acesso
 
@@ -54,7 +54,7 @@ Na nuvem, processos não são preservados por snapshots: ao retomar, execute nov
 
 ## Estado observado do GitHub Actions
 
-Em 29/10/2026, a execução de desenvolvimento 40899393785 falhou antes de iniciar qualquer etapa. A anotação oficial do GitHub foi: “The job was not started because your account is locked due to a billing issue.” Portanto, o CI remoto está bloqueado pela conta, não é uma reprovação dos testes. Os testes e a homologação descritos acima foram executados localmente e passaram. Resolver a cobrança/limitação na conta GitHub é uma ação externa caso se queira ativar o CI; isso não bloqueia desenvolvimento local nem push para a branch. Nenhuma configuração de cobrança foi alterada.
+Em 29/10/2026, uma execução de desenvolvimento não chegou a iniciar por uma restrição temporária da conta, sem relação com os testes. Os testes e a homologação descritos acima foram executados localmente e passaram. Se o CI remoto voltar a não iniciar, tratar como questão da conta, não do código.
 
 
 ## Revisar a nova Home
@@ -80,4 +80,4 @@ node scripts/build-static.js
 
 A versão gerada fica em `/_site/prototipo/index.html`. Textos não são atualizados por fetch nessa revisão. Fotos de capa e biografia continuam vindo das respectivas coleções originais. O CSS original foi preservado; utilitários Tailwind 3.4.17 compilados localmente estão versionados para dispensar CDN na revisão.
 
-Atualização de cobrança: o suporte confirmou o desbloqueio no tíquete #4925448 e a execução 40925939179 do Actions passou. O registro anterior de bloqueio acima é histórico. Validação de desenvolvimento continua sem deploy.
+O GitHub Actions voltou a executar normalmente em 29/10/2026. Validação de desenvolvimento continua sem deploy.

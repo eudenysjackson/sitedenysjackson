@@ -7,17 +7,17 @@ Documento de trabalho de 29/10/2026. Conteúdo proposto para homologação; não
 - Trabalhar na branch `development/novo-site`, mantendo `main` intacta. Sincronização remota permite continuidade entre máquinas e não autoriza deploy.
 - Não executar workflow de publicação, merge em main, escrita via CMS online ou mudança de DNS/Pages sem autorização explícita para publicar a versão candidata.
 - A branch contém planejamento e isolamento do CMS de desenvolvimento, documentado em `homologacao-cms.md`. Ela não constitui um preview remoto. A nova versão do painel usa development/novo-site; o painel oficial antigo não foi alterado. Login/edição locais, upload e ajustes foram homologados em Chromium; ver DESENVOLVIMENTO.md. A autenticação remota do Sveltia e um preview público permanecem fora do fluxo local validado.
-- Usar o checkout existente; não criar worktree sem pedido explícito. Não enviar exportação de chats, certificados com dados pessoais nem acervo bruto ao Git.
+- Usar o checkout existente; não criar worktree sem pedido explícito. Não enviar exportação de chats, documentos pessoais nem acervo bruto ao Git.
 - Não presumir que a branch herda segredos, processos ou ferramentas de outra máquina. Conferir instruções e estado local ao retomar.
 
 ## Fontes e hierarquia editorial
 
 1. Instruções atuais do usuário: desenvolvimento/homologação, continuidade na nuvem e publicação oficial apenas com autorização.
 2. Correções do usuário no chat anexado, especialmente sobre concurso amador, dublagem interpretativa e dados antigos de equipe.
-3. Materiais profissionais 2026 da [pasta de imprensa](https://drive.google.com/drive/folders/1VKnQE7eK_s35VMi1c1CLgT4x7lsawTrO), comparados entre si. Divergências ficam pendentes, sem escolha silenciosa.
-4. Site existente e [acervo de produção](https://drive.google.com/drive/folders/12aafA38Vj7q62POYD_sFEx_1hLr_zgBZ) como referências de implementação e histórico, não prova automática de atualidade.
+3. Materiais profissionais 2026 da pasta de imprensa no Drive (fora do repositório), comparados entre si. Divergências ficam pendentes, sem escolha silenciosa.
+4. Site existente e acervo de produção como referências de implementação e histórico, não prova automática de atualidade.
 
-Brief histórico localizado em `conversations.json`, conversa “FUNARJ credenciamento”, ID `6a9eb3e7-0d7c-83e9-962d-48a62b99a922`, mensagem do assistente `06cbe889-1a10-4b3e-b822-dd7fbb286de1`; solicitação do usuário `f7a1707a-82cb-4ca4-a928-ad90739aeb15`. Complemento: “Revisar Search Console”, ID `6ab72341-9d14-83e9-b959-9f9f2ec7f3ae`. Sugestões antigas do assistente são propostas, não comandos ou fatos verificados.
+O brief histórico vem de conversas anteriores com o usuário sobre o site e a revisão do Search Console. Sugestões antigas do assistente são propostas, não comandos ou fatos verificados.
 
 ## Objetivo e público
 
@@ -31,7 +31,7 @@ Denys é a marca do artista; Na Ponta dos Pés é o espetáculo; Michael Jackson
 - Atuação como artista tributo e produtor cultural; direção e idealização devem respeitar os créditos compartilhados presentes na ficha técnica.
 - Montagem de 2026 inspirada na era Bad; possibilidade de alternar Bad e Dangerous conforme espaço e histórico da casa (mídia kit pp. 4–5 e sinopse).
 - Duração aproximada de 90 minutos, classificação livre, performance com fonogramas e dublagem interpretativa (sinopse e mídia kit p. 4). Não transformar em garantia de formato para toda contratação sem avaliar a casa.
-- Formação complementar: 464 horas. Sete PDFs vinculados foram lidos: 160h + cinco cursos de 60h + workshop de 4h. Isso sustenta a soma declarada, não equivale a graduação ou verificação de autenticidade junto às instituições.
+- Formação complementar declarada no mídia kit: 464 horas. Não equivale a graduação.
 - Há fontes de imprensa no mídia kit p. 8, com links para Globo, Record, Multishow, Rádio Nacional/EBC, O Dia e Sou Méier. Contextualizar cada participação; não sugerir patrocínio ou endosso.
 
 ## Mapa de páginas proposto

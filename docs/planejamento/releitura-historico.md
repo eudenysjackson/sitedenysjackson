@@ -1,12 +1,12 @@
 # Releitura do histórico e correção de escopo — 29/10/2026
 
-Documento de desenvolvimento, sem autorização de publicação. A releitura examinou a cadeia atual da conversa “FUNARJ credenciamento” (1.475 mensagens), localizou os trechos específicos sobre site/materiais e distinguiu as falas do usuário de propostas do assistente. Não foi feita nova auditoria integral de todos os assuntos da conversa.
+Documento de desenvolvimento, sem autorização de publicação. A releitura localizou nas conversas anteriores os trechos sobre site e materiais e distinguiu as falas do usuário de propostas do assistente.
 
 ## Evidências que orientam esta correção
 
-- Mensagem do usuário `f7a1707a-82cb-4ca4-a928-ad90739aeb15`: quer estruturar a atualização com o Codex, “priorizando a ideia do nosso debate”.
-- Na mensagem do usuário sobre atualização de release e mídia kit, ele propõe esses materiais “como se fosse uma página no site”. A resposta histórica explica página online como principal e PDFs como apoio. Isso não justifica uma seção composta apenas por downloads.
-- O briefing proposto pelo assistente em `06cbe889-1a10-4b3e-b822-dd7fbb286de1` sugere Home; Denys Jackson; Na Ponta dos Pés; Agenda; Na Mídia; Imprensa & Contratação; Contato. Diz: “Não reescreva tudo indiscriminadamente se componentes existentes puderem ser preservados.” É uma proposta histórica, não uma aprovação automática de cada frase. O usuário agora pediu explicitamente dividir as páginas e ser fiel ao original.
+- O usuário quer estruturar a atualização priorizando as ideias já debatidas.
+- Sobre release e mídia kit, o usuário propôs apresentá-los como uma página no site. A orientação foi: página online como principal e PDFs como apoio. Isso não justifica uma seção composta apenas por downloads.
+- O briefing histórico sugere Home; Denys Jackson; Na Ponta dos Pés; Agenda; Na Mídia; Imprensa & Contratação; Contato, preservando componentes existentes sempre que possível. É uma proposta histórica, não uma aprovação automática de cada frase. O usuário agora pediu explicitamente dividir as páginas e ser fiel ao original.
 - Na conversa atual, o usuário limita a referência de terceiros à arquitetura, exige sua estética original e rejeita a exposição da quantidade de bailarinos na apresentação.
 - O histórico também contém a correção do usuário para usar “ballet” em vez de “baile”. Isso passa a orientar os textos novos.
 

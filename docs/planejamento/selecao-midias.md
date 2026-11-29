@@ -1,32 +1,32 @@
 # Seleção inicial de mídias — para revisão
 
-Seleção visual por miniaturas, sem edição ou publicação. Índices correspondem ao contato visual local gerado para análise, não aos números entre parênteses dos nomes originais. Conferir qualidade, crédito e recorte no original antes de uso final.
+Seleção visual por miniaturas, sem edição ou publicação. Índices correspondem ao contato visual local gerado para análise, não aos números entre parênteses dos nomes originais. Conferir qualidade, crédito e recorte no original antes de uso final. Os originais ficam na pasta de imprensa do Drive, fora do repositório.
 
 ## Fotografias candidatas
 
-| Papel sugerido | Arquivo | Origem |
-|---|---|---|
-| Retrato com figurino escuro / identidade | Denys-Jackson-Na-Ponta-dos-Pes (2).jpg | [Original](https://drive.google.com/file/d/1r6QT9EesNdk5TBwb97AMcxVI9t-nLi8d/view) |
-| Apresentação do artista em cena | Denys-Jackson-Na-Ponta-dos-Pes (7).jpg | [Original](https://drive.google.com/file/d/1i0MV2Fy1JVRmpyJlYIVu4e09v8Fv-Rc4/view) |
-| Montagem Bad / referência Smooth Criminal | Denys-Jackson-Na-Ponta-dos-Pes (10).jpg | [Original](https://drive.google.com/file/d/1VwTnSkOKXFy4STSGEDMQSy2MFtnw_oUV/view) |
-| Imagem de atmosfera, contraluz | Denys-Jackson-Na-Ponta-dos-Pes (15).jpg | [Original](https://drive.google.com/file/d/1SgVp2M8QVqKW1CON6smDcfVleXm4qcgV/view) |
-| Cena aberta e iluminação | Denys-Jackson-Na-Ponta-dos-Pes (19).jpg | [Original](https://drive.google.com/file/d/1vnbcCuSGWZQVfoEKoZCIK5SXRl3Kj53w/view) |
-| Espetáculo / palco | Denys-Jackson-Na-Ponta-dos-Pes (22).jpg | [Original](https://drive.google.com/file/d/1LQGYYcaQkm3pb6P4ZIxJ5UUS_E4G0RA3/view) |
-| Retrato com luz roxa | Denys-Jackson-Na-Ponta-dos-Pes (29).jpg | [Original](https://drive.google.com/file/d/1mZ6IhL8YQlV-OAA9ZIxqtWqlcyRvSyV4/view) |
-| Retrato em preto e branco | Denys-Jackson-Na-Ponta-dos-Pes (32).jpg | [Original](https://drive.google.com/file/d/1QT_MnuaTfLC3SXYs4LqiL0tkXz8lyyLx/view) |
+| Papel sugerido | Arquivo na pasta FOTOS |
+|---|---|
+| Retrato com figurino escuro / identidade | Denys-Jackson-Na-Ponta-dos-Pes (2).jpg |
+| Apresentação do artista em cena | Denys-Jackson-Na-Ponta-dos-Pes (7).jpg |
+| Montagem Bad / referência Smooth Criminal | Denys-Jackson-Na-Ponta-dos-Pes (10).jpg |
+| Imagem de atmosfera, contraluz | Denys-Jackson-Na-Ponta-dos-Pes (15).jpg |
+| Cena aberta e iluminação | Denys-Jackson-Na-Ponta-dos-Pes (19).jpg |
+| Espetáculo / palco | Denys-Jackson-Na-Ponta-dos-Pes (22).jpg |
+| Retrato com luz roxa | Denys-Jackson-Na-Ponta-dos-Pes (29).jpg |
+| Retrato em preto e branco | Denys-Jackson-Na-Ponta-dos-Pes (32).jpg |
 
 Não classificar automaticamente a data ou a montagem de uma foto apenas pelo figurino. A seleção é de composição; confirmar contexto/crédito e decidir a imagem da capa com o usuário. Os JPEGs observados são predominantemente verticais; a Home desktop deve respeitar isso.
 
 ## Vídeos identificados na pasta profissional
 
-Os seis itens abaixo estão nomeados como Bad no Drive. Não foram assistidos nem avaliados em áudio/resolução, portanto ainda não são seleção final para incorporação.
+Os seis itens abaixo, na pasta VÍDEOS, estão nomeados como Bad no Drive. Não foram assistidos nem avaliados em áudio/resolução, portanto ainda não são seleção final para incorporação.
 
-- [Bad Tour - Another Part Of Me.MOV](https://drive.google.com/file/d/1kevIIUup6wij490MimYhTh4swI2hrTLD/view)
-- [Bad Tour - Human Nature.MOV](https://drive.google.com/file/d/1qP_k4Tx1xmCQL1DdcqBm3DzDGjxiVdWd/view)
-- [Bad Tour - Medley The Jackson's.MOV](https://drive.google.com/file/d/1WYIp30mJ773aajVsCcs0rUMURkAznldO/view)
-- [Bad Tour - Smooth Criminal.MOV](https://drive.google.com/file/d/1EQKoNaSgPtVBAU2t8i56TviNFkQD22Ji/view)
-- [Bad Tour - Wanna Be Starin' Somenthin'.MOV](https://drive.google.com/file/d/1Q6YkEMthwX07kcm-KhFcZXt7408T5Zwh/view)
-- [Edit Bad Tour.MOV](https://drive.google.com/file/d/1Idm9CsamXvdbw1hPqWKh32hAtR21Hs5D/view)
+- Bad Tour - Another Part Of Me.MOV
+- Bad Tour - Human Nature.MOV
+- Bad Tour - Medley The Jackson's.MOV
+- Bad Tour - Smooth Criminal.MOV
+- Bad Tour - Wanna Be Starin' Somenthin'.MOV
+- Edit Bad Tour.MOV
 
 O kit p. 5 também contém quatro referências Instagram (Wanna Be, Captain EO, Smooth Criminal e Medley Off the Wall); links foram extraídos do PDF e ainda precisam de revisão audiovisual. Para o site, preferir poster otimizado e vídeo sob interação. Não baixar ou incorporar áudios de operação e arquivos de edição como conteúdo público.
 

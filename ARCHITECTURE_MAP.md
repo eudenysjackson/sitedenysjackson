@@ -124,7 +124,7 @@
 
 - `docs/planejamento/brief-novo-site.md`: fontes, regras de operação, mapa de páginas, roteiro da Home e sequência de homologação.
 - `docs/planejamento/auditoria-editorial.md`: comparação entre site e material profissional 2026, evidências e divergências pendentes.
-- `docs/planejamento/inventario-imprensa.csv`: inventário das 51 entradas da pasta profissional, links e grau de inspeção.
+- `docs/planejamento/inventario-imprensa.csv`: inventário das 51 entradas da pasta profissional e grau de inspeção (sem links do acervo).
 - `docs/planejamento/selecao-midias.md`: fotografias candidatas, vídeos identificados e fontes de imprensa para revisão.
 
 Esses documentos não alteram a aplicação nem autorizam deploy. O CMS continua apontando para main e precisa ser isolado antes de uso em homologação remota. O build público atual copia uma lista explícita de ativos; não inclui `docs/`.

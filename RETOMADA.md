@@ -35,10 +35,10 @@ Após editar pelo CMS, regenerar os HTMLs. A coleção chama-se Novo site — de
 
 Testes locais e a execução remota 40936169498 passaram: isolamento do CMS, conteúdo estático, sete páginas, build, CMS real em cópia temporária e navegador em quatro larguras. O pacote HTML foi verificado com os sete arquivos navegáveis e recursos incorporados. Alterações posteriores precisam de nova validação adequada.
 
-O bloqueio de cobrança foi removido pelo suporte GitHub no tíquete #4925448. Não reativar Copilot nem mexer em cobrança para desenvolver o site.
+O GitHub Actions voltou a funcionar. Não alterar planos ou configurações da conta GitHub para desenvolver o site.
 
 ## Próximo passo
 
 Retomar pela revisão que o usuário recebeu e recolher as correções específicas que ainda deseja. Não tratar “bem melhor” como aprovação da versão. Nenhum deploy, merge/push em main, mudança de domínio, Pages ou uso do painel oficial sem autorização explícita de publicação.
 
-Não transportar chats privados, faturas, certificados ou o acervo bruto para o Git. As decisões necessárias à continuidade estão registradas nos documentos de planejamento; os materiais profissionais têm links de origem nesses documentos.
+Não transportar chats privados, documentos pessoais ou o acervo bruto para o Git. As decisões necessárias à continuidade estão registradas nos documentos de planejamento; o acervo profissional fica na pasta de imprensa do Drive, fora do repositório.

@@ -52,10 +52,6 @@ A suíte de navegador da Home usa porta temporária, não envia formulários e b
 
 O teste do CMS edita um campo da nova coleção em cópia temporária e compara todos os JSONs originais ao final. Nenhum certificado, exportação de chat ou arquivo bruto do Drive foi adicionado ao repositório.
 
-Na primeira rodada, o Actions remoto estava bloqueado por cobrança. O retorno do suporte abaixo atualiza esse diagnóstico. Verificações locais e execuções remotas continuam sendo evidências distintas.
+Na primeira rodada, o Actions remoto não iniciou por restrição temporária da conta, já resolvida. Verificações locais e execuções remotas continuam sendo evidências distintas.
 
-A rodada final local passou: conteúdo estático/escape, três idiomas, build, 27 testes de isolamento, navegador desktop/mobile e edição da nova coleção no CMS real. O commit deste protótipo usa `[skip ci]` para não repetir as notificações do Actions bloqueado por cobrança; isso não representa uma execução remota aprovada e não altera as definições de testes.
-
-## Retorno do suporte — 29/10/2026
-
-O suporte GitHub confirmou no tíquete #4925448 que não existem cobranças pendentes e que desbloqueou a conta após identificar uma falha antiga de autorização. A confirmação veio por e-mail fornecido pelo usuário; o documento privado não é incluído no repositório. Esta informação substitui o estado anterior de bloqueio, mas não comprova, por si só, execução bem-sucedida de um workflow. A revisão visual pode acionar apenas a validação de desenvolvimento; publicação continua dependendo de autorização.
+A rodada final local passou: conteúdo estático/escape, três idiomas, build, 27 testes de isolamento, navegador desktop/mobile e edição da nova coleção no CMS real. O commit deste protótipo usa `[skip ci]`; isso não representa uma execução remota aprovada e não altera as definições de testes. A revisão visual pode acionar apenas a validação de desenvolvimento; publicação continua dependendo de autorização.
