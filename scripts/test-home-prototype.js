@@ -2,11 +2,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { renderReviewPages, loadReviewData, ROUTES } = require('./build-home-prototype');
+const { renderReviewPages, loadReviewData, upcomingShows, todayInRio, ROUTES } = require('./build-home-prototype');
 const data = loadReviewData();
 for (const lang of ['pt','en','es']) {
     const pages = renderReviewPages(data, lang);
-    assert.equal(Object.keys(pages).length, 7);
+    assert.equal(Object.keys(pages).length, 6);
+    assert(!('imprensa-contratacao.html' in pages), 'Press/booking page withheld until its access model is decided');
     const titles = new Set();
     const descriptions = new Set();
     for (const [name, html] of Object.entries(pages)) {
@@ -21,8 +22,12 @@ for (const lang of ['pt','en','es']) {
             assert.equal(typeof localized[key][lang], 'string', name + '/' + key);
         }
     }
-    assert.equal(titles.size, 7, 'Each page has its own title');
-    assert.equal(descriptions.size, 7, 'Each page has its own description');
+    assert.equal(titles.size, 6, 'Each page has its own title');
+    assert.equal(descriptions.size, 6, 'Each page has its own description');
+    for (const [name, html] of Object.entries(pages)) {
+        assert(!html.includes('review-link'), name + ' uses buttons, not underlined action links');
+        assert(!html.includes('drive.google.com'), name + ' does not expose professional materials');
+    }
     const home = pages['index.html'];
     assert(!/2–8|464|90 min|data-home-material|Rider técnico|dublagem interpretativa/.test(home), 'Home excludes production specifications');
     assert(!home.includes('Nossa Missão'), 'Full biography is on its own page');
@@ -30,10 +35,34 @@ for (const lang of ['pt','en','es']) {
     assert(pages['denys-jackson.html'].includes('glass-strong p-6 md:p-10 mb-6'), 'Reuse original biography panel');
     assert(pages['denys-jackson.html'].includes('grid md:grid-cols-5 gap-8 items-start md:items-stretch'), 'Preserve original photo/text proportions');
     assert.equal((pages['denys-jackson.html'].match(/class="glass p-6"/g) || []).length, 3, 'Preserve original mission/objective/community cards');
-    assert.equal((pages['imprensa-contratacao.html'].match(/data-home-material=/g) || []).length, 5);
-    assert(pages['imprensa-contratacao.html'].includes(data.home.copy.artist_history[lang]), 'Release available as HTML');
-    assert.equal((pages['na-ponta-dos-pes.html'].match(/data-photo=/g) || []).length, data.gallery.photos.length);
+    const show = pages['na-ponta-dos-pes.html'];
+    assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-label=/g) || []).length, data.gallery.photos.length, 'Every gallery photo moves in the strip');
+    assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-hidden="true"/g) || []).length, data.gallery.photos.length, 'Loop copy is hidden from assistive tech');
+    assert((show.match(/data-video="/g) || []).length >= 4, 'Stage videos have previews');
+    assert(show.includes('id="video-dialog"'));
+    const media = pages['na-midia.html'];
+    assert.equal((media.match(/class="review-media-card"/g) || []).length, 3, 'TV reports shown as video previews');
+    assert.equal((media.match(/class="review-press-row"/g) || []).length, 3);
+    const contact = pages['contato.html'];
+    assert(contact.includes('id="contact-form" action="https://formspree.io/f/xwvwgzjp" method="POST"'), 'Original form service restored');
+    for (const name of ['name', 'email', 'whatsapp', 'subject', 'cidade_evento', 'local_evento', 'data_evento', 'venda_ingressos', 'message', '_gotcha']) assert(contact.includes(`name="${name}"`), 'Form field ' + name);
+    assert.equal((contact.match(/class="social-link"/g) || []).length, Object.keys(data.site.social).length);
 }
+// Agenda: a show is listed through its own day (Rio time) and disappears the next day.
+const sample = [
+    { date: '2026-12-20', venue: 'Teatro A', city: 'Rio de Janeiro', status: 'confirmado', ticket_url: 'https://example.com/a' },
+    { date: '2026-11-14', venue: 'Teatro B', city: 'Rio de Janeiro', status: 'confirmado' },
+    { date: '2026-12-01', venue: 'Teatro C', city: 'Rio de Janeiro', status: 'cancelado' }
+];
+assert.equal(todayInRio(new Date('2026-12-21T02:30:00Z')), '2026-12-20', 'Evening in Rio still counts as the same day');
+assert.deepEqual(upcomingShows(sample, new Date('2026-11-29T12:00:00Z')).map(s => s.venue), ['Teatro A'], 'Past and cancelled shows are hidden even when marked confirmed');
+assert.deepEqual(upcomingShows(sample, new Date('2026-12-21T12:00:00Z')), []);
+const withShow = renderReviewPages({ ...data, shows: { shows: sample } }, 'pt', new Date('2026-11-29T12:00:00Z'))['agenda.html'];
+assert(withShow.includes('data-show-date="2026-12-20"') && withShow.includes('Teatro A'), 'Upcoming show uses the original card');
+assert(!withShow.includes('Teatro B') && !withShow.includes('Teatro C'));
+assert(/id="shows-empty"[^>]*hidden/.test(withShow), 'Empty state hidden when a show exists');
+const noShow = renderReviewPages({ ...data, shows: { shows: sample } }, 'pt', new Date('2026-12-21T12:00:00Z'))['agenda.html'];
+assert(noShow.includes('Novas datas em breve') && !/id="shows-empty"[^>]*hidden/.test(noShow), 'Shows "Novas datas em breve" when nothing is scheduled');
 const edited = structuredClone(data);
 edited.home.copy.artist_body.pt = '<img src=x onerror=alert(1)> & CMS </script>';
 const pages = renderReviewPages(edited);
@@ -46,4 +75,4 @@ const context = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/i18n.js'), 'utf8'), context);
 context.registerPageTranslations('home', edited.home.copy);
 assert.equal(vm.runInContext("translations.pt['home.artist_body']", context), '&lt;img src=x onerror=alert(1)&gt; &amp; CMS &lt;/script&gt;');
-console.log('OK: seven pages, original components, concise Home, online press release, CMS text escaping and PT/EN/ES.');
+console.log('OK: six pages, original components, video previews, photos in motion, contact form, self-expiring agenda, CMS text escaping and PT/EN/ES.');

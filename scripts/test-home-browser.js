@@ -69,15 +69,20 @@ async function main() {
         assert(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Inter' && font.status === 'loaded')));
         await page.locator('.review-desktop-nav [data-lang="en"]').click();
         assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-        await page.locator('.review-desktop-nav a[href="imprensa-contratacao.html"]').click();
+        await page.locator('.review-desktop-nav a[href="contato.html"]').click();
         await page.waitForFunction(() => document.documentElement.lang === 'en');
         assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-        assert.equal(await page.locator('[data-home-material]').count(), 5);
+        assert.equal(await page.locator('#contact-form').count(), 1);
         await page.reload();
         await page.waitForFunction(() => document.documentElement.lang === 'en');
         assert.equal(await page.locator('html').getAttribute('lang'), 'en');
         await page.locator('.review-desktop-nav [data-lang="es"]').click();
-        assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'Prensa y contratación');
+        assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'Habla con producción');
+        // Booking fields appear only for show bookings.
+        await page.locator('#f-subject').selectOption('imprensa');
+        assert.equal(await page.locator('#event-fields').isHidden(), true);
+        await page.locator('#f-subject').selectOption('contratacao');
+        assert.equal(await page.locator('#event-fields').isVisible(), true);
         await page.locator('.review-desktop-nav [data-lang="pt"]').click();
         await page.setViewportSize({ width:390, height:844 });
         const toggle = page.locator('#menu-toggle');
@@ -90,6 +95,9 @@ async function main() {
         assert(await toggle.evaluate(node => node === document.activeElement));
         await page.goto(base + 'na-ponta-dos-pes.html');
         const photo = page.locator('[data-photo]').first();
+        // The strip moves on its own and pauses under the pointer or keyboard focus.
+        await photo.focus();
+        assert.equal(await page.locator('.review-marquee-track').evaluate(node => getComputedStyle(node).animationPlayState), 'paused');
         await photo.click();
         assert(await page.locator('#lightbox').evaluate(node => node.open));
         await page.keyboard.press('Escape');

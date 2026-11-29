@@ -6,12 +6,38 @@ const { render, element } = require('./build-static');
 const ROOT = path.resolve(__dirname, '..');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const read = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', name + '.json'), 'utf8'));
+// Approved menu (29/11/2026): Início · Sobre · O show · Agenda · Mídia · Contato.
+// The press/booking page is withheld until its access model is decided.
 const ROUTES = [
     ['index.html', 'nav_home'], ['denys-jackson.html', 'nav_artist'],
     ['na-ponta-dos-pes.html', 'nav_show'], ['agenda.html', 'nav_agenda'],
-    ['na-midia.html', 'nav_media'], ['imprensa-contratacao.html', 'materials_title'],
-    ['contato.html', 'nav_contact']
+    ['na-midia.html', 'nav_media'], ['contato.html', 'nav_contact']
 ];
+const FORM_ACTION = 'https://formspree.io/f/xwvwgzjp';
+// Stage videos published on Denys Jackson's own YouTube channel.
+const STAGE_VIDEOS = [
+    ['snguq71uAmo', 'Jam'], ['uNfDsWxDfVc', 'Smooth Criminal'],
+    ['2cI6ZoNTxPA', "They Don't Care About Us"], ['Jbhx3hliuDM', 'Remember the Time']
+];
+const PRESS_LINKS = [
+    ['Rádio Nacional / EBC', 'radio', 'https://radionacional.ebc.com.br/programas/tarde-nacional-rio-de-janeiro/cover-de-michael-jackson-conquista-o-publico-no-rio'],
+    ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html'],
+    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/']
+];
+const ICONS = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    chevronLeft: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+    chevronRight: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.7l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.5-.2.7-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.6.4-1.5.5-2.3.2a9 9 0 0 1-4.8-4.8c-.3-.8-.2-1.7.2-2.3z" fill="currentColor" stroke="none"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.3 2.2 1.6 3.6 3.7 3.8v2.9a7 7 0 0 1-3.6-1.1v6.2a5.7 5.7 0 1 1-5.7-5.7l.6.1v3a2.8 2.8 0 1 0 2 2.7V3z"/></svg>',
+    threads: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 11.2c-.4-2.3-2-3.5-4.3-3.5-2.6 0-4.2 1.8-4.2 4.3s1.7 4.3 4.2 4.3c2.2 0 3.6-1.2 3.6-2.8 0-1.4-1.2-2.4-3.4-2.4-1.6 0-2.6.7-2.6 1.6 0 .8.7 1.4 1.9 1.4 2.4 0 4.1-2.2 4.1-5.3C15.8 5.9 13.9 4 11.6 4 7.4 4 5 7.3 5 12c0 4.8 2.6 8 7 8 3.2 0 5.6-1.7 6.4-4.3"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+};
 function asset(value) {
     if (!/^\/images\/[\w .()\/-]+\.(?:jpe?g|png|webp)$/i.test(value || '') || value.includes('..')) throw new Error('Invalid prototype image path');
     if (!fs.existsSync(path.join(ROOT, value.slice(1)))) throw new Error('Missing prototype image: ' + value);
@@ -22,6 +48,19 @@ function external(value, host) {
     if (url.protocol !== 'https:' || (host && url.hostname !== host)) throw new Error('Invalid professional material URL');
     return esc(url.href);
 }
+function youtubeId(value) {
+    const id = String(value || '').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)?.[1] || (/^[\w-]{11}$/.test(value) ? value : null);
+    if (!id) throw new Error('Invalid video ID');
+    return id;
+}
+// Shows stay listed through their own date and disappear on the next day (Rio de Janeiro time).
+function todayInRio(now = new Date()) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+function upcomingShows(shows, now = new Date()) {
+    const today = todayInRio(now);
+    return shows.filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s.date || '') && s.date >= today && s.status !== 'cancelado').sort((a, b) => a.date.localeCompare(b.date));
+}
 function replaceContent(html, id, content) {
     const e = element(html, id);
     return html.slice(0, e.inner) + content + html.slice(e.end);
@@ -30,7 +69,7 @@ function extract(html, id) {
     const e = element(html, id);
     return html.slice(e.start, e.after);
 }
-function renderReviewPages(data, lang = 'pt') {
+function renderReviewPages(data, lang = 'pt', now = new Date()) {
     if (!['pt', 'en', 'es'].includes(lang)) throw new Error('Unsupported prototype language');
     const { home, site, about, gallery, social_proof } = data;
     if (!/^[^\s<>"'@]+@[^\s<>"'@]+$/.test(site.email || '')) throw new Error('Invalid contact email');
@@ -44,19 +83,20 @@ function renderReviewPages(data, lang = 'pt') {
     };
     const span = key => `<span data-i18n="home.${key}">${text(key)}</span>`;
     const paragraph = (key, classes = 'text-slate-600 text-[15px] leading-relaxed') => `<p class="${classes}" data-i18n="home.${key}">${text(key)}</p>`;
-    const heading = key => `<div class="text-center review-heading"><h1 data-i18n="home.${key}">${text(key)}</h1></div>`;
+    // Original section header: gold label above the large graphite title.
+    const header = (label, title, tag = 'h1') => `<div class="text-center review-heading"><span class="section-label" data-i18n="home.${label}">${text(label)}</span><${tag} data-i18n="home.${title}">${text(title)}</${tag}></div>`;
     let digits = String(site.phone || '').replace(/\D/g, '');
     if (!digits.startsWith('55')) digits = '55' + digits;
     const whatsapp = 'https://wa.me/' + digits;
-    const contact = `<a class="btn-primary" href="${whatsapp}" target="_blank" rel="noopener">${span('contact_cta')}</a>`;
-    const email = `<a class="review-link review-contact-link" href="mailto:${esc(site.email)}">${esc(site.email)}</a>`;
-    const link = (route, key, classes = 'review-link') => `<a class="${classes}" href="${route}">${span(key)}</a>`;
-    const section = content => `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4">${content}</div></section>`;
-    const photo = (value, alt, classes = '') => `<img src="${asset(value)}" alt="${esc(alt)}" class="${classes}" loading="lazy" decoding="async">`;
+    const contact = `<a class="btn-primary" href="contato.html">${span('contact_cta')}</a>`;
+    // Card action: soft indigo pill, no arrows anywhere on the site (Denys, 29/11/2026).
+    const more = (route, key) => `<a class="review-pill" href="${route}">${span(key)}</a>`;
+    const section = (content, classes = 'max-w-6xl') => `<section class="py-3 md:py-4"><div class="${classes} mx-auto px-4">${content}</div></section>`;
     const root = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     // Reuse the original bio/photo grid, three cards, navigation and footer.
     const original = render(root, { ...data, shows: { shows: [] } });
     let artist = extract(original, 'sobre');
+    artist = artist.replace(/<span class="section-label"[^>]*>[^<]*<\/span>/, `<span class="section-label" data-i18n="home.label_artist">${text('label_artist')}</span>`);
     artist = artist.replace('<h2 class="section-title">Denys Jackson</h2>', `<h1 class="section-title">Denys Jackson</h1>`);
     artist = replaceContent(artist, 'about-bio', ['artist_body', 'artist_history', 'artist_work'].map(key => paragraph(key)).join(''));
     artist = replaceContent(artist, 'about-mission', span('about_mission'));
@@ -76,41 +116,88 @@ function renderReviewPages(data, lang = 'pt') {
         if (route !== 'index.html') nav = nav.replace('id="navbar"', 'id="navbar" class="scrolled"').replace('class="scrolled" class="', 'class="scrolled ');
         return nav + `<div id="mobile-overlay" hidden></div><aside id="mobile-menu" class="review-mobile-menu" aria-label="Menu" hidden><div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><strong class="text-dj-indigo">MENU</strong><button id="sidebar-close" class="p-2" aria-label="Fechar"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 6 12 12M6 18 18 6" stroke-width="2"/></svg></button></div><div class="flex flex-col gap-3">${mobile}</div><div class="mt-6 pt-4 border-t border-slate-200">${languages}</div></aside>`;
     };
-    const pressCards = social_proof.logos.filter(logo => logo.name !== 'FUNARJ').map(logo => {
-        const key = logo.name.includes('Globo') ? 'globo_context' : logo.name.includes('Record') ? 'record_context' : 'multishow_context';
-        return `<article class="glass p-6"><a class="media-logo-card" href="${external(logo.url)}" target="_blank" rel="noopener">${photo(logo.image, logo.name, 'media-logo-img')}</a>${paragraph(key, 'text-slate-500 text-sm leading-relaxed mt-4')}<p class="mt-4"><a class="review-link text-sm" href="${external(logo.url)}" target="_blank" rel="noopener">${span('view_report')}</a></p></article>`;
-    }).join('');
-    const materialLinks = Object.keys(home.materials).map(key => `<a class="review-download" data-home-material="${key}" href="${external(home.materials[key], 'drive.google.com')}" target="_blank" rel="noopener"><span>${span(key)}</span><small>${span('pdf')}</small></a>`).join('');
-    const galleries = gallery.photos.map((item, i) => {
-        const p = item.photo || item;
+
+    /* ---------- Shared components ---------- */
+    // Video card with thumbnail preview; opens inside the page, plain YouTube link without JS.
+    // Thumbnails are served from the site itself (images/videos/<id>.jpg) when available.
+    const thumbnail = id => fs.existsSync(path.join(ROOT, 'images', 'videos', id + '.jpg')) ? asset('/images/videos/' + id + '.jpg') : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    const videoCard = (id, title, badge = '') => `<a class="review-video" href="https://www.youtube.com/watch?v=${id}" data-video="${id}" data-title="${esc(title)}" target="_blank" rel="noopener"><img src="${thumbnail(id)}" alt="" loading="lazy" decoding="async"><span class="review-video-shade" aria-hidden="true"></span>${badge}<span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${esc(title)}</span><span class="sr-only">— ${text('play_video')}</span></a>`;
+    const photos = gallery.photos.map(item => item.photo || item).map(p => {
         const thumb = p.image.replace(/\.[^/.]+$/, '-thumb.jpg');
-        const image = fs.existsSync(path.join(ROOT, thumb.slice(1))) ? thumb : p.image;
         const position = /^\d+(?:\.\d+)?% \d+(?:\.\d+)?%$/.test(p.position || '') ? p.position : '50% 50%';
-        return `<button class="gallery-item review-gallery-button" data-photo="${asset(p.image)}" data-caption="${esc(p.caption || 'Denys Jackson em cena')}" aria-label="${text('photo_open')} ${i + 1}"><img src="${asset(image)}" alt="${esc(p.caption || 'Denys Jackson em cena')}" loading="lazy" style="object-position:${position}"></button>`;
+        return { full: asset(p.image), image: asset(fs.existsSync(path.join(ROOT, thumb.slice(1))) ? thumb : p.image), caption: p.caption || 'Denys Jackson em cena', position };
+    });
+    const instagramCard = `<a class="review-video" href="https://www.instagram.com/p/DbGCjHQBfZt/" target="_blank" rel="noopener"><img src="${photos[0].image}" alt="" loading="lazy" decoding="async" style="object-position:${photos[0].position}"><span class="review-video-shade" aria-hidden="true"></span><span class="review-video-badge">${ICONS.instagram}${span('instagram_badge')}</span><span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">Smooth Criminal — Bad</span></a>`;
+    const carousel = (cards, label) => `<div class="review-carousel" data-carousel><button type="button" class="review-carousel-btn" data-dir="-1" aria-label="${text('prev')}">${ICONS.chevronLeft}</button><div class="review-carousel-track" role="list" aria-label="${esc(label)}">${cards.map(card => `<div class="review-carousel-item" role="listitem">${card}</div>`).join('')}</div><button type="button" class="review-carousel-btn" data-dir="1" aria-label="${text('next')}">${ICONS.chevronRight}</button></div>`;
+    // Photos glide slowly in a loop, pause on hover, and open enlarged on click.
+    const marquee = () => {
+        const set = (hidden) => photos.map((p, i) => `<button type="button" class="review-marquee-photo" data-photo="${p.full}" data-caption="${esc(p.caption)}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${text('photo_open')} ${i + 1}"`}><img src="${p.image}" alt="${hidden ? '' : esc(p.caption)}" loading="lazy" decoding="async" style="object-position:${p.position}"></button>`).join('');
+        return `<div class="review-marquee"><div class="review-marquee-track">${set(false)}${set(true)}</div></div>`;
+    };
+    const photoDialog = `<dialog id="lightbox" class="items-center justify-center p-4" aria-label="Fotografia"><button id="lightbox-close" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fechar">×</button><img id="lightbox-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" alt=""><p id="lightbox-caption" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-center"></p></dialog>`;
+    const videoDialog = `<dialog id="video-dialog" class="review-video-dialog" aria-label="Vídeo"><button type="button" id="video-close" class="review-video-close" aria-label="${text('video_close')}">×</button><div class="review-video-frame"></div></dialog>`;
+    const stageCards = [instagramCard, ...STAGE_VIDEOS.map(([id, title]) => videoCard(id, title))];
+
+    /* ---------- Pages ---------- */
+    const homePage = `<section id="home" class="hero-section"><picture class="review-hero-art"><source media="(max-width:767px)" srcset="${asset(site.hero_image_mobile)}"><img src="${asset(site.hero_image)}" alt="Denys Jackson" fetchpriority="high"></picture><div class="hero-overlay"></div><h1 class="sr-only">Denys Jackson — Na Ponta dos Pés</h1></section>` + section(`<div class="text-center"><span class="section-label">Denys Jackson</span><h2 class="section-title">Na Ponta dos Pés</h2><p class="text-slate-500 mt-3">${span('independent')}</p><div class="flex flex-wrap justify-center gap-4 review-intro-actions"><a class="btn-primary" href="contato.html">${span('hire')}</a><a class="review-btn-glass" href="na-ponta-dos-pes.html">${span('discover')}</a></div></div>`) + section(`<div class="grid md:grid-cols-2 gap-6"><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_artist">${text('label_artist')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Denys Jackson</h2>${paragraph('artist_body')}<div class="mt-6">${more('denys-jackson.html', 'learn_artist')}</div></article><article class="glass-strong p-6 md:p-8 review-card"><span class="section-label" data-i18n="home.label_show">${text('label_show')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Na Ponta dos Pés</h2>${paragraph('show_body')}<div class="mt-6">${more('na-ponta-dos-pes.html', 'discover')}</div></article></div>`);
+
+    const showPage = section(header('label_show', 'show_title') + `<div class="glass-strong p-6 md:p-10 review-copy">${paragraph('show_body')}${paragraph('format')}</div><div class="grid md:grid-cols-2 gap-6 mt-6"><article class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-3" data-i18n="home.bad_label">${text('bad_label')}</h2>${paragraph('bad_body', 'text-slate-500 text-sm leading-relaxed')}</article><article class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-3">Bad & Dangerous</h2>${paragraph('bad_note','text-slate-500 text-sm leading-relaxed')}</article></div>`)
+        + section(`<div class="text-center mb-6"><h2 class="section-title" data-i18n="home.video_title">${text('video_title')}</h2></div>${carousel(stageCards, text('video_title'))}`)
+        + `<section class="py-3 md:py-4"><div class="max-w-6xl mx-auto px-4 text-center mb-6"><h2 class="section-title" data-i18n="home.gallery_title">${text('gallery_title')}</h2></div>${marquee()}<div class="text-center mt-10">${contact}</div></section>` + photoDialog + videoDialog;
+
+    const showDate = date => {
+        const [y, m, d] = date.split('-').map(Number);
+        const month = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][m - 1];
+        if (!y || !month || !d) throw new Error('Invalid show date: ' + date);
+        return `<div class="show-date"><span class="day">${d}</span><span class="month">${month}</span></div>`;
+    };
+    const showCards = upcomingShows(data.shows.shows, now).map(s => {
+        const info = `${showDate(s.date)}<div class="show-info"><div class="venue">${esc(s.venue)}</div><div class="city">${esc(s.city)}</div>${s.time ? `<div class="time">${esc(s.time)}</div>` : ''}</div>`;
+        const ticket = s.ticket_url && s.status !== 'esgotado' ? `<a href="${external(s.ticket_url)}" target="_blank" rel="noopener" class="${s.banner ? 'show-banner-btn' : 'btn-primary text-sm py-2 px-4'}">${span('buy_ticket')}</a>` : s.status === 'esgotado' ? '<span class="show-status esgotado">Esgotado</span>' : '';
+        if (s.banner) return `<div class="show-card-banner" data-show-date="${s.date}"><img src="${asset(s.banner)}" alt="${esc(s.venue)}" class="show-banner-img"><div class="show-banner-overlay">${s.hide_info ? '' : `<div class="show-banner-info">${info}</div>`}${ticket}</div></div>`;
+        return `<div class="glass show-card" data-show-date="${s.date}">${info}${ticket}</div>`;
+    });
+    const agendaEmpty = `<div id="shows-empty" class="text-center py-12"${showCards.length ? ' hidden' : ''}><span class="review-empty-icon">${ICONS.calendar}</span><p class="text-slate-500 text-lg font-semibold" data-i18n="home.agenda_soon">${text('agenda_soon')}</p><p class="text-slate-400 text-sm mt-2" data-i18n="home.agenda_follow">${text('agenda_follow')}</p><div class="flex flex-wrap gap-3 justify-center mt-6"><a class="review-btn-glass" href="${external(site.social.instagram)}" target="_blank" rel="noopener">${ICONS.instagram}Instagram</a></div></div>`;
+    const agendaPage = section(header('label_agenda', 'agenda_heading') + `<div class="glass-strong p-6 md:p-8"><div id="shows-list" class="space-y-4">${showCards.join('')}</div>${agendaEmpty}</div>`, 'max-w-4xl');
+
+    const tvCards = social_proof.logos.filter(logo => /youtube\.com|youtu\.be/.test(logo.url)).map(logo => {
+        const key = logo.name.includes('Globo') ? 'globo_context' : logo.name.includes('Record') ? 'record_context' : 'multishow_context';
+        const badge = `<span class="review-video-logo"><img src="${asset(logo.image)}" alt="${esc(logo.name)}" loading="lazy"></span>`;
+        return `<article class="review-media-card">${videoCard(youtubeId(logo.url), logo.name, badge)}${paragraph(key, 'text-slate-500 text-sm leading-relaxed mt-3 px-1')}</article>`;
     }).join('');
-    const lightbox = `<dialog id="lightbox" class="items-center justify-center p-4" aria-label="Fotografia"><button id="lightbox-close" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fechar">×</button><img id="lightbox-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" alt=""><p id="lightbox-caption" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-center"></p></dialog>`;
-    const videos = `<div class="grid md:grid-cols-2 gap-6"><div class="glass p-6"><h3 class="text-lg font-bold text-slate-800 mb-3">Smooth Criminal</h3><a class="review-link" href="https://www.instagram.com/p/DbGCjHQBfZt/" target="_blank" rel="noopener">${span('watch')}</a></div>${data.videos.videos.map(v => {
-        const id = String(v.youtube_id).match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
-        if (!id) throw new Error('Invalid video ID');
-        return `<div class="glass p-6"><h3 class="text-lg font-bold text-slate-800 mb-3">${esc(v.title)}</h3><a class="review-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube</a></div>`;
-    }).join('')}</div>`;
-    const homePage = `<section id="home" class="hero-section"><picture class="review-hero-art"><source media="(max-width:767px)" srcset="${asset(site.hero_image_mobile)}"><img src="${asset(site.hero_image)}" alt="Denys Jackson" fetchpriority="high"></picture><div class="hero-overlay"></div><h1 class="sr-only">Denys Jackson — Na Ponta dos Pés</h1></section>` + section(`<div class="text-center mb-6"><span class="section-label">Denys Jackson</span><h2 class="section-title">Na Ponta dos Pés</h2><p class="text-slate-500 mt-3">${span('independent')}</p><div class="flex flex-wrap justify-center gap-4 mt-6">${link('contato.html','hire','btn-primary')}${link('na-ponta-dos-pes.html','discover','btn-small')}${link('imprensa-contratacao.html','professional','review-link self-center')}</div></div>`) + section(`<div class="grid md:grid-cols-2 gap-6"><article class="glass-strong p-6 md:p-8"><h2 class="text-xl font-bold text-slate-800 mb-4">Denys Jackson</h2>${paragraph('artist_body')}<p class="mt-5">${link('denys-jackson.html','learn_artist')}</p></article><article class="glass-strong p-6 md:p-8"><h2 class="text-xl font-bold text-slate-800 mb-4">Na Ponta dos Pés</h2>${paragraph('show_body')}<p class="mt-5">${link('na-ponta-dos-pes.html','discover')}</p></article></div>`);
-    const showPage = section(heading('show_title') + `<div class="glass-strong p-6 md:p-10 review-copy">${paragraph('show_body')}${paragraph('format')}</div><div class="grid md:grid-cols-2 gap-6 mt-6"><article class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-3" data-i18n="home.bad_label">${text('bad_label')}</h2>${paragraph('bad_body', 'text-slate-500 text-sm leading-relaxed')}</article><article class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-3">Bad & Dangerous</h2>${paragraph('bad_note','text-slate-500 text-sm leading-relaxed')}</article></div>`) + section(`<div class="text-center mb-6"><h2 class="section-title" data-i18n="home.gallery_title">${text('gallery_title')}</h2></div><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">${galleries}</div>`) + section(`<div class="text-center mb-6"><h2 class="section-title" data-i18n="home.video_title">${text('video_title')}</h2></div>${videos}<div class="text-center mt-8">${contact}</div>`) + lightbox;
-    const agendaPage = section(heading('agenda_title') + `<div class="glass-strong p-6 md:p-10 max-w-3xl mx-auto text-center">${paragraph('agenda_body')}<div class="flex flex-wrap gap-4 justify-center mt-6"><a class="btn-primary" href="${external(site.social.instagram)}" target="_blank" rel="noopener">Instagram</a>${contact}</div></div>`);
-    const mediaPage = section(heading('media_title') + `<div class="grid md:grid-cols-3 gap-6">${pressCards}</div><div class="glass p-6 md:p-8 mt-6"><h2 class="text-lg font-bold text-slate-800 mb-4">${span('media_label')}</h2><div class="flex flex-wrap gap-6"><a class="review-link" href="https://radionacional.ebc.com.br/programas/tarde-nacional-rio-de-janeiro/cover-de-michael-jackson-conquista-o-publico-no-rio" target="_blank" rel="noopener">Rádio Nacional / EBC</a><a class="review-link" href="https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html" target="_blank" rel="noopener">O Dia</a><a class="review-link" href="https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/" target="_blank" rel="noopener">Sou Méier</a></div></div>`);
-    const pressPage = section(heading('materials_title') + `<div class="glass-strong p-6 md:p-10 review-copy"><h2 class="text-xl font-bold text-slate-800 mb-5">${span('release')}</h2>${paragraph('artist_body')}${paragraph('artist_history')}${paragraph('artist_work')}</div><div class="glass p-6 md:p-10 mt-6 review-copy"><h2 class="text-xl font-bold text-slate-800 mb-5">${span('synopsis')} — Na Ponta dos Pés</h2>${paragraph('show_body')}${paragraph('bad_body')}${paragraph('bad_note')}${paragraph('format')}</div><div class="grid md:grid-cols-2 gap-6 mt-6"><div class="glass p-6 md:p-8"><h2 class="text-lg font-bold text-slate-800 mb-4">${span('documents_title')}</h2>${materialLinks}</div><div class="glass p-6 md:p-8"><h2 class="text-lg font-bold text-slate-800 mb-4">${span('materials_label')}</h2>${paragraph('materials_body')}<p class="mt-6"><a class="review-link" href="https://drive.google.com/drive/folders/1VKnQE7eK_s35VMi1c1CLgT4x7lsawTrO" target="_blank" rel="noopener">${span('folder')}</a></p><div class="mt-8">${contact}</div><p class="mt-6">${email}</p></div></div>`);
-    const contactPage = section(heading('contact_title') + `<div class="grid md:grid-cols-2 gap-6"><div class="glass-strong p-6 md:p-10">${paragraph('contact_body')}<div class="mt-6">${contact}</div><p class="mt-6">${email}</p><p class="mt-4 text-slate-600 text-sm"><a href="${whatsapp}" target="_blank" rel="noopener">${esc(site.phone)}</a></p></div><div class="glass p-6 md:p-8"><h2 class="text-lg font-bold text-slate-800 mb-4" data-i18n="contact.social_title">Redes Sociais</h2><div class="grid sm:grid-cols-2 gap-3">${Object.entries(site.social).map(([key,url]) => `<a class="social-link" href="${external(url)}" target="_blank" rel="noopener">${esc(key === 'youtube' ? 'YouTube' : key === 'tiktok' ? 'TikTok' : key[0].toUpperCase()+key.slice(1))}</a>`).join('')}</div></div></div>`);
-    const bodies = [homePage, artist, showPage, agendaPage, mediaPage, pressPage, contactPage];
+    const pressRows = PRESS_LINKS.map(([name, type, url]) => `<a class="review-press-row" href="${external(url)}" target="_blank" rel="noopener"><span><strong>${esc(name)}</strong><small data-i18n="home.${type}">${text(type)}</small></span></a>`).join('');
+    const mediaPage = section(header('label_media', 'media_heading') + `<h2 class="review-subtitle" data-i18n="home.media_tv">${text('media_tv')}</h2><div class="grid md:grid-cols-3 gap-6">${tvCards}</div><h2 class="review-subtitle mt-10" data-i18n="home.media_press">${text('media_press')}</h2><div class="glass p-2 md:p-3">${pressRows}</div>`) + videoDialog;
+
+    const field = (key, input) => `<div><label class="form-label" for="f-${key}" data-i18n="home.field_${key}">${text('field_' + key)}</label>${input}</div>`;
+    const option = (value, key) => `<option value="${value}" data-i18n="home.${key}">${text(key)}</option>`;
+    const form = `<form id="contact-form" action="${FORM_ACTION}" method="POST" class="space-y-4" novalidate>
+<input type="hidden" name="_subject" id="f-mail-subject" value="[Site] Contato">
+<div class="review-hp" aria-hidden="true"><label for="f-gotcha">Não preencha</label><input type="text" id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<div class="grid sm:grid-cols-2 gap-4">${field('name', '<input type="text" id="f-name" name="name" required autocomplete="name" class="form-input">')}${field('email', '<input type="email" id="f-email" name="email" required autocomplete="email" class="form-input">')}</div>
+<div class="grid sm:grid-cols-2 gap-4">${field('whatsapp', '<input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" class="form-input">')}${field('subject', `<select id="f-subject" name="subject" class="form-input review-select">${option('contratacao', 'subject_hire')}${option('imprensa', 'subject_press')}${option('parceria', 'subject_partner')}${option('outro', 'subject_other')}</select>`)}</div>
+<fieldset id="event-fields" class="review-event-fields"><div class="grid sm:grid-cols-2 gap-4">${field('city', '<input type="text" id="f-city" name="cidade_evento" class="form-input">')}${field('venue', '<input type="text" id="f-venue" name="local_evento" class="form-input">')}${field('date', '<input type="date" id="f-date" name="data_evento" class="form-input">')}${field('tickets', `<select id="f-tickets" name="venda_ingressos" class="form-input review-select"><option value=""></option>${option('sim', 'tickets_yes')}${option('nao', 'tickets_no')}${option('a_definir', 'tickets_tbd')}</select>`)}</div></fieldset>
+${field('message', '<textarea id="f-message" name="message" required rows="5" class="form-input resize-none"></textarea>')}
+<button type="submit" class="btn-primary w-full"><span data-i18n="home.send">${text('send')}</span></button>
+<p id="form-status" class="review-form-status" role="status" aria-live="polite" hidden></p>
+</form>`;
+    const socialIcon = { instagram: 'instagram', facebook: 'facebook', youtube: 'youtube', tiktok: 'tiktok', threads: 'threads' };
+    const socialName = key => key === 'youtube' ? 'YouTube' : key === 'tiktok' ? 'TikTok' : key[0].toUpperCase() + key.slice(1);
+    const socials = Object.entries(site.social).map(([key, url]) => `<a class="social-link" href="${external(url)}" target="_blank" rel="noopener"><span class="review-icon">${ICONS[socialIcon[key] || 'link']}</span>${esc(socialName(key))}</a>`).join('');
+    const info = `<div class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-4" data-i18n="home.info_title">${text('info_title')}</h2><div class="space-y-4"><a class="review-info-row" href="mailto:${esc(site.email)}"><span class="review-icon review-icon-gold">${ICONS.mail}</span><span><small data-i18n="home.email_label">${text('email_label')}</small><strong class="review-contact-link">${esc(site.email)}</strong></span></a><a class="review-info-row" href="${whatsapp}" target="_blank" rel="noopener"><span class="review-icon review-icon-gold">${ICONS.whatsapp}</span><span><small>WhatsApp</small><strong>${esc(site.phone)}</strong></span></a></div></div>`;
+    const social = `<div class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-4" data-i18n="home.social_title">${text('social_title')}</h2><div class="grid grid-cols-2 gap-3">${socials}</div></div>`;
+    const contactPage = section(header('label_contact', 'contact_heading') + `<div class="grid md:grid-cols-5 gap-6 md:gap-8"><div class="glass-strong p-6 md:p-8 md:col-span-3"><h2 class="text-xl font-bold text-slate-800 mb-2" data-i18n="home.form_title">${text('form_title')}</h2><p class="text-slate-500 text-sm mb-6" data-i18n="home.form_intro">${text('form_intro')}</p>${form}</div><div class="space-y-6 md:col-span-2">${info}${social}</div></div>`);
+
+    const bodies = [homePage, artist, showPage, agendaPage, mediaPage, contactPage];
+    const descriptions = ['hero_description', 'artist_body', 'show_body', 'agenda_follow', 'globo_context', 'contact_body'];
     const pages = {};
     ROUTES.forEach(([route, titleKey], i) => {
         const homeRoute = i === 0;
         const nav = navMarkup(route);
-        const footer = `<footer class="footer pt-4 pb-4"><div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400"><p>© ${new Date().getFullYear()} <span data-i18n="footer.copyright">Criado por Denys Jackson</span></p><p class="mt-1">CNPJ ${esc(site.cnpj)}</p><p class="mt-3">${link('contato.html','nav_contact')} · ${link('imprensa-contratacao.html','nav_material')}</p></div></footer>`;
+        const footer = `<footer class="footer pt-4 pb-4"><div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400"><p>© ${now.getFullYear()} <span data-i18n="footer.copyright">Criado por Denys Jackson</span></p><p class="mt-1">CNPJ ${esc(site.cnpj)}</p></div></footer>`;
         // Include only text actually used on this page, excluding technical data from Home.
-        const used = [...(nav + bodies[i] + footer + span('skip')).matchAll(/data-i18n="home\.([a-z_0-9]+)"/g)].map(m => m[1]);
-        const localized = JSON.stringify(Object.fromEntries(used.map(key => [key, copy[key]]))).replace(/</g, () => String.fromCharCode(92) + 'u003c');
-        const description = text(homeRoute ? 'hero_description' : ['hero_description','artist_body','show_body','agenda_body','media_label','materials_body','contact_body'][i]);
-        pages[route] = `<!doctype html>\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${homeRoute ? 'Denys Jackson — Na Ponta dos Pés' : text(titleKey) + ' | Denys Jackson'}</title><meta name="description" content="${description}"><link rel="icon" href="${asset(site.favicon)}"><link rel="stylesheet" href="../css/review-utilities.css"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><script src="../js/i18n.js" defer></script><script src="../js/home.js" defer></script></head><body class="font-inter antialiased ${homeRoute ? 'review-home' : 'review-inner'}"><a class="review-skip" href="#conteudo">${span('skip')}</a>${nav}<main id="conteudo">${bodies[i]}</main>${footer}<button id="back-to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-dj-indigo text-white shadow-lg flex items-center justify-center" aria-label="Topo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 12 6-6 6 6M12 6v14" stroke-width="2"/></svg></button><script id="review-copy" type="application/json">${localized}</script></body></html>\n`;
+        const used = new Set([...(nav + bodies[i] + footer + span('skip') + span('sending') + span('sent') + span('send_error')).matchAll(/data-i18n="home\.([a-z_0-9]+)"/g)].map(m => m[1]));
+        const localized = JSON.stringify(Object.fromEntries([...used].map(key => [key, copy[key]]))).replace(/</g, () => String.fromCharCode(92) + 'u003c');
+        pages[route] = `<!doctype html>\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${homeRoute ? 'Denys Jackson — Na Ponta dos Pés' : text(titleKey) + ' | Denys Jackson'}</title><meta name="description" content="${text(descriptions[i])}"><link rel="icon" href="${asset(site.favicon)}"><script>(function(d){d.classList.add('review-js');d.style.setProperty('--hero-h',innerHeight+'px');})(document.documentElement)</script><link rel="preload" href="../css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/review-utilities.css"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><script src="../js/i18n.js" defer></script><script src="../js/home.js" defer></script></head><body class="font-inter antialiased ${homeRoute ? 'review-home' : 'review-inner'}"><a class="review-skip" href="#conteudo">${span('skip')}</a>${nav}<main id="conteudo">${bodies[i]}</main>${footer}<button id="back-to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-dj-indigo text-white shadow-lg flex items-center justify-center" aria-label="Topo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 12 6-6 6 6M12 6v14" stroke-width="2"/></svg></button><script id="review-copy" type="application/json">${localized}</script></body></html>\n`;
     });
     return pages;
 }
@@ -122,8 +209,10 @@ function buildHomePrototype(output = path.join(ROOT, '_site', 'prototipo')) {
     if (!allowed.includes(path.resolve(output))) throw new Error('Invalid prototype output');
     const pages = renderReviewPages(loadReviewData());
     fs.mkdirSync(output, { recursive: true });
+    // The withheld press page must not linger from an earlier build.
+    fs.rmSync(path.join(output, 'imprensa-contratacao.html'), { force: true });
     for (const [name, html] of Object.entries(pages)) fs.writeFileSync(path.join(output, name), html);
-    console.log('Development review generated: 7 separate pages using original components.');
+    console.log(`Development review generated: ${Object.keys(pages).length} separate pages using original components.`);
 }
 if (require.main === module) buildHomePrototype(process.argv.includes('--source') ? path.join(ROOT, 'prototipo') : undefined);
-module.exports = { renderReviewPages, buildHomePrototype, loadReviewData, ROUTES };
+module.exports = { renderReviewPages, buildHomePrototype, loadReviewData, upcomingShows, todayInRio, ROUTES };

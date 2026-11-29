@@ -6,19 +6,19 @@
       "es": "Ir al contenido"
     },
     "nav_artist": {
-      "pt": "Denys Jackson",
-      "en": "Denys Jackson",
-      "es": "Denys Jackson"
+      "pt": "Sobre",
+      "en": "About",
+      "es": "Sobre"
     },
     "nav_show": {
-      "pt": "O espetáculo",
+      "pt": "O show",
       "en": "The show",
-      "es": "El espectáculo"
+      "es": "El show"
     },
     "nav_media": {
-      "pt": "Na mídia",
-      "en": "In the media",
-      "es": "En los medios"
+      "pt": "Mídia",
+      "en": "Media",
+      "es": "Medios"
     },
     "nav_material": {
       "pt": "Imprensa",
@@ -249,6 +249,236 @@
       "pt": "Ampliar fotografia",
       "en": "Enlarge photograph",
       "es": "Ampliar fotografía"
+    },
+    "label_artist": {
+      "pt": "Sobre",
+      "en": "About",
+      "es": "Sobre"
+    },
+    "label_show": {
+      "pt": "O show",
+      "en": "The show",
+      "es": "El show"
+    },
+    "label_media": {
+      "pt": "Mídia",
+      "en": "Media",
+      "es": "Medios"
+    },
+    "label_contact": {
+      "pt": "Contato",
+      "en": "Contact",
+      "es": "Contacto"
+    },
+    "label_agenda": {
+      "pt": "Agenda",
+      "en": "Schedule",
+      "es": "Agenda"
+    },
+    "agenda_heading": {
+      "pt": "Próximos shows",
+      "en": "Upcoming shows",
+      "es": "Próximos shows"
+    },
+    "agenda_soon": {
+      "pt": "Novas datas em breve",
+      "en": "New dates coming soon",
+      "es": "Nuevas fechas próximamente"
+    },
+    "agenda_follow": {
+      "pt": "Acompanhe nossas redes para saber das próximas apresentações.",
+      "en": "Follow our social channels for upcoming performances.",
+      "es": "Sigue nuestras redes para conocer las próximas presentaciones."
+    },
+    "buy_ticket": {
+      "pt": "Comprar ingresso",
+      "en": "Buy tickets",
+      "es": "Comprar entrada"
+    },
+    "media_heading": {
+      "pt": "Na mídia",
+      "en": "In the media",
+      "es": "En los medios"
+    },
+    "media_tv": {
+      "pt": "Na TV",
+      "en": "On TV",
+      "es": "En la TV"
+    },
+    "media_press": {
+      "pt": "Rádio, jornais e portais",
+      "en": "Radio, newspapers and websites",
+      "es": "Radio, periódicos y portales"
+    },
+    "radio": {
+      "pt": "Rádio",
+      "en": "Radio",
+      "es": "Radio"
+    },
+    "newspaper": {
+      "pt": "Jornal",
+      "en": "Newspaper",
+      "es": "Periódico"
+    },
+    "website": {
+      "pt": "Portal",
+      "en": "Website",
+      "es": "Portal"
+    },
+    "play_video": {
+      "pt": "Assistir",
+      "en": "Watch",
+      "es": "Ver"
+    },
+    "video_close": {
+      "pt": "Fechar vídeo",
+      "en": "Close video",
+      "es": "Cerrar video"
+    },
+    "prev": {
+      "pt": "Anterior",
+      "en": "Previous",
+      "es": "Anterior"
+    },
+    "next": {
+      "pt": "Próximo",
+      "en": "Next",
+      "es": "Siguiente"
+    },
+    "instagram_badge": {
+      "pt": "No Instagram",
+      "en": "On Instagram",
+      "es": "En Instagram"
+    },
+    "contact_heading": {
+      "pt": "Fale com a produção",
+      "en": "Talk to production",
+      "es": "Habla con producción"
+    },
+    "form_title": {
+      "pt": "Envie sua mensagem",
+      "en": "Send us a message",
+      "es": "Envíanos un mensaje"
+    },
+    "form_intro": {
+      "pt": "Para contratação, informe os dados do evento. Respondemos pelo e-mail ou WhatsApp informado.",
+      "en": "For bookings, please share the event details. We will reply by email or WhatsApp.",
+      "es": "Para contrataciones, indica los datos del evento. Respondemos por correo o WhatsApp."
+    },
+    "field_name": {
+      "pt": "Nome *",
+      "en": "Name *",
+      "es": "Nombre *"
+    },
+    "field_email": {
+      "pt": "E-mail *",
+      "en": "Email *",
+      "es": "Correo *"
+    },
+    "field_whatsapp": {
+      "pt": "WhatsApp",
+      "en": "WhatsApp",
+      "es": "WhatsApp"
+    },
+    "field_subject": {
+      "pt": "Assunto",
+      "en": "Subject",
+      "es": "Asunto"
+    },
+    "subject_hire": {
+      "pt": "Contratação de show",
+      "en": "Show booking",
+      "es": "Contratación de show"
+    },
+    "subject_press": {
+      "pt": "Imprensa",
+      "en": "Press",
+      "es": "Prensa"
+    },
+    "subject_partner": {
+      "pt": "Parceria",
+      "en": "Partnership",
+      "es": "Alianza"
+    },
+    "subject_other": {
+      "pt": "Outro",
+      "en": "Other",
+      "es": "Otro"
+    },
+    "field_city": {
+      "pt": "Cidade do evento",
+      "en": "Event city",
+      "es": "Ciudad del evento"
+    },
+    "field_venue": {
+      "pt": "Local do evento",
+      "en": "Event venue",
+      "es": "Lugar del evento"
+    },
+    "field_date": {
+      "pt": "Data do evento",
+      "en": "Event date",
+      "es": "Fecha del evento"
+    },
+    "field_tickets": {
+      "pt": "Haverá venda de ingressos?",
+      "en": "Will tickets be sold?",
+      "es": "¿Habrá venta de entradas?"
+    },
+    "tickets_yes": {
+      "pt": "Sim",
+      "en": "Yes",
+      "es": "Sí"
+    },
+    "tickets_no": {
+      "pt": "Não",
+      "en": "No",
+      "es": "No"
+    },
+    "tickets_tbd": {
+      "pt": "A definir",
+      "en": "To be defined",
+      "es": "Por definir"
+    },
+    "field_message": {
+      "pt": "Mensagem *",
+      "en": "Message *",
+      "es": "Mensaje *"
+    },
+    "send": {
+      "pt": "Enviar mensagem",
+      "en": "Send message",
+      "es": "Enviar mensaje"
+    },
+    "sending": {
+      "pt": "Enviando...",
+      "en": "Sending...",
+      "es": "Enviando..."
+    },
+    "sent": {
+      "pt": "Mensagem enviada. Em breve a produção entrará em contato.",
+      "en": "Message sent. Our production team will be in touch soon.",
+      "es": "Mensaje enviado. Producción se pondrá en contacto pronto."
+    },
+    "send_error": {
+      "pt": "Não foi possível enviar agora. Abrimos seu e-mail com a mensagem pronta.",
+      "en": "We could not send it right now. Your email app was opened with the message ready.",
+      "es": "No fue posible enviarlo ahora. Abrimos tu correo con el mensaje listo."
+    },
+    "info_title": {
+      "pt": "Atendimento",
+      "en": "Get in touch",
+      "es": "Atención"
+    },
+    "email_label": {
+      "pt": "E-mail",
+      "en": "Email",
+      "es": "Correo"
+    },
+    "social_title": {
+      "pt": "Redes sociais",
+      "en": "Social media",
+      "es": "Redes sociales"
     }
   },
   "materials": {
