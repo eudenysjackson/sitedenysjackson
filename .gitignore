@@ -1,1 +1,16 @@
 _site/
+
+# Documentacao interna: fica so no computador
+ROADMAP.md
+PROJECT_RULES.md
+DECISIONS_LOG.md
+ERRORS_LOG.md
+ARCHITECTURE_MAP.md
+iciar-local.ps1
+iciar-local.bat
+.github/copilot-instructions.md
+CLAUDE.md
+.env
+.env.*
+node_modules/
+docs/
