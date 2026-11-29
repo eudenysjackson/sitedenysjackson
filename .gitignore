@@ -1,16 +1,41 @@
 _site/
 
-# Documentacao interna: fica so no computador
+# Segredos e credenciais: nunca enviar
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials*.json
+*token*.txt
+
+# Material privado e de trabalho local
+CLAUDE.md
+.claude/
+conversations*.json
+*.docx
+*.xlsx
+*.bak
+test-results/
+
+# Documentação interna e planejamento: ficam só no computador
+# (backup em ..\sitedenysjackson-privado)
 ROADMAP.md
 PROJECT_RULES.md
 DECISIONS_LOG.md
 ERRORS_LOG.md
 ARCHITECTURE_MAP.md
-iciar-local.ps1
-iciar-local.bat
-.github/copilot-instructions.md
-CLAUDE.md
-.env
-.env.*
-node_modules/
+AGENTS.md
+RETOMADA.md
+DESENVOLVIMENTO.md
 docs/
+iniciar-local.ps1
+iniciar-local.bat
+.github/copilot-instructions.md
+
+# Dependências e ferramentas locais
+node_modules/

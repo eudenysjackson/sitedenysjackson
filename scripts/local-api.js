@@ -6,10 +6,11 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const img = require('./image-optimize');
 
 const ROOT = path.join(__dirname, '..');
-const PORT = 8082;
+const PORT = Number(process.env.DJ_LOCAL_API_PORT || 8082);
 const UPLOADS = path.join(ROOT, 'images', 'uploads');
 const GALLERY = path.join(ROOT, 'content', 'gallery.json');
 
@@ -44,6 +45,18 @@ function readGallery() {
 const server = http.createServer(async function(req, res) {
     cors(res);
 
+    if (req.method === 'POST') {
+        var branch;
+        try {
+            branch = execFileSync('git', ['branch', '--show-current'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+        } catch (e) { branch = ''; }
+        if (branch !== 'development/novo-site') {
+            res.writeHead(409, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Gravação local bloqueada: use a branch development/novo-site.' }));
+            return;
+        }
+    }
+
     if (req.method === 'OPTIONS') {
         res.writeHead(204);
         res.end();
@@ -59,6 +72,25 @@ const server = http.createServer(async function(req, res) {
     if (req.url === '/api/gallery' && req.method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(readGallery()));
+        return;
+    }
+
+    if (req.url === '/api/content' && req.method === 'POST') {
+        try {
+            var payload = JSON.parse(await readBody(req));
+            var editable = ['content/site.json', 'content/gallery.json', 'content/social_proof.json', 'content/shows.json'];
+            if (!editable.includes(payload.path) || !payload.data || typeof payload.data !== 'object' || Array.isArray(payload.data)) {
+                res.writeHead(400, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ error: 'Arquivo ou conteúdo não permitido.' }));
+                return;
+            }
+            fs.writeFileSync(path.join(ROOT, payload.path), JSON.stringify(payload.data, null, 2) + '\n', 'utf8');
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: true }));
+        } catch (error) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Conteúdo JSON inválido.' }));
+        }
         return;
     }
 
@@ -132,6 +164,6 @@ const server = http.createServer(async function(req, res) {
 
 ensureUploadsDir();
 server.listen(PORT, function() {
-    console.log('Local API: http://localhost:' + PORT);
+    console.log('Local API: http://localhost:' + server.address().port);
     console.log('Salva em content/gallery.json e images/uploads/ (sem GitHub)');
 });
