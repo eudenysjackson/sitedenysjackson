@@ -231,9 +231,9 @@
       "es": "Conoce su trayectoria"
     },
     "gallery_title": {
-      "pt": "Fotos do espetáculo",
-      "en": "Show photographs",
-      "es": "Fotos del espectáculo"
+      "pt": "Fotos do show",
+      "en": "Show photos",
+      "es": "Fotos del show"
     },
     "video_title": {
       "pt": "Vídeos de palco",
@@ -591,9 +591,9 @@
       "es": "Apto para todo público"
     },
     "fact_format": {
-      "pt": "Fonogramas e dublagem interpretativa",
-      "en": "Recorded tracks and interpretive lip-sync",
-      "es": "Fonogramas y doblaje interpretativo"
+      "pt": "Fonogramas e dublagens",
+      "en": "Recorded tracks and lip-sync",
+      "es": "Fonogramas y doblaje"
     },
     "fact_venues": {
       "pt": "Teatros, arenas e festivais",
