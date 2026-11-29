@@ -35,6 +35,10 @@ for (const lang of ['pt','en','es']) {
     assert(pages['denys-jackson.html'].includes('glass-strong p-6 md:p-10 mb-6'), 'Reuse original biography panel');
     assert(pages['denys-jackson.html'].includes('grid md:grid-cols-5 gap-8 items-start md:items-stretch'), 'Preserve original photo/text proportions');
     assert.equal((pages['denys-jackson.html'].match(/class="glass p-6"/g) || []).length, 3, 'Preserve original mission/objective/community cards');
+    const about = pages['denys-jackson.html'];
+    assert.equal((about.match(/class="glass review-course"/g) || []).length, data.home.training.length, 'Every course listed');
+    assert.equal(data.home.training.reduce((s, c) => s + c.hours, 0), 464, 'Course hours add up to the 464h in the release');
+    assert(!/CPF|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/.test(about), 'No personal document numbers on the About page');
     const show = pages['na-ponta-dos-pes.html'];
     assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-label=/g) || []).length, data.gallery.photos.length, 'Every gallery photo moves in the strip');
     assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-hidden="true"/g) || []).length, data.gallery.photos.length, 'Loop copy is hidden from assistive tech');

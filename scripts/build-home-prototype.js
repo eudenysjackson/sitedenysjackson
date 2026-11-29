@@ -98,7 +98,9 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
     let artist = extract(original, 'sobre');
     artist = artist.replace(/<span class="section-label"[^>]*>[^<]*<\/span>/, `<span class="section-label" data-i18n="home.label_artist">${text('label_artist')}</span>`);
     artist = artist.replace('<h2 class="section-title">Denys Jackson</h2>', `<h1 class="section-title">Denys Jackson</h1>`);
-    artist = replaceContent(artist, 'about-bio', ['artist_body', 'artist_history', 'artist_work'].map(key => paragraph(key)).join(''));
+    // Expanded biography (29/11/2026): only facts from the 2026 release/synopsis, Denys's own
+    // biography on the current site and the catalogued press coverage.
+    artist = replaceContent(artist, 'about-bio', ['bio_origin', 'bio_career', 'bio_stages', 'bio_media', 'bio_training'].map(key => paragraph(key)).join(''));
     artist = replaceContent(artist, 'about-mission', span('about_mission'));
     artist = replaceContent(artist, 'about-objective', span('about_objective'));
     artist = replaceContent(artist, 'about-community', span('community_body'));
@@ -187,7 +189,13 @@ ${field('message', '<textarea id="f-message" name="message" required rows="5" cl
     const social = `<div class="glass p-6"><h2 class="text-lg font-bold text-slate-800 mb-4" data-i18n="home.social_title">${text('social_title')}</h2><div class="grid grid-cols-2 gap-3">${socials}</div></div>`;
     const contactPage = section(header('label_contact', 'contact_heading') + `<div class="grid md:grid-cols-5 gap-6 md:gap-8"><div class="glass-strong p-6 md:p-8 md:col-span-3"><h2 class="text-xl font-bold text-slate-800 mb-2" data-i18n="home.form_title">${text('form_title')}</h2><p class="text-slate-500 text-sm mb-6" data-i18n="home.form_intro">${text('form_intro')}</p>${form}</div><div class="space-y-6 md:col-span-2">${info}${social}</div></div>`);
 
-    const bodies = [homePage, artist, showPage, agendaPage, mediaPage, contactPage];
+    // Formação: courses checked against the certificates (course, institution, hours, year only).
+    const training = Array.isArray(home.training) ? home.training : [];
+    const totalHours = training.reduce((sum, c) => sum + (Number.isInteger(c.hours) && c.hours > 0 ? c.hours : NaN), 0);
+    if (training.length && !Number.isFinite(totalHours)) throw new Error('Invalid training hours');
+    const courseCards = training.map(c => `<article class="glass review-course"><span class="review-hours">${c.hours}h</span><h3 data-i18n="home.${c.course}">${text(c.course)}</h3><p class="review-course-type" data-i18n="home.${c.type}">${text(c.type)}</p><p class="review-course-meta">${esc(c.institution)} · ${Number(c.year)}</p></article>`).join('');
+    const trainingSection = training.length ? section(`<div class="text-center review-heading"><span class="section-label" data-i18n="home.label_training">${text('label_training')}</span><h2 class="section-title" data-i18n="home.training_title">${text('training_title')}</h2><p class="text-slate-500 mt-3" data-i18n="home.training_intro">${text('training_intro')}</p></div><div class="review-training-grid">${courseCards}</div>`) : '';
+    const bodies = [homePage, artist + trainingSection, showPage, agendaPage, mediaPage, contactPage];
     const descriptions = ['hero_description', 'artist_body', 'show_body', 'agenda_follow', 'globo_context', 'contact_body'];
     const pages = {};
     ROUTES.forEach(([route, titleKey], i) => {
