@@ -27,30 +27,32 @@ const STAGE_VIDEOS = [
 ];
 // Stage/show videos on Denys's Instagram (titles from his own captions). Poster: the post's own
 // cover saved at images/instagram/<code>.jpg; until then a gallery photo (index) stands in.
+// Title: a song name (same in every language) or a copy key (ig_*) translated per language.
 const INSTAGRAM_POSTS = [
     ['DcrbZThlsST', 'Dangerous', 1],
-    ['DcejesDRNCH', 'Evento privado na Barra da Tijuca', 3],
+    ['DcejesDRNCH', 'ig_barra', 3],
     ['DcG_7xqp8QZ', 'We Are Here to Change the World', 5],
-    ['Dbs_H8dx9sH', 'Thriller — versão Bad Tour', 7],
-    ['DbMKCjphp2T', 'Músicas novas na Bad Tour', 11],
+    ['Dbs_H8dx9sH', 'ig_thriller', 7],
+    ['DbMKCjphp2T', 'ig_new_songs', 11],
     ['DbMJ85TRRFh', 'Human Nature', 4],
     ['DbA5Dd0REL_', 'Another Part of Me', 6],
-    ['DbdNtfwxP0X', 'Surpresa no Teatro Mário Lago', 8],
-    ['Dbk96wKI-Y2', 'Moonwalk com Clarisse Louback', 9],
-    ['Da0ceC_xfKV', 'Bad Tour no Teatro Raul Cortez', 2],
-    ['DbGCjHQBfZt', 'A plateia na Bad Tour', 0]
+    ['DbdNtfwxP0X', 'ig_mario_lago', 8],
+    ['Dbk96wKI-Y2', 'ig_moonwalk', 9],
+    ['Da0ceC_xfKV', 'ig_raul_cortez', 2],
+    ['DbGCjHQBfZt', 'ig_audience', 0]
 ];
 // Recent stage photos on Denys's Instagram; shown only once their own image is saved locally.
 const INSTAGRAM_PHOTOS = ['DdrXomjCdKr', 'DcCM7T3iVY6', 'Db3-QvVCQ9N', 'DbBUtiDFvqC', 'DbZDBefiYUA', 'DbT_9qdj8Se', 'DbJA0PHFkvd', 'DavlwVUCYFr'];
 // Press coverage, newest first: outlet, type, link, headline as published, summary, date
 // (headlines/dates checked on each page, 29/11/2026; summaries follow each article's own lead).
+// Headlines stay as published (Portuguese, marked lang="pt"); summaries are copy keys (press_*).
 const PRESS_LINKS = [
-    ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html', 'Teatro Raul Cortez, em Caxias, recebe tributo a Michael Jackson', 'Na Ponta dos Pés em destaque na programação do Teatro Raul Cortez, em Duque de Caxias.', 'Jul 2026'],
-    ['Prefeitura de Duque de Caxias', 'government', 'https://portal.duquedecaxias.rj.gov.br/noticia/tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao-7130', 'Tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'O Teatro Raul Cortez preparou um final de semana especial para os fãs do Rei do Pop.', 'Jul 2026'],
-    ['Site da Baixada', 'website', 'https://sitedabaixada.com.br/cultura/2026/07/07/em-nova-data-tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao', 'Em nova data, tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'A nova data do espetáculo no Teatro Raul Cortez, em Duque de Caxias.', 'Jul 2026'],
-    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/imperator-anuncia-tributo-a-michael-jackson-repleto-de-sucessos/', 'Imperator anuncia tributo a Michael Jackson repleto de sucessos', 'Depois de quase um ano, Na Ponta dos Pés – Tributo ao Rei do Pop volta ao Imperator, no Méier.', 'Out 2025'],
-    ['Rádio Nacional / EBC', 'radio', 'https://radios.ebc.com.br/tarde-nacional-rio-de-janeiro/2024/12/cover-de-michael-jackson-conquista-publico-no-rio', 'Cover de Michael Jackson conquista o público no Rio', 'Denys Jackson e o espetáculo Na Ponta dos Pés, com presença constante em festivais de rock, festas e arenas culturais.', 'Dez 2024'],
-    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/', 'Tributo a Michael Jackson chega ao Imperator no Méier', 'O anúncio da apresentação de 12 de dezembro no Imperator.', 'Out 2024']
+    ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html', 'Teatro Raul Cortez, em Caxias, recebe tributo a Michael Jackson', 'press_odia', '07/2026'],
+    ['Prefeitura de Duque de Caxias', 'government', 'https://portal.duquedecaxias.rj.gov.br/noticia/tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao-7130', 'Tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'press_prefeitura', '07/2026'],
+    ['Site da Baixada', 'website', 'https://sitedabaixada.com.br/cultura/2026/07/07/em-nova-data-tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao', 'Em nova data, tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'press_baixada', '07/2026'],
+    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/imperator-anuncia-tributo-a-michael-jackson-repleto-de-sucessos/', 'Imperator anuncia tributo a Michael Jackson repleto de sucessos', 'press_meier_2025', '10/2025'],
+    ['Rádio Nacional / EBC', 'radio', 'https://radios.ebc.com.br/tarde-nacional-rio-de-janeiro/2024/12/cover-de-michael-jackson-conquista-publico-no-rio', 'Cover de Michael Jackson conquista o público no Rio', 'press_radio', '12/2024'],
+    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/', 'Tributo a Michael Jackson chega ao Imperator no Méier', 'press_meier_2024', '10/2024']
 ];
 // Trimmed, lightweight TV logos (images/media) so they sit centred in the badge.
 const TV_LOGOS = { Globo: 'globo', Multishow: 'multishow', Record: 'record' };
@@ -161,7 +163,7 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
         return { full: asset(p.image), image: asset(fs.existsSync(path.join(ROOT, thumb.slice(1))) ? thumb : p.image), caption: p.caption || 'Denys Jackson em cena', position };
     });
     // Stage videos open where they were published (YouTube or Instagram), in a new tab.
-    const linkCard = (href, title, poster, platform, hidden, position = '50% 50%') => `<a class="review-video" href="${esc(href)}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${poster}" alt="" loading="lazy" decoding="async" style="object-position:${position}"><span class="review-video-shade" aria-hidden="true"></span><span class="review-video-badge">${ICONS[platform]}${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span><span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${esc(title)}</span>${hidden ? '' : `<span class="sr-only"> — ${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span>`}</a>`;
+    const linkCard = (href, title, poster, platform, hidden, position = '50% 50%') => `<a class="review-video" href="${esc(href)}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${poster}" alt="" loading="lazy" decoding="async" style="object-position:${position}"><span class="review-video-shade" aria-hidden="true"></span><span class="review-video-badge">${ICONS[platform]}${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span><span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${/^ig_[a-z_]+$/.test(title) ? span(title) : esc(title)}</span>${hidden ? '' : `<span class="sr-only"> — ${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span>`}</a>`;
     const igPoster = code => fs.existsSync(path.join(ROOT, 'images', 'instagram', code + '.jpg')) ? asset('/images/instagram/' + code + '.jpg') : null;
     const stageVideos = hidden => [
         ...STAGE_VIDEOS.map(([id, title]) => linkCard(`https://www.youtube.com/watch?v=${id}`, title, thumbnail(id), 'youtube', hidden)),
@@ -174,7 +176,7 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
     // Instagram stage photos (link to the post) mixed into the rows once their images are saved.
     const igPhotos = INSTAGRAM_PHOTOS.map(code => ({ code, image: igPoster(code) })).filter(p => p.image);
     const photoTile = (p, n, hidden) => p.code
-        ? `<a class="review-marquee-photo review-marquee-ig" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${p.image}" alt="${hidden ? '' : 'Denys Jackson no palco — Instagram'}" loading="lazy" decoding="async"><span class="review-video-badge">${ICONS.instagram}Instagram</span></a>`
+        ? `<a class="review-marquee-photo review-marquee-ig" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${p.image}" alt="${hidden ? '' : text('ig_photo_alt')}" loading="lazy" decoding="async"><span class="review-video-badge">${ICONS.instagram}Instagram</span></a>`
         : `<button type="button" class="review-marquee-photo" data-photo="${p.full}" data-caption="${esc(p.caption)}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${text('photo_open')} ${n}"`}><img src="${p.image}" alt="${hidden ? '' : esc(p.caption)}" loading="lazy" decoding="async" style="object-position:${p.position}"></button>`;
     const photoRow = (list, reverse) => {
         const set = hidden => list.map(([p, n]) => photoTile(p, n, hidden)).join('');
@@ -211,11 +213,11 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
         const label = `${d} ${MONTHS[m - 1]}${s.time ? ' · ' + s.time : ''} — ${s.venue}, ${s.city}`;
         const art = flyer
             ? `<img src="${flyer}" alt="Flyer: ${esc(label)}" loading="lazy" decoding="async">`
-            : `<div class="review-poster" role="img" aria-label="${esc(label)}"><span class="review-poster-brand">Na Ponta dos Pés</span><span class="review-poster-day">${d}</span><span class="review-poster-month">${MONTHS[m - 1]} ${y}</span><span class="review-poster-venue">${esc(s.venue)}</span><span class="review-poster-city">${esc(s.city)}${s.time ? ' · ' + esc(s.time) : ''}</span></div>`;
+            : `<div class="review-poster" role="img" aria-label="${esc(label)}"><span class="review-poster-brand">Na Ponta dos Pés</span><span class="review-poster-day">${d}</span><span class="review-poster-month" data-month="${s.date}">${MONTHS[m - 1]} ${y}</span><span class="review-poster-venue">${esc(s.venue)}</span><span class="review-poster-city">${esc(s.city)}${s.time ? ' · ' + esc(s.time) : ''}</span></div>`;
         const flyerBox = post ? `<a class="review-flyer" href="${post}" target="_blank" rel="noopener">${art}</a>` : `<div class="review-flyer">${art}</div>`;
         // The action is always "Comprar ingresso" (Denys, 29/11/2026); until the ticket link is
         // filled in the editor it shows disabled. Only a sold-out show replaces it.
-        const action = s.status === 'esgotado' ? `<span class="review-sold-out">Esgotado</span>`
+        const action = s.status === 'esgotado' ? `<span class="review-sold-out">${span('sold_out')}</span>`
             : s.ticket_url ? `<a href="${external(s.ticket_url)}" target="_blank" rel="noopener" class="btn-primary w-full">${span('buy_ticket')}</a>`
             : `<span class="btn-primary w-full review-btn-disabled" aria-disabled="true">${span('buy_ticket')}</span>`;
         return `<article class="review-show" data-show-date="${s.date}">${flyerBox}${action ? `<div class="review-show-action">${action}</div>` : ''}</article>`;
@@ -233,7 +235,7 @@ function renderReviewPages(data, lang = 'pt', now = new Date()) {
         const card = `<a class="review-video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="${thumbnail(id)}" alt="" loading="lazy" decoding="async"><span class="review-video-shade" aria-hidden="true"></span>${badge}<span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${esc(logo.name)}</span><span class="sr-only"> — YouTube</span></a>`;
         return `<article class="review-media-card">${card}${paragraph(key, 'text-slate-500 text-sm leading-relaxed mt-3 px-1')}</article>`;
     }).join('');
-    const pressCards = PRESS_LINKS.map(([name, type, url, headline, summary, date]) => `<article class="glass review-press-card"><div class="review-press-top"><span class="section-label" data-i18n="home.${type}">${text(type)}</span><span class="review-press-date">${esc(date)}</span></div><strong class="review-press-outlet">${esc(name)}</strong><h3>${esc(headline)}</h3><p class="review-press-summary">${esc(summary)}</p><div class="review-press-action"><a class="review-pill" href="${external(url)}" target="_blank" rel="noopener">${span('read_article')}</a></div></article>`).join('');
+    const pressCards = PRESS_LINKS.map(([name, type, url, headline, summary, date]) => `<article class="glass review-press-card"><div class="review-press-top"><span class="section-label" data-i18n="home.${type}">${text(type)}</span><span class="review-press-date">${esc(date)}</span></div><strong class="review-press-outlet">${esc(name)}</strong><h3 lang="pt-BR">${esc(headline)}</h3><p class="review-press-summary" data-i18n="home.${summary}">${text(summary)}</p><div class="review-press-action"><a class="review-pill" href="${external(url)}" target="_blank" rel="noopener">${span('read_article')}</a></div></article>`).join('');
     const mediaPage = section(header('label_media', 'media_heading') + `<h2 class="review-subtitle" data-i18n="home.media_tv">${text('media_tv')}</h2><div class="grid md:grid-cols-3 gap-6">${tvCards}</div><h2 class="review-subtitle mt-10" data-i18n="home.media_press">${text('media_press')}</h2><div class="grid md:grid-cols-3 gap-6">${pressCards}</div>`);
 
     const field = (key, input) => `<div><label class="form-label" for="f-${key}" data-i18n="home.field_${key}">${text('field_' + key)}</label>${input}</div>`;

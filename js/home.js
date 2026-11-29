@@ -134,6 +134,15 @@
         sync();
     });
 
+    // Agenda posters: month name in the visitor's language (built in Portuguese).
+    const syncMonths = () => document.querySelectorAll('[data-month]').forEach(el => {
+        const date = new Date(el.dataset.month + 'T12:00:00');
+        const locale = ({ pt: 'pt-BR', en: 'en-US', es: 'es-ES' })[currentLang] || 'pt-BR';
+        el.textContent = date.toLocaleDateString(locale, { month: 'short' }).replace('.', '').toUpperCase() + ' ' + date.getFullYear();
+    });
+    syncMonths();
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(syncMonths, 0)));
+
     // Agenda: a show stays visible through its date and disappears the next day,
     // even if the page has not been rebuilt yet.
     const showsList = document.getElementById('shows-list');

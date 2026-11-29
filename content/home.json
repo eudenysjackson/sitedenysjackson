@@ -58,7 +58,7 @@
     "show_body": {
       "pt": "Coreografias, figurinos, corpo de ballet, projeções e efeitos cênicos revisitam diferentes momentos da carreira de Michael Jackson. Uma produção independente, com identidade própria e formatos adaptáveis a teatros, arenas e festivais.",
       "en": "Choreography, costumes, dancers, projections and stage effects revisit different moments in Michael Jackson’s career. An independent production with its own identity, adaptable to theaters, arenas and festivals.",
-      "es": "Coreografías, vestuario, cuerpo de baile, proyecciones y efectos escénicos recorren distintos momentos de la carrera de Michael Jackson. Una producción independiente con identidad propia y formatos adaptables a teatros, arenas y festivales."
+      "es": "Coreografías, vestuario, cuerpo de ballet, proyecciones y efectos escénicos recorren distintos momentos de la carrera de Michael Jackson. Una producción independiente con identidad propia y formatos adaptables a teatros, arenas y festivales."
     },
     "format": {
       "pt": "Performance com fonogramas e dublagem interpretativa.",
@@ -142,8 +142,8 @@
     },
     "release": {
       "pt": "Release artístico",
-      "en": "Artist release",
-      "es": "Comunicado artístico"
+      "en": "Press release",
+      "es": "Nota de prensa"
     },
     "media_kit": {
       "pt": "Mídia kit",
@@ -166,9 +166,9 @@
       "es": "Rider técnico"
     },
     "pdf": {
-      "pt": "PDF • Português",
-      "en": "PDF • Portuguese",
-      "es": "PDF • Portugués"
+      "pt": "PDF · Português",
+      "en": "PDF · Portuguese",
+      "es": "PDF · Portugués"
     },
     "folder": {
       "pt": "Acessar pasta de imprensa",
@@ -187,8 +187,8 @@
     },
     "contact_cta": {
       "pt": "Fale com a produção",
-      "en": "Talk to production",
-      "es": "Habla con producción"
+      "en": "Contact our team",
+      "es": "Habla con la producción"
     },
     "independent": {
       "pt": "Tributo independente a Michael Jackson.",
@@ -238,7 +238,7 @@
     "video_title": {
       "pt": "Vídeos de palco",
       "en": "Stage videos",
-      "es": "Vídeos en escena"
+      "es": "Videos en escena"
     },
     "documents_title": {
       "pt": "Documentos para download",
@@ -267,8 +267,8 @@
     },
     "label_contact": {
       "pt": "Fale com a produção",
-      "en": "Talk to production",
-      "es": "Habla con producción"
+      "en": "Contact our team",
+      "es": "Habla con la producción"
     },
     "label_agenda": {
       "pt": "Agenda",
@@ -398,7 +398,7 @@
     "subject_partner": {
       "pt": "Parceria",
       "en": "Partnership",
-      "es": "Alianza"
+      "es": "Colaboración"
     },
     "subject_other": {
       "pt": "Outro",
@@ -458,7 +458,7 @@
     "sent": {
       "pt": "Mensagem enviada. Em breve a produção entrará em contato.",
       "en": "Message sent. Our production team will be in touch soon.",
-      "es": "Mensaje enviado. Producción se pondrá en contacto pronto."
+      "es": "Mensaje enviado. El equipo de producción se pondrá en contacto pronto."
     },
     "send_error": {
       "pt": "Não foi possível enviar agora. Abrimos seu e-mail com a mensagem pronta.",
@@ -497,12 +497,12 @@
     },
     "bio_media": {
       "pt": "O trabalho ganhou espaço na mídia: foi capa do jornal O Globo, participou do programa Te Vejo no After, do Multishow, e foi tema de reportagens da TV Globo e da TV Record, além de matérias na Rádio Nacional/EBC, no jornal O Dia e no portal Sou Méier. Em 2022, Denys conquistou o 1º lugar no Cover Music Universe Awards, e o projeto já firmou parcerias com marcas e criadores, como a Wizard e o influenciador Matheus Costa.",
-      "en": "His work has been featured in the media: he made the cover of the newspaper O Globo, appeared on Multishow’s Te Vejo no After and was the subject of reports by TV Globo and TV Record, as well as stories on Rádio Nacional/EBC, in O Dia and on the Sou Méier website. In 2022, Denys won first place at the Cover Music Universe Awards, and the project has partnered with brands and creators such as Wizard and influencer Matheus Costa.",
+      "en": "His work has been featured in the media: he made the cover of the newspaper O Globo, appeared on Multishow’s Te Vejo no After and was the subject of reports by TV Globo and TV Record, as well as features on Rádio Nacional/EBC, in O Dia and on the Sou Méier website. In 2022, Denys won first place at the Cover Music Universe Awards, and the project has partnered with brands and creators such as Wizard and influencer Matheus Costa.",
       "es": "Su trabajo ganó espacio en los medios: fue portada del periódico O Globo, participó en el programa Te Vejo no After, de Multishow, y fue tema de reportajes de TV Globo y TV Record, además de notas en Rádio Nacional/EBC, en el periódico O Dia y en el portal Sou Méier. En 2022, Denys obtuvo el primer lugar en los Cover Music Universe Awards, y el proyecto ya estableció alianzas con marcas y creadores, como Wizard y el influencer Matheus Costa."
     },
     "bio_training": {
       "pt": "Além do palco, Denys atua como produtor cultural e soma 464 horas de formação complementar em gestão cultural e áreas técnicas, com cursos de Agente Cultural, Elaboração de Projetos, Prestação de Contas, Sonorização, Iluminação Cênica, Fotografia e Produção Artística Independente. O espetáculo também contou com mentorias de Rodrigo Teaser e Jonny Matos.",
-      "en": "Off stage, Denys works as a cultural producer and has completed 464 hours of complementary training in cultural management and technical areas, including courses in Cultural Agent practice, Project Design, Accountability, Sound, Stage Lighting, Photography and Independent Artistic Production. The show has also been mentored by Rodrigo Teaser and Jonny Matos.",
+      "en": "Off stage, Denys works as a cultural producer and has completed 464 hours of complementary training in cultural management and technical areas, including courses as a Cultural Agent and in Project Design, Financial Reporting, Sound, Stage Lighting, Photography and Independent Artistic Production. The show has also been mentored by Rodrigo Teaser and Jonny Matos.",
       "es": "Fuera del escenario, Denys trabaja como productor cultural y suma 464 horas de formación complementaria en gestión cultural y áreas técnicas, con cursos de Agente Cultural, Elaboración de Proyectos, Rendición de Cuentas, Sonido, Iluminación Escénica, Fotografía y Producción Artística Independiente. El espectáculo también contó con mentorías de Rodrigo Teaser y Jonny Matos."
     },
     "label_training": {
@@ -537,7 +537,7 @@
     },
     "course_accounts": {
       "pt": "Prestação de Contas",
-      "en": "Accountability",
+      "en": "Financial Reporting",
       "es": "Rendición de Cuentas"
     },
     "course_simplified": {
@@ -773,7 +773,82 @@
     "booking_contact_body": {
       "pt": "Fale com a produção para consultar datas, formatos e condições.",
       "en": "Talk to our production team about dates, formats and terms.",
-      "es": "Habla con producción para consultar fechas, formatos y condiciones."
+      "es": "Habla con la producción para consultar fechas, formatos y condiciones."
+    },
+    "sold_out": {
+      "pt": "Esgotado",
+      "en": "Sold out",
+      "es": "Agotado"
+    },
+    "ig_barra": {
+      "pt": "Evento privado na Barra da Tijuca",
+      "en": "Private event in Barra da Tijuca",
+      "es": "Evento privado en Barra da Tijuca"
+    },
+    "ig_thriller": {
+      "pt": "Thriller — versão Bad Tour",
+      "en": "Thriller — Bad Tour version",
+      "es": "Thriller — versión Bad Tour"
+    },
+    "ig_new_songs": {
+      "pt": "Músicas novas na Bad Tour",
+      "en": "New songs on the Bad Tour",
+      "es": "Canciones nuevas en la Bad Tour"
+    },
+    "ig_mario_lago": {
+      "pt": "Surpresa no Teatro Mário Lago",
+      "en": "A surprise at Teatro Mário Lago",
+      "es": "Sorpresa en el Teatro Mário Lago"
+    },
+    "ig_moonwalk": {
+      "pt": "Moonwalk com Clarisse Louback",
+      "en": "Moonwalk with Clarisse Louback",
+      "es": "Moonwalk con Clarisse Louback"
+    },
+    "ig_raul_cortez": {
+      "pt": "Bad Tour no Teatro Raul Cortez",
+      "en": "Bad Tour at Teatro Raul Cortez",
+      "es": "Bad Tour en el Teatro Raul Cortez"
+    },
+    "ig_audience": {
+      "pt": "A plateia na Bad Tour",
+      "en": "The Bad Tour audience",
+      "es": "El público de la Bad Tour"
+    },
+    "press_odia": {
+      "pt": "Na Ponta dos Pés em destaque na programação do Teatro Raul Cortez, em Duque de Caxias.",
+      "en": "Na Ponta dos Pés featured in the Teatro Raul Cortez program, in Duque de Caxias.",
+      "es": "Na Ponta dos Pés destacado en la programación del Teatro Raul Cortez, en Duque de Caxias."
+    },
+    "press_prefeitura": {
+      "pt": "O Teatro Raul Cortez preparou um fim de semana especial para os fãs do Rei do Pop.",
+      "en": "Teatro Raul Cortez prepared a special weekend for fans of the King of Pop.",
+      "es": "El Teatro Raul Cortez preparó un fin de semana especial para los fans del Rey del Pop."
+    },
+    "press_baixada": {
+      "pt": "A nova data do espetáculo no Teatro Raul Cortez, em Duque de Caxias.",
+      "en": "The new date for the show at Teatro Raul Cortez, in Duque de Caxias.",
+      "es": "La nueva fecha del espectáculo en el Teatro Raul Cortez, en Duque de Caxias."
+    },
+    "press_meier_2025": {
+      "pt": "Depois de quase um ano, Na Ponta dos Pés – Tributo ao Rei do Pop volta ao Imperator, no Méier.",
+      "en": "After almost a year, Na Ponta dos Pés – Tributo ao Rei do Pop returns to the Imperator, in Méier.",
+      "es": "Tras casi un año, Na Ponta dos Pés – Tributo ao Rei do Pop vuelve al Imperator, en Méier."
+    },
+    "press_radio": {
+      "pt": "Denys Jackson e o espetáculo Na Ponta dos Pés, com presença constante em festivais de rock, festas e arenas culturais.",
+      "en": "Denys Jackson and the Na Ponta dos Pés show, a regular presence at rock festivals, parties and cultural arenas.",
+      "es": "Denys Jackson y el espectáculo Na Ponta dos Pés, con presencia constante en festivales de rock, fiestas y arenas culturales."
+    },
+    "press_meier_2024": {
+      "pt": "O anúncio da apresentação de 12 de dezembro no Imperator.",
+      "en": "The announcement of the December 12 performance at the Imperator.",
+      "es": "El anuncio de la presentación del 12 de diciembre en el Imperator."
+    },
+    "ig_photo_alt": {
+      "pt": "Denys Jackson no palco — Instagram",
+      "en": "Denys Jackson on stage — Instagram",
+      "es": "Denys Jackson en el escenario — Instagram"
     }
   },
   "materials": {
