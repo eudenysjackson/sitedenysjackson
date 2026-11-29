@@ -144,9 +144,170 @@
         if (empty) empty.hidden = showsList.children.length > 0;
     }
 
+    // Custom select in the site's glass style. The native <select> stays in the form (hidden)
+    // and keeps the value; without JavaScript the native control is used as is.
+    function enhanceSelect(select) {
+        const label = document.querySelector('label[for="' + select.id + '"]');
+        const wrap = document.createElement('div');
+        wrap.className = 'review-select-ui';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.id = select.id + '-btn';
+        button.className = 'form-input review-select-btn';
+        button.setAttribute('aria-haspopup', 'listbox');
+        button.setAttribute('aria-expanded', 'false');
+        const list = document.createElement('ul');
+        list.className = 'review-listbox';
+        list.id = select.id + '-list';
+        list.setAttribute('role', 'listbox');
+        list.tabIndex = -1;
+        list.hidden = true;
+        if (label) { label.id = label.id || select.id + '-label'; label.setAttribute('for', button.id); list.setAttribute('aria-labelledby', label.id); }
+        select.classList.add('review-native-hidden');
+        select.tabIndex = -1;
+        select.setAttribute('aria-hidden', 'true');
+        select.parentNode.insertBefore(wrap, select);
+        wrap.append(select, button, list);
+        let active = 0;
+        const options = () => [...select.options];
+        const refresh = () => {
+            const option = select.options[select.selectedIndex];
+            const empty = !option || !option.value;
+            button.textContent = empty ? say('select_placeholder') : option.text;
+            button.classList.toggle('is-placeholder', empty);
+        };
+        const render = () => {
+            list.replaceChildren(...options().map((option, i) => {
+                const item = document.createElement('li');
+                item.setAttribute('role', 'option');
+                item.id = select.id + '-opt-' + i;
+                item.textContent = option.value ? option.text : say('select_placeholder');
+                item.className = 'review-option' + (option.value ? '' : ' is-placeholder') + (i === active ? ' is-active' : '');
+                item.setAttribute('aria-selected', String(i === select.selectedIndex));
+                item.addEventListener('mousedown', event => event.preventDefault());
+                item.addEventListener('click', () => choose(i));
+                return item;
+            }));
+            list.setAttribute('aria-activedescendant', select.id + '-opt-' + active);
+        };
+        const open = () => { active = Math.max(0, select.selectedIndex); render(); list.hidden = false; button.setAttribute('aria-expanded', 'true'); wrap.classList.add('is-open'); };
+        const close = () => { list.hidden = true; button.setAttribute('aria-expanded', 'false'); wrap.classList.remove('is-open'); };
+        const choose = i => { select.selectedIndex = i; select.dispatchEvent(new Event('change', { bubbles: true })); refresh(); close(); button.focus(); };
+        button.addEventListener('click', () => (list.hidden ? open() : close()));
+        button.addEventListener('keydown', event => {
+            const count = select.options.length;
+            if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+                event.preventDefault();
+                if (list.hidden) { open(); return; }
+                active = (active + (event.key === 'ArrowDown' ? 1 : -1) + count) % count;
+                render();
+            } else if ((event.key === 'Enter' || event.key === ' ') && !list.hidden) { event.preventDefault(); choose(active); }
+            else if (event.key === 'Escape' && !list.hidden) { event.preventDefault(); close(); }
+            else if (event.key === 'Tab') close();
+        });
+        document.addEventListener('click', event => { if (!event.composedPath().includes(wrap)) close(); });
+        select.addEventListener('change', refresh);
+        new MutationObserver(refresh).observe(select, { subtree: true, characterData: true, childList: true });
+        refresh();
+    }
+
+    // Calendar in the site's glass style. Month navigation uses pills with month names
+    // (no arrows anywhere on the site). Past days are disabled: events are in the future.
+    function enhanceDate(input) {
+        const label = document.querySelector('label[for="' + input.id + '"]');
+        const locale = () => ({ pt: 'pt-BR', en: 'en-US', es: 'es-ES' })[currentLang] || 'pt-BR';
+        const iso = date => date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const wrap = document.createElement('div');
+        wrap.className = 'review-date-ui';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.id = input.id + '-btn';
+        button.className = 'form-input review-date-btn';
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-expanded', 'false');
+        const panel = document.createElement('div');
+        panel.className = 'review-calendar';
+        panel.setAttribute('role', 'dialog');
+        panel.hidden = true;
+        if (label) { label.setAttribute('for', button.id); panel.setAttribute('aria-label', label.textContent.trim()); }
+        input.type = 'hidden';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.append(input, button, panel);
+        let view = new Date(today.getFullYear(), today.getMonth(), 1);
+        let focusDay = new Date(today);
+        const selected = () => input.value ? new Date(input.value + 'T00:00:00') : null;
+        const refresh = () => {
+            const value = selected();
+            button.textContent = value ? value.toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }) : say('date_placeholder');
+            button.classList.toggle('is-placeholder', !value);
+            button.setAttribute('aria-label', (label ? label.textContent.trim() + ': ' : '') + (value ? value.toLocaleDateString(locale(), { dateStyle: 'long' }) : say('date_choose')));
+        };
+        const monthName = (date, style) => date.toLocaleDateString(locale(), { month: style });
+        const render = () => {
+            const first = new Date(view.getFullYear(), view.getMonth(), 1);
+            const prev = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+            const next = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+            const canPrev = prev >= new Date(today.getFullYear(), today.getMonth(), 1);
+            const value = selected();
+            const weekdays = [...Array(7)].map((_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'narrow' }));
+            const cells = [];
+            for (let i = 0; i < first.getDay(); i++) cells.push('<span class="review-day is-empty"></span>');
+            const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+            for (let d = 1; d <= days; d++) {
+                const date = new Date(view.getFullYear(), view.getMonth(), d);
+                const past = date < today;
+                const classes = ['review-day'];
+                if (+date === +today) classes.push('is-today');
+                if (value && +date === +value) classes.push('is-selected');
+                cells.push(`<button type="button" class="${classes.join(' ')}" data-date="${iso(date)}"${past ? ' disabled' : ''} tabindex="${+date === +focusDay ? 0 : -1}" aria-label="${date.toLocaleDateString(locale(), { dateStyle: 'full' })}"${value && +date === +value ? ' aria-pressed="true"' : ''}>${d}</button>`);
+            }
+            panel.innerHTML = `<div class="review-cal-head"><button type="button" class="review-cal-nav" data-nav="-1"${canPrev ? '' : ' disabled'}>${monthName(prev, 'short').replace('.', '')}</button><strong>${monthName(first, 'long')} ${first.getFullYear()}</strong><button type="button" class="review-cal-nav" data-nav="1">${monthName(next, 'short').replace('.', '')}</button></div><div class="review-cal-week">${weekdays.map(w => `<span>${w}</span>`).join('')}</div><div class="review-cal-grid">${cells.join('')}</div><div class="review-cal-foot"><button type="button" class="review-cal-link" data-action="clear">${say('date_clear')}</button><button type="button" class="review-cal-link" data-action="today">${say('date_today')}</button></div>`;
+        };
+        const focusCurrent = () => { const el = panel.querySelector('.review-day[tabindex="0"]'); if (el) el.focus(); };
+        const open = () => { const value = selected(); focusDay = value || new Date(today); view = new Date(focusDay.getFullYear(), focusDay.getMonth(), 1); render(); panel.hidden = false; button.setAttribute('aria-expanded', 'true'); wrap.classList.add('is-open'); focusCurrent(); };
+        const close = (restore = true) => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); wrap.classList.remove('is-open'); if (restore) button.focus(); };
+        const pick = value => { input.value = value; input.dispatchEvent(new Event('change', { bubbles: true })); refresh(); close(); };
+        button.addEventListener('click', () => (panel.hidden ? open() : close()));
+        panel.addEventListener('click', event => {
+            const target = event.target.closest('button');
+            if (!target || target.disabled) return;
+            if (target.dataset.nav) { view = new Date(view.getFullYear(), view.getMonth() + Number(target.dataset.nav), 1); focusDay = new Date(view); if (focusDay < today) focusDay = new Date(today); render(); panel.querySelector('[data-nav="' + target.dataset.nav + '"]').focus(); }
+            else if (target.dataset.date) pick(target.dataset.date);
+            else if (target.dataset.action === 'clear') pick('');
+            else if (target.dataset.action === 'today') pick(iso(today));
+        });
+        panel.addEventListener('keydown', event => {
+            const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+            if (event.key === 'Escape') { event.preventDefault(); close(); return; }
+            if (!(event.key in moves) || !event.target.dataset.date) return;
+            event.preventDefault();
+            const nextDay = new Date(focusDay.getFullYear(), focusDay.getMonth(), focusDay.getDate() + moves[event.key]);
+            if (nextDay < today) return;
+            focusDay = nextDay;
+            if (nextDay.getMonth() !== view.getMonth() || nextDay.getFullYear() !== view.getFullYear()) view = new Date(nextDay.getFullYear(), nextDay.getMonth(), 1);
+            render();
+            focusCurrent();
+        });
+        // composedPath: the clicked month pill is replaced while re-rendering, so contains() would
+        // wrongly treat it as an outside click and close the calendar.
+        document.addEventListener('click', event => { if (!panel.hidden && !event.composedPath().includes(wrap)) close(false); });
+        document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(() => { refresh(); if (!panel.hidden) render(); }, 0)));
+        input.addEventListener('change', refresh);
+        refresh();
+    }
+
     // Contact form: booking fields appear only for show bookings.
     const form = document.getElementById('contact-form');
     if (form) {
+        ['f-subject', 'f-tickets'].forEach(id => { const el = document.getElementById(id); if (el) enhanceSelect(el); });
+        const dateInput = document.getElementById('f-date');
+        if (dateInput) enhanceDate(dateInput);
+        // Hidden inputs keep their value on reset, so the calendar is cleared explicitly.
+        form.addEventListener('reset', () => setTimeout(() => {
+            if (dateInput) { dateInput.value = ''; dateInput.dispatchEvent(new Event('change')); }
+            form.querySelectorAll('select').forEach(s => s.dispatchEvent(new Event('change')));
+        }, 0));
         const subject = document.getElementById('f-subject');
         const eventFields = document.getElementById('event-fields');
         const mailSubject = document.getElementById('f-mail-subject');

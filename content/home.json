@@ -266,9 +266,9 @@
       "es": "Medios"
     },
     "label_contact": {
-      "pt": "Contato",
-      "en": "Contact",
-      "es": "Contacto"
+      "pt": "Fale com a produção",
+      "en": "Talk to production",
+      "es": "Habla con producción"
     },
     "label_agenda": {
       "pt": "Agenda",
@@ -351,9 +351,9 @@
       "es": "En Instagram"
     },
     "contact_heading": {
-      "pt": "Fale com a produção",
-      "en": "Talk to production",
-      "es": "Habla con producción"
+      "pt": "Contato",
+      "en": "Contact",
+      "es": "Contacto"
     },
     "form_title": {
       "pt": "Envie sua mensagem",
@@ -679,6 +679,31 @@
       "pt": "Prefeitura",
       "en": "City hall",
       "es": "Alcaldía"
+    },
+    "select_placeholder": {
+      "pt": "Selecione",
+      "en": "Select",
+      "es": "Selecciona"
+    },
+    "date_placeholder": {
+      "pt": "dd/mm/aaaa",
+      "en": "dd/mm/yyyy",
+      "es": "dd/mm/aaaa"
+    },
+    "date_today": {
+      "pt": "Hoje",
+      "en": "Today",
+      "es": "Hoy"
+    },
+    "date_clear": {
+      "pt": "Limpar",
+      "en": "Clear",
+      "es": "Borrar"
+    },
+    "date_choose": {
+      "pt": "Escolher data",
+      "en": "Choose date",
+      "es": "Elegir fecha"
     }
   },
   "materials": {

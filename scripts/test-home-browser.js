@@ -77,12 +77,21 @@ async function main() {
         await page.waitForFunction(() => document.documentElement.lang === 'en');
         assert.equal(await page.locator('html').getAttribute('lang'), 'en');
         await page.locator('.review-desktop-nav [data-lang="es"]').click();
-        assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'Habla con producción');
+        assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'Contacto');
         // Booking fields appear only for show bookings.
-        await page.locator('#f-subject').selectOption('imprensa');
+        // Custom select (site style): open it and pick options like a visitor would.
+        await page.locator('#f-subject-btn').click();
+        await page.locator('#f-subject-list [role="option"]').nth(1).click();
+        assert.equal(await page.locator('#f-subject').inputValue(), 'imprensa');
         assert.equal(await page.locator('#event-fields').isHidden(), true);
-        await page.locator('#f-subject').selectOption('contratacao');
+        await page.locator('#f-subject-btn').click();
+        await page.locator('#f-subject-list [role="option"]').nth(0).click();
         assert.equal(await page.locator('#event-fields').isVisible(), true);
+        // Custom calendar: choose a future day and check the value that will be sent.
+        await page.locator('#f-date-btn').click();
+        await page.locator('.review-calendar [data-nav="1"]').click();
+        await page.locator('.review-calendar button.review-day:not([disabled])').first().click();
+        assert.match(await page.locator('#f-date').inputValue(), /^\d{4}-\d{2}-01$/);
         await page.locator('.review-desktop-nav [data-lang="pt"]').click();
         await page.setViewportSize({ width:390, height:844 });
         const toggle = page.locator('#menu-toggle');
