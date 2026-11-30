@@ -17,43 +17,13 @@ const ROUTES = [
 const FORM_ACTION = 'https://formspree.io/f/xwvwgzjp';
 // Booking kit for contractors: not in the menu, not indexed, sent by the production team by link.
 const BOOKING_ROUTE = 'material-contratante-np26.html';
-// Stage videos from the "Na Ponta dos Pés" series on Denys's YouTube channel (@DenysJacksonn).
-const STAGE_VIDEOS = [
-    ['EdJmy1GW2JU', 'Dangerous'], ['sNOG6Jkn9KY', 'Medley Off the Wall'], ['Jbhx3hliuDM', 'Remember the Time'],
-    ['rUvqs14QX-g', 'Thriller'], ['qXv_edkh_g4', 'Beat It'], ['j4Dx8fnKdHg', 'The Way You Make Me Feel'],
-    ['vZAFp6L-mfQ', 'Medley J5'], ['uNfDsWxDfVc', 'Smooth Criminal'], ['9xXlivpEFoo', 'Human Nature'],
-    ['kYhQniqYlq4', "Wanna Be Startin' Somethin'"], ['KyDC9yynAgg', 'In the Closet'],
-    ['2cI6ZoNTxPA', "They Don't Care About Us"], ['snguq71uAmo', 'Jam']
-];
-// Stage/show videos on Denys's Instagram (titles from his own captions). Poster: the post's own
-// cover saved at images/instagram/<code>.jpg; until then a gallery photo (index) stands in.
-// Title: a song name (same in every language) or a copy key (ig_*) translated per language.
-const INSTAGRAM_POSTS = [
-    ['DcrbZThlsST', 'Dangerous', 1],
-    ['DcejesDRNCH', 'ig_barra', 3],
-    ['DcG_7xqp8QZ', 'We Are Here to Change the World', 5],
-    ['Dbs_H8dx9sH', 'ig_thriller', 7],
-    ['DbMKCjphp2T', 'ig_new_songs', 11],
-    ['DbMJ85TRRFh', 'Human Nature', 4],
-    ['DbA5Dd0REL_', 'Another Part of Me', 6],
-    ['DbdNtfwxP0X', 'ig_mario_lago', 8],
-    ['Dbk96wKI-Y2', 'ig_moonwalk', 9],
-    ['Da0ceC_xfKV', 'ig_raul_cortez', 2],
-    ['DbGCjHQBfZt', 'ig_audience', 0]
-];
-// Recent stage photos on Denys's Instagram; shown only once their own image is saved locally.
-const INSTAGRAM_PHOTOS = ['DdrXomjCdKr', 'DcCM7T3iVY6', 'Db3-QvVCQ9N', 'DbBUtiDFvqC', 'DbZDBefiYUA', 'DbT_9qdj8Se', 'DbJA0PHFkvd', 'DavlwVUCYFr'];
-// Press coverage, newest first: outlet, type, link, headline as published, summary, date
-// (headlines/dates checked on each page, 29/11/2026; summaries follow each article's own lead).
-// Headlines stay as published (Portuguese, marked lang="pt"); summaries are copy keys (press_*).
-const PRESS_LINKS = [
-    ['O Dia', 'newspaper', 'https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html', 'Teatro Raul Cortez, em Caxias, recebe tributo a Michael Jackson', 'press_odia', '07/2026'],
-    ['Prefeitura de Duque de Caxias', 'government', 'https://portal.duquedecaxias.rj.gov.br/noticia/tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao-7130', 'Tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'press_prefeitura', '07/2026'],
-    ['Site da Baixada', 'website', 'https://sitedabaixada.com.br/cultura/2026/07/07/em-nova-data-tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao', 'Em nova data, tributo a Michael Jackson agita final de semana no Teatro Raul Cortez', 'press_baixada', '07/2026'],
-    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/imperator-anuncia-tributo-a-michael-jackson-repleto-de-sucessos/', 'Imperator anuncia tributo a Michael Jackson repleto de sucessos', 'press_meier_2025', '10/2025'],
-    ['Rádio Nacional / EBC', 'radio', 'https://radios.ebc.com.br/tarde-nacional-rio-de-janeiro/2024/12/cover-de-michael-jackson-conquista-publico-no-rio', 'Cover de Michael Jackson conquista o público no Rio', 'press_radio', '12/2024'],
-    ['Sou Méier', 'website', 'https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/', 'Tributo a Michael Jackson chega ao Imperator no Méier', 'press_meier_2024', '10/2024']
-];
+// Stage videos (YouTube), Instagram posts/photos and press coverage live in content/media.json,
+// edited in the Gestão Denys Jackson system (Site area). Copy keys (ig_*, press_*) stay in home.json.
+const MEDIA_TYPES = ['newspaper', 'government', 'website', 'radio'];
+function igCode(value) {
+    if (!/^[\w-]{5,40}$/.test(value || '')) throw new Error('Invalid Instagram code');
+    return value;
+}
 // Trimmed, lightweight TV logos (images/media) so they sit centred in the badge.
 const TV_LOGOS = { Globo: 'globo', Multishow: 'multishow', Record: 'record' };
 const ICONS = {
@@ -113,7 +83,14 @@ function renderReviewPages(data, lang = 'pt', now = new Date(), { production = f
     // Review pages live in /prototipo/ (relative ".."); production pages use root-absolute paths.
     const base = production ? '' : '..';
     const asset = value => base + assetPath(value);
-    const { home, site, about, gallery, social_proof } = data;
+    const { home, site, about, gallery, social_proof, media } = data;
+    const STAGE_VIDEOS = media.videos.map(v => [youtubeId(v.id), String(v.title || '')]);
+    const INSTAGRAM_POSTS = media.instagram.map(p => [igCode(p.code), String(p.title || ''), Math.max(0, Number(p.photo) || 0)]);
+    const INSTAGRAM_PHOTOS = media.instagram_photos.map(igCode);
+    const PRESS_LINKS = media.press.map(p => {
+        if (!MEDIA_TYPES.includes(p.type) || !/^press_[a-z0-9_]+$/.test(p.summary || '')) throw new Error('Invalid press item');
+        return [String(p.outlet || ''), p.type, p.url, String(p.headline || ''), p.summary, String(p.date || '')];
+    });
     if (!/^[^\s<>"'@]+@[^\s<>"'@]+$/.test(site.email || '')) throw new Error('Invalid contact email');
     // Validate every managed material/image, even if a particular page omits it.
     Object.values(home.materials).forEach(value => external(value, 'drive.google.com'));
@@ -279,7 +256,7 @@ ${field('message', '<textarea id="f-message" name="message" required rows="5" cl
     const folderIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
     const docCards = Object.keys(docTypes).filter(key => home.materials[key]).map(key => `<article class="glass review-doc"><span class="review-doc-icon">${docIcon}</span><h3 data-i18n="home.${key}">${text(key)}</h3><p data-i18n="home.${docTypes[key]}">${text(docTypes[key])}</p><a class="review-pill" href="${external(home.materials[key], 'drive.google.com')}" target="_blank" rel="noopener">${span('download')}</a></article>`).join('');
     const photosCard = home.materials.photos ? `<article class="glass review-doc review-doc-wide"><span class="review-doc-icon">${folderIcon}</span><div><h3 data-i18n="home.booking_photos">${text('booking_photos')}</h3><p data-i18n="home.booking_photos_body">${text('booking_photos_body')}</p></div><a class="review-pill" href="${external(home.materials.photos, 'drive.google.com')}" target="_blank" rel="noopener">${span('open_folder')}</a></article>` : '';
-    const bookingVideos = ['EdJmy1GW2JU', 'uNfDsWxDfVc', 'rUvqs14QX-g'].map(id => STAGE_VIDEOS.find(v => v[0] === id)).filter(Boolean).map(([id, title]) => linkCard(`https://www.youtube.com/watch?v=${id}`, title, thumbnail(id), 'youtube', false)).join('');
+    const bookingVideos = (media.booking_videos || []).map(id => STAGE_VIDEOS.find(v => v[0] === id)).filter(Boolean).map(([id, title]) => linkCard(`https://www.youtube.com/watch?v=${id}`, title, thumbnail(id), 'youtube', false)).join('');
     const bookingPage = section(header('label_booking', 'booking_title') + `<p class="text-slate-500 text-center max-w-2xl mx-auto mb-8 review-booking-intro" data-i18n="home.booking_intro">${text('booking_intro')}</p><div class="glass-strong p-6 md:p-10 review-copy">${paragraph('show_intro')}<ul class="review-facts">${facts}</ul></div><div class="grid md:grid-cols-2 gap-6 mt-6">${showCard('bad')}<article class="glass p-6 md:p-8 review-show-card"><span class="section-label" data-i18n="home.label_booking">${text('label_booking')}</span><h2 class="text-xl font-bold text-slate-800 mt-2 mb-3" data-i18n="home.booking_formats_title">${text('booking_formats_title')}</h2>${paragraph('booking_formats_body')}</article></div>`)
         + section(`<h2 class="review-subtitle" data-i18n="home.booking_videos">${text('booking_videos')}</h2><div class="grid md:grid-cols-3 gap-6">${bookingVideos}</div>`)
         + section(`<h2 class="review-subtitle" data-i18n="home.booking_docs">${text('booking_docs')}</h2><div class="review-docs-grid">${docCards}${photosCard}</div>`)
@@ -347,7 +324,7 @@ function buildSite(output = path.join(ROOT, '_site'), now = new Date()) {
     return Object.keys(pages).length;
 }
 function loadReviewData() {
-    return Object.fromEntries(['home','about','gallery','shows','tribute','videos','site','social_proof'].map(name => [name, read(name)]));
+    return Object.fromEntries(['home','about','gallery','shows','tribute','videos','site','social_proof','media'].map(name => [name, read(name)]));
 }
 function buildHomePrototype(output = path.join(ROOT, '_site', 'prototipo')) {
     const allowed = [path.join(ROOT, '_site', 'prototipo'), path.join(ROOT, 'prototipo')];
