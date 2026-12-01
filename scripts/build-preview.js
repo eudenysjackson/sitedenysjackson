@@ -143,6 +143,19 @@ function mostrar(rota) {
       var destino = rotas[url.pathname.replace(/index\.html$/, '')];
       if (destino) { mostrar(destino); window.scrollTo(0, 0); }
     }, true);
+    // Flyer da agenda ainda não baixado: o Instagram não deixa outros sites exibirem a imagem, então a
+    // prévia usa a incorporação oficial do post, recortada para o card 4:5 (ao publicar, o site baixa a imagem).
+    Array.prototype.forEach.call(doc.querySelectorAll('a.review-flyer'), function (a) {
+      var m = (a.getAttribute('href') || '').match(/^https:\/\/www\.instagram\.com\/p\/([\w-]{5,40})\/$/);
+      if (!m || !a.querySelector('.review-poster')) return;
+      var emb = doc.createElement('iframe');
+      emb.src = 'https://www.instagram.com/p/' + m[1] + '/embed/';
+      emb.title = 'Flyer do Instagram';
+      emb.setAttribute('scrolling', 'no');
+      emb.setAttribute('loading', 'lazy');
+      emb.style.cssText = 'position:absolute;left:-1px;top:-56px;width:calc(100% + 2px);height:calc(100% + 400px);border:0;pointer-events:none';
+      a.appendChild(emb);
+    });
     doc.addEventListener('submit', function (e) { e.preventDefault(); alert('Na prévia o formulário não envia mensagens.'); }, true);
   });
   f.srcdoc = paginas[rota];
