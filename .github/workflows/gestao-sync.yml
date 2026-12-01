@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "gestao-denysjackson[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content images/uploads images/instagram images/shows
+          for p in content images/uploads images/instagram images/shows; do if [ -e "$p" ]; then git add -- "$p"; fi; done
           git commit -m "Conteúdo publicado pelo sistema de gestão ($(node -p "require('./content/gestao-versao.json').versao"))"
           git push origin main
           gh workflow run pages.yml --ref main
