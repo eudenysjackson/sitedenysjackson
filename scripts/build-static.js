@@ -102,6 +102,8 @@ function build(output = path.join(ROOT, '_site'), { production = process.argv.in
     }
     const site = require('./build-home-prototype');
     const pages = site.buildSite(output);
+    // Prévia do rascunho do sistema de gestão (noindex; ver scripts/build-preview.js).
+    require('./build-preview').buildPreview(output);
     if (!production) site.buildHomePrototype();
     console.log(`Site generated: ${pages} pages at final addresses, sitemap.xml${production ? '' : ', review copy in /prototipo/'}.`);
     return html;

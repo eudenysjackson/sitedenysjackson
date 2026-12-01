@@ -50,7 +50,16 @@ for (const lang of ['pt','en','es']) {
     assert(!/CPF|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/.test(about), 'No personal document numbers on the About page');
     const show = pages['na-ponta-dos-pes.html'];
     assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-label=/g) || []).length, data.gallery.photos.length, 'Every gallery photo moves in the strip');
-    assert.equal((show.match(/class="review-marquee-photo"[^>]*aria-hidden="true"/g) || []).length, data.gallery.photos.length, 'Loop copy is hidden from assistive tech');
+    assert((show.match(/class="review-marquee-photo"[^>]*aria-hidden="true"/g) || []).length >= data.gallery.photos.length, 'Loop copies are hidden from assistive tech');
+    // Strips never leave an empty gap: each set (half the track) is wider than a 3840px screen.
+    for (const m of show.matchAll(/<div class="review-marquee([^"]*)"><div class="review-marquee-track" style="--marquee-n:(\d+)">/g)) assert(Number(m[2]) * (m[1].includes('videos') ? 380 : 280) >= 3840, 'Strip set wider than any screen');
+    {
+        const few = JSON.parse(JSON.stringify(data));
+        few.gallery.photos = few.gallery.photos.slice(0, 1); few.media.instagram_photos = []; few.media.videos = few.media.videos.slice(0, 1); few.media.instagram = [];
+        const tiny = renderReviewPages(few, 'pt', new Date('2026-06-01T12:00:00Z'), { production: true })['na-ponta-dos-pes.html'];
+        const counts = [...tiny.matchAll(/--marquee-n:(\d+)/g)].map(m => Number(m[1]));
+        assert(counts.length === 3 && counts.every(n => n > 0), 'With one photo and one video every strip is still full: ' + counts);
+    }
     const videoLinks = [...show.matchAll(/<a class="review-video" href="([^"]+)" target="_blank" rel="noopener">/g)].map(m => m[1]);
     assert(videoLinks.length >= 15, 'Stage videos move in a strip with previews');
     assert(videoLinks.every(href => /^https:\/\/www\.(youtube\.com\/watch\?v=|instagram\.com\/p\/)/.test(href)), 'Videos open where they were published');

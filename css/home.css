@@ -104,7 +104,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
 /* ===== Photos in motion ===== */
 .review-marquee { overflow: hidden; padding-block: .5rem 1rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.review-marquee-track { display: flex; gap: 1.25rem; width: max-content; animation: review-marquee 70s linear infinite; }
+/* Duration follows the number of items per set (--marquee-n), so the speed never changes. */
+.review-marquee-track { display: flex; gap: 1.25rem; width: max-content; animation: review-marquee calc(var(--marquee-n, 12) * 5.8s) linear infinite; }
 .review-marquee:hover .review-marquee-track, .review-marquee:focus-within .review-marquee-track { animation-play-state: paused; }
 .review-marquee-photo { flex: none; width: 260px; aspect-ratio: 4 / 5; padding: 0; border: 1px solid rgba(255,255,255,.6); border-radius: 1rem; overflow: hidden; background: #1a1040; box-shadow: 0 10px 30px rgba(31,41,55,.12); cursor: zoom-in; }
 .review-marquee-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -112,10 +113,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .review-marquee-ig { position: relative; display: block; cursor: pointer; }
 @keyframes review-marquee { to { transform: translateX(calc(-50% - .625rem)); } }
 /* Second photo row runs the other way; rows sit close together. */
-.review-marquee-reverse .review-marquee-track { animation-direction: reverse; animation-duration: 80s; }
+.review-marquee-reverse .review-marquee-track { animation-direction: reverse; animation-duration: calc(var(--marquee-n, 12) * 6.7s); }
 .review-marquee + .review-marquee { margin-top: .25rem; }
 /* Videos glide like the photos (wider 16:9 cards, slower). */
-.review-marquee-videos .review-marquee-track { animation-duration: 110s; }
+.review-marquee-videos .review-marquee-track { animation-duration: calc(var(--marquee-n, 24) * 4.6s); }
 .review-marquee-videos .review-video { flex: none; width: 360px; }
 
 /* ===== O show: informações rápidas e cards ===== */
@@ -271,8 +272,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4338ca; outline-offs
     .review-card > div:last-child { text-align: center; }
     .review-carousel-btn { display: none; }
     .review-marquee-photo { width: 200px; }
-    .review-marquee-track { animation-duration: 55s; }
-    .review-marquee-reverse .review-marquee-track { animation-duration: 62s; }
+    .review-marquee-track { animation-duration: calc(var(--marquee-n, 12) * 4.6s); }
+    .review-marquee-reverse .review-marquee-track { animation-duration: calc(var(--marquee-n, 12) * 5.2s); }
     .review-marquee-videos .review-video { width: 280px; }
     /* Show facts on phones: tidy 2×2 grid of equal pills instead of a ragged wrap. */
     .review-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
@@ -282,14 +283,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4338ca; outline-offs
     #shows-empty .btn-primary, #shows-empty .review-btn-glass { width: 100%; max-width: 280px; }
     /* Long video titles wrap to two lines instead of being cut off. */
     .review-video-title { font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .review-marquee-videos .review-marquee-track { animation-duration: 90s; }
+    .review-marquee-videos .review-marquee-track { animation-duration: calc(var(--marquee-n, 24) * 3.75s); }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     /* Without motion, the photo strip becomes a manual horizontal scroller. */
     .review-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-    .review-marquee-photo[aria-hidden="true"] { display: none; }
+    .review-marquee-track > [aria-hidden="true"] { display: none; }
 }
 /* Native links remain usable if JavaScript is unavailable. */
 html:not(.review-js) .review-desktop-nav { display: flex; flex-wrap: wrap; }

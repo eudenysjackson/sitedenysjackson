@@ -153,7 +153,6 @@ async function apply(pub) {
         const pos = /^\d+(?:\.\d+)?% \d+(?:\.\d+)?%$/.test(p.position || '') ? p.position : '50% 50%';
         photos.push({ image: await image(p.image, 'foto da galeria'), caption: text(p.caption, 120, 'legenda'), position: pos, position_mobile: pos, scale: 100 });
     }
-    if (!photos.length) fail('A galeria precisa de pelo menos uma foto');
     gallery.photos = photos;
 
     // Vídeos, Instagram e imprensa
@@ -195,6 +194,9 @@ async function apply(pub) {
             headline: text(p.headline, 200, 'título da matéria'), summary: key, date: text(p.date, 10, 'data da matéria')
         });
     }
+
+    // Sem fotos próprias, o site mostra só as fotos do Instagram; sem nenhuma das duas, não publica.
+    if (!photos.length && !media.instagram_photos.length) fail('Deixe pelo menos uma foto na galeria ou uma foto do Instagram');
 
     // Materiais para contratantes (só links do Google Drive)
     if (pub.materiais) for (const k of MATERIALS) if (pub.materiais[k]) home.materials[k] = https(pub.materiais[k], 'material ' + k, 'drive.google.com');
