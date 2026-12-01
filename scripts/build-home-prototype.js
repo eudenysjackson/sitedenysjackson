@@ -160,7 +160,17 @@ function renderReviewPages(data, lang = 'pt', now = new Date(), { production = f
     ];
     // Alternate YouTube and Instagram so both platforms are evenly spread along the strip.
     const mix = cards => { const yt = cards.slice(0, STAGE_VIDEOS.length), ig = cards.slice(STAGE_VIDEOS.length), out = []; while (yt.length || ig.length) { if (yt.length) out.push(yt.shift()); if (ig.length) out.push(ig.shift()); } return out; };
-    const videoMarquee = () => `<div class="review-marquee review-marquee-videos"><div class="review-marquee-track">${mix(stageVideos(false)).join('')}${mix(stageVideos(true)).join('')}</div></div>`;
+    // Endless strips (Denys, 01/12/2026: never an empty gap, however few items there are).
+    // The track holds one "set" and an identical hidden copy and slides by one set width, so each set
+    // must be wider than the widest screen: repeat the items (as hidden copies) until it is.
+    // --marquee-n (items per set) lets the CSS keep the same speed whatever the item count.
+    const MARQUEE_MIN_WIDTH = 3840;
+    const loopTrack = (visible, hidden, count, itemWidth) => {
+        if (!count) return { html: '', n: 0 };
+        const copies = Math.max(1, Math.ceil(MARQUEE_MIN_WIDTH / (itemWidth * count)));
+        return { html: visible + hidden.repeat(copies - 1) + hidden.repeat(copies), n: count * copies };
+    };
+    const videoMarquee = () => { const t = loopTrack(mix(stageVideos(false)).join(''), mix(stageVideos(true)).join(''), STAGE_VIDEOS.length + INSTAGRAM_POSTS.length, 380); return `<div class="review-marquee review-marquee-videos"><div class="review-marquee-track" style="--marquee-n:${t.n}">${t.html}</div></div>`; };
     // Photos glide slowly in two rows moving in opposite directions; pause on hover; enlarge on click.
     // Instagram stage photos (link to the post) mixed into the rows once their images are saved.
     const igPhotos = INSTAGRAM_PHOTOS.map(code => ({ code, image: igPoster(code) })).filter(p => p.image);
@@ -169,12 +179,14 @@ function renderReviewPages(data, lang = 'pt', now = new Date(), { production = f
         : `<button type="button" class="review-marquee-photo" data-photo="${p.full}" data-caption="${esc(p.caption)}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${text('photo_open')} ${n}"`}><img src="${p.image}" alt="${hidden ? '' : esc(p.caption)}" loading="lazy" decoding="async" style="object-position:${p.position}"></button>`;
     const photoRow = (list, reverse) => {
         const set = hidden => list.map(([p, n]) => photoTile(p, n, hidden)).join('');
-        return `<div class="review-marquee${reverse ? ' review-marquee-reverse' : ''}"><div class="review-marquee-track">${set(false)}${set(true)}</div></div>`;
+        const t = loopTrack(set(false), set(true), list.length, 280);
+        return `<div class="review-marquee${reverse ? ' review-marquee-reverse' : ''}"><div class="review-marquee-track" style="--marquee-n:${t.n}">${t.html}</div></div>`;
     };
     const tiles = photos.map((p, i) => [p, i + 1]);
     const half = Math.ceil(tiles.length / 2), igHalf = Math.ceil(igPhotos.length / 2);
     const weave = (own, ig) => { const out = []; own.forEach((t, i) => { out.push(t); if (i % 2 === 1 && ig.length) out.push([ig.shift()]); }); return out.concat(ig.map(p => [p])); };
-    const marquee = () => photoRow(weave(tiles.slice(0, half), igPhotos.slice(0, igHalf)), false) + photoRow(weave(tiles.slice(half), igPhotos.slice(igHalf)), true);
+    // With a single photo in total, both rows show it (a row is never left empty).
+    const marquee = () => { const top = weave(tiles.slice(0, half), igPhotos.slice(0, igHalf)), bottom = weave(tiles.slice(half), igPhotos.slice(igHalf)); return photoRow(top, false) + photoRow(bottom.length ? bottom : top, true); };
     const photoDialog = `<dialog id="lightbox" class="items-center justify-center p-4" aria-label="Fotografia"><button id="lightbox-close" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fechar">×</button><img id="lightbox-img" class="max-w-full max-h-[85vh] object-contain rounded-lg" alt=""><p id="lightbox-caption" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-center"></p></dialog>`;
     const videoDialog = `<dialog id="video-dialog" class="review-video-dialog" aria-label="Vídeo"><button type="button" id="video-close" class="review-video-close" aria-label="${text('video_close')}">×</button><div class="review-video-frame"></div></dialog>`;
 
