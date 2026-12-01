@@ -152,9 +152,11 @@ function renderReviewPages(data, lang = 'pt', now = new Date(), { production = f
     // Stage videos open where they were published (YouTube or Instagram), in a new tab.
     const linkCard = (href, title, poster, platform, hidden, position = '50% 50%') => `<a class="review-video" href="${esc(href)}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${poster}" alt="" loading="lazy" decoding="async" style="object-position:${position}"><span class="review-video-shade" aria-hidden="true"></span><span class="review-video-badge">${ICONS[platform]}${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span><span class="review-video-play" aria-hidden="true">${ICONS.play}</span><span class="review-video-title">${/^ig_[a-z_]+$/.test(title) ? span(title) : esc(title)}</span>${hidden ? '' : `<span class="sr-only"> — ${platform === 'youtube' ? 'YouTube' : 'Instagram'}</span>`}</a>`;
     const igPoster = code => fs.existsSync(path.join(ROOT, 'images', 'instagram', code + '.jpg')) ? asset('/images/instagram/' + code + '.jpg') : null;
+    // Without gallery photos, Instagram posts lacking their own cover borrow a saved Instagram photo.
+    const igFallback = INSTAGRAM_PHOTOS.map(igPoster).find(Boolean) || null;
     const stageVideos = hidden => [
         ...STAGE_VIDEOS.map(([id, title]) => linkCard(`https://www.youtube.com/watch?v=${id}`, title, thumbnail(id), 'youtube', hidden)),
-        ...INSTAGRAM_POSTS.map(([code, title, index]) => { const own = igPoster(code); const p = photos[index % photos.length]; return linkCard(`https://www.instagram.com/p/${code}/`, title, own || p.image, 'instagram', hidden, own ? '50% 30%' : p.position); })
+        ...INSTAGRAM_POSTS.map(([code, title, index]) => { const own = igPoster(code); const p = photos.length ? photos[index % photos.length] : { image: igFallback || asset(site.hero_image), position: '50% 30%' }; return linkCard(`https://www.instagram.com/p/${code}/`, title, own || p.image, 'instagram', hidden, own ? '50% 30%' : p.position); })
     ];
     // Alternate YouTube and Instagram so both platforms are evenly spread along the strip.
     const mix = cards => { const yt = cards.slice(0, STAGE_VIDEOS.length), ig = cards.slice(STAGE_VIDEOS.length), out = []; while (yt.length || ig.length) { if (yt.length) out.push(yt.shift()); if (ig.length) out.push(ig.shift()); } return out; };
