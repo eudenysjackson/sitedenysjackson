@@ -1,0 +1,42 @@
+name: Sincronizar conteúdo do sistema de gestão
+# A cada 15 minutos confere se há uma versão nova publicada na área "Site" do sistema
+# Gestão Denys Jackson. Se houver, grava o conteúdo na main e dispara a publicação do site.
+# Só lê nós públicos do banco; nenhum segredo é usado.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gestao-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: sync
+        run: node scripts/sync-gestao.js
+      - name: Testar o site com o conteúdo novo
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          node scripts/test-static-build.js
+          node scripts/test-home-prototype.js
+          node scripts/build-static.js --production
+      - name: Gravar na main e publicar
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "gestao-denysjackson[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in content images/uploads images/instagram images/shows; do if [ -e "$p" ]; then git add -- "$p"; fi; done
+          git commit -m "Conteúdo publicado pelo sistema de gestão ($(node -p "require('./content/gestao-versao.json').versao"))"
+          git push origin main
+          gh workflow run pages.yml --ref main

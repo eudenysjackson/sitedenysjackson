@@ -1,0 +1,178 @@
+{
+  "videos": [
+    {
+      "id": "EdJmy1GW2JU",
+      "title": "Dangerous"
+    },
+    {
+      "id": "sNOG6Jkn9KY",
+      "title": "Medley Off the Wall"
+    },
+    {
+      "id": "Jbhx3hliuDM",
+      "title": "Remember the Time"
+    },
+    {
+      "id": "rUvqs14QX-g",
+      "title": "Thriller"
+    },
+    {
+      "id": "qXv_edkh_g4",
+      "title": "Beat It"
+    },
+    {
+      "id": "j4Dx8fnKdHg",
+      "title": "The Way You Make Me Feel"
+    },
+    {
+      "id": "vZAFp6L-mfQ",
+      "title": "Medley J5"
+    },
+    {
+      "id": "uNfDsWxDfVc",
+      "title": "Smooth Criminal"
+    },
+    {
+      "id": "9xXlivpEFoo",
+      "title": "Human Nature"
+    },
+    {
+      "id": "kYhQniqYlq4",
+      "title": "Wanna Be Startin' Somethin'"
+    },
+    {
+      "id": "KyDC9yynAgg",
+      "title": "In the Closet"
+    },
+    {
+      "id": "2cI6ZoNTxPA",
+      "title": "They Don't Care About Us"
+    },
+    {
+      "id": "snguq71uAmo",
+      "title": "Jam"
+    }
+  ],
+  "instagram": [
+    {
+      "code": "DcrbZThlsST",
+      "title": "Dangerous",
+      "photo": 1
+    },
+    {
+      "code": "DcejesDRNCH",
+      "title": "ig_barra",
+      "photo": 3
+    },
+    {
+      "code": "DcG_7xqp8QZ",
+      "title": "We Are Here to Change the World",
+      "photo": 5
+    },
+    {
+      "code": "Dbs_H8dx9sH",
+      "title": "ig_thriller",
+      "photo": 7
+    },
+    {
+      "code": "DbMKCjphp2T",
+      "title": "ig_new_songs",
+      "photo": 11
+    },
+    {
+      "code": "DbMJ85TRRFh",
+      "title": "Human Nature",
+      "photo": 4
+    },
+    {
+      "code": "DbA5Dd0REL_",
+      "title": "Another Part of Me",
+      "photo": 6
+    },
+    {
+      "code": "DbdNtfwxP0X",
+      "title": "ig_mario_lago",
+      "photo": 8
+    },
+    {
+      "code": "Dbk96wKI-Y2",
+      "title": "ig_moonwalk",
+      "photo": 9
+    },
+    {
+      "code": "Da0ceC_xfKV",
+      "title": "ig_raul_cortez",
+      "photo": 2
+    },
+    {
+      "code": "DbGCjHQBfZt",
+      "title": "ig_audience",
+      "photo": 0
+    }
+  ],
+  "instagram_photos": [
+    "DdrXomjCdKr",
+    "DcCM7T3iVY6",
+    "Db3-QvVCQ9N",
+    "DbBUtiDFvqC",
+    "DbZDBefiYUA",
+    "DbT_9qdj8Se",
+    "DbJA0PHFkvd",
+    "DavlwVUCYFr"
+  ],
+  "press": [
+    {
+      "outlet": "O Dia",
+      "type": "newspaper",
+      "url": "https://odia.ig.com.br/duque-de-caxias/2026/07/7274553-teatro-raul-cortez-em-caxias-recebe-tributo-a-michael-jackson.html",
+      "headline": "Teatro Raul Cortez, em Caxias, recebe tributo a Michael Jackson",
+      "summary": "press_odia",
+      "date": "07/2026"
+    },
+    {
+      "outlet": "Prefeitura de Duque de Caxias",
+      "type": "government",
+      "url": "https://portal.duquedecaxias.rj.gov.br/noticia/tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao-7130",
+      "headline": "Tributo a Michael Jackson agita final de semana no Teatro Raul Cortez",
+      "summary": "press_prefeitura",
+      "date": "07/2026"
+    },
+    {
+      "outlet": "Site da Baixada",
+      "type": "website",
+      "url": "https://sitedabaixada.com.br/cultura/2026/07/07/em-nova-data-tributo-a-michael-jackson-agita-final-de-semana-no-teatro-raul-cortez-confira-a-programacao",
+      "headline": "Em nova data, tributo a Michael Jackson agita final de semana no Teatro Raul Cortez",
+      "summary": "press_baixada",
+      "date": "07/2026"
+    },
+    {
+      "outlet": "Sou Méier",
+      "type": "website",
+      "url": "https://soumeier.com.br/todas-as-noticias/eventos/imperator-anuncia-tributo-a-michael-jackson-repleto-de-sucessos/",
+      "headline": "Imperator anuncia tributo a Michael Jackson repleto de sucessos",
+      "summary": "press_meier_2025",
+      "date": "10/2025"
+    },
+    {
+      "outlet": "Rádio Nacional / EBC",
+      "type": "radio",
+      "url": "https://radios.ebc.com.br/tarde-nacional-rio-de-janeiro/2024/12/cover-de-michael-jackson-conquista-publico-no-rio",
+      "headline": "Cover de Michael Jackson conquista o público no Rio",
+      "summary": "press_radio",
+      "date": "12/2024"
+    },
+    {
+      "outlet": "Sou Méier",
+      "type": "website",
+      "url": "https://soumeier.com.br/todas-as-noticias/eventos/tributo-a-michael-jackson-chega-ao-imperator-no-meier/",
+      "headline": "Tributo a Michael Jackson chega ao Imperator no Méier",
+      "summary": "press_meier_2024",
+      "date": "10/2024"
+    }
+  ],
+  "booking_videos": [
+    "EdJmy1GW2JU",
+    "uNfDsWxDfVc",
+    "rUvqs14QX-g"
+  ]
+}
