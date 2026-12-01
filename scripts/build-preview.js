@@ -145,6 +145,7 @@ function mostrar(rota) {
     }, true);
     // Flyer da agenda ainda não baixado: o Instagram não deixa outros sites exibirem a imagem, então a
     // prévia usa a incorporação oficial do post, recortada para o card 4:5 (ao publicar, o site baixa a imagem).
+    var embeds = [];
     Array.prototype.forEach.call(doc.querySelectorAll('a.review-flyer'), function (a) {
       var m = (a.getAttribute('href') || '').match(/^https:\/\/www\.instagram\.com\/p\/([\w-]{5,40})\/$/);
       if (!m || !a.querySelector('.review-poster')) return;
@@ -153,8 +154,39 @@ function mostrar(rota) {
       emb.title = 'Flyer do Instagram';
       emb.setAttribute('scrolling', 'no');
       emb.setAttribute('loading', 'lazy');
-      emb.style.cssText = 'position:absolute;left:-1px;top:-56px;width:calc(100% + 2px);height:calc(100% + 400px);border:0;pointer-events:none';
+      emb.style.cssText = 'position:absolute;left:-1px;top:-56px;width:calc(100% + 2px);height:calc(100% + 400px);border:0;pointer-events:none;transform-origin:50% 56px';
       a.appendChild(emb);
+      // Duas cópias escondidas, em larguras fixas, medem a proporção da imagem do post (ver abaixo).
+      var sondas = [400, 540].map(function (largura) {
+        var p = doc.createElement('iframe');
+        p.src = emb.src; p.title = ''; p.setAttribute('aria-hidden', 'true'); p.tabIndex = -1;
+        p.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + largura + 'px;height:900px;border:0;visibility:hidden';
+        doc.body.appendChild(p);
+        return { janela: p, largura: largura, altura: 0 };
+      });
+      embeds.push({ emb: emb, a: a, sondas: sondas });
+    });
+    // A incorporação informa a própria altura (mensagem MEASURE). Entre duas larguras, só a imagem muda de
+    // altura, então a diferença dá a proporção exata. Com ela, a imagem é ampliada e centralizada para
+    // preencher o card 4:5, como o object-fit: cover do site faz com o flyer baixado.
+    function ajustar(it) {
+      var a1 = it.sondas[0], a2 = it.sondas[1];
+      if (!a1.altura || !a2.altura) return;
+      var r = (a2.altura - a1.altura) / (a2.largura - a1.largura);
+      var w = it.emb.offsetWidth - 2;
+      if (!w || !(r > 0.3 && r < 2)) return;
+      var img = r * w, box = it.a.clientHeight, s = Math.max(1, box / img), sobra = img * s - box;
+      it.emb.style.transform = 'translateY(' + (-sobra / 2) + 'px) scale(' + s + ')';
+    }
+    doc.defaultView.addEventListener('resize', function () { embeds.forEach(ajustar); });
+    doc.defaultView.addEventListener('message', function (e) {
+      if (e.origin !== 'https://www.instagram.com') return;
+      var d;
+      try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!d || d.type !== 'MEASURE' || !d.details || !(d.details.height > 0)) return;
+      embeds.forEach(function (it) {
+        it.sondas.forEach(function (s) { if (s.janela.contentWindow === e.source) { s.altura = d.details.height; ajustar(it); } });
+      });
     });
     doc.addEventListener('submit', function (e) { e.preventDefault(); alert('Na prévia o formulário não envia mensagens.'); }, true);
   });
