@@ -304,8 +304,6 @@ html:not(.review-js) .review-inner main { padding-top: 220px; }
 .consent-actions { display: flex; gap: .5rem; flex-shrink: 0; }
 .consent-actions .review-pill { border: 0; cursor: pointer; }
 .consent-accept { padding: .6rem 1.25rem; font-size: .8125rem; }
-.consent-prefs { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
-.consent-prefs:hover { color: #4338ca; }
 @media (max-width: 639px) {
     .consent-banner { flex-direction: column; align-items: stretch; gap: .75rem; bottom: .75rem; }
     .consent-actions > * { flex: 1; justify-content: center; }
