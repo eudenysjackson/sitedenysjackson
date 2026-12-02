@@ -9,9 +9,9 @@
     var KEY = 'dj_consent_analytics';
     var LIVE = /(^|\.)denysjackson\.com\.br$/.test(location.hostname);
     var TEXT = {
-        pt: { body: 'Usamos cookies do Google Analytics para saber quantas pessoas visitam o site e de onde vêm. Você pode aceitar ou recusar.', accept: 'Aceitar', decline: 'Recusar', prefs: 'Preferências de cookies', label: 'Aviso de cookies' },
-        en: { body: 'We use Google Analytics cookies to learn how many people visit the site and where they come from. You can accept or decline.', accept: 'Accept', decline: 'Decline', prefs: 'Cookie preferences', label: 'Cookie notice' },
-        es: { body: 'Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio y de dónde vienen. Puedes aceptar o rechazar.', accept: 'Aceptar', decline: 'Rechazar', prefs: 'Preferencias de cookies', label: 'Aviso de cookies' }
+        pt: { body: 'Usamos cookies do Google Analytics para saber quantas pessoas visitam o site e de onde vêm. Você pode aceitar ou recusar.', accept: 'Aceitar', decline: 'Recusar', label: 'Aviso de cookies' },
+        en: { body: 'We use Google Analytics cookies to learn how many people visit the site and where they come from. You can accept or decline.', accept: 'Accept', decline: 'Decline', label: 'Cookie notice' },
+        es: { body: 'Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio y de dónde vienen. Puedes aceptar o rechazar.', accept: 'Aceptar', decline: 'Rechazar', label: 'Aviso de cookies' }
     };
     function text() {
         var lang = (document.documentElement.lang || 'pt').slice(0, 2);
@@ -81,26 +81,12 @@
     }
 
     // Roda depois do i18n.js, que define o idioma no DOMContentLoaded.
+    // O aviso aparece uma única vez; depois da escolha não há nada fixo na página (pedido do Denys, 02/12/2026).
     function start() {
-    // Link no rodapé para mudar a escolha a qualquer momento.
-    var footer = document.querySelector('footer .max-w-6xl, footer');
-    if (footer) {
-        var line = document.createElement('p');
-        line.className = 'mt-1';
-        var prefs = document.createElement('button');
-        prefs.type = 'button';
-        prefs.className = 'consent-prefs';
-        prefs.textContent = text().prefs;
-        prefs.addEventListener('click', show);
-        line.appendChild(prefs);
-        footer.appendChild(line);
-    }
-
     // Troca de idioma pelos botões do menu: refaz os textos do aviso.
     document.addEventListener('click', function (e) {
         if (!e.target.closest || !e.target.closest('.lang-btn')) return;
         setTimeout(function () {
-            if (prefs) prefs.textContent = text().prefs;
             if (banner) { hide(); show(); }
         }, 0);
     });
