@@ -298,3 +298,15 @@ html:not(.review-js) .review-menu-toggle { display: none; }
 html:not(.review-js) #navbar > div > div { height: auto; min-height: 80px; flex-wrap: wrap; padding-block: 12px; gap: 16px; }
 html:not(.review-js) .review-desktop-nav .nav-link { color: #475569; text-shadow: none; }
 html:not(.review-js) .review-inner main { padding-top: 220px; }
+/* Aviso de cookies (js/consent.js): vidro claro no rodapé da tela, acima do botão "voltar ao topo". */
+.consent-banner { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 60; width: min(44rem, calc(100% - 2rem)); display: flex; align-items: center; gap: 1.25rem; padding: 1rem 1.25rem; border-radius: 1.25rem; box-shadow: 0 12px 40px rgba(31,41,55,.18); }
+.consent-banner p { margin: 0; color: #475569; font-size: .8125rem; line-height: 1.5; }
+.consent-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+.consent-actions .review-pill { border: 0; cursor: pointer; }
+.consent-accept { padding: .6rem 1.25rem; font-size: .8125rem; }
+.consent-prefs { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.consent-prefs:hover { color: #4338ca; }
+@media (max-width: 639px) {
+    .consent-banner { flex-direction: column; align-items: stretch; gap: .75rem; bottom: .75rem; }
+    .consent-actions > * { flex: 1; justify-content: center; }
+}

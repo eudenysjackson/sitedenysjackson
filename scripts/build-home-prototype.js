@@ -78,7 +78,7 @@ function extract(html, id) {
     const e = element(html, id);
     return html.slice(e.start, e.after);
 }
-function renderReviewPages(data, lang = 'pt', now = new Date(), { production = false } = {}) {
+function renderReviewPages(data, lang = 'pt', now = new Date(), { production = false, analyticsId = '' } = {}) {
     if (!['pt', 'en', 'es'].includes(lang)) throw new Error('Unsupported prototype language');
     // Review pages live in /prototipo/ (relative ".."); production pages use root-absolute paths.
     const base = production ? '' : '..';
@@ -302,7 +302,9 @@ ${field('message', '<textarea id="f-message" name="message" required rows="5" cl
         }
         // Old one-page anchors (/#agenda, /#contato...) now open the matching page.
         const legacyAnchors = production && homeRoute ? `<script>(function(h){var m={'#sobre':'/sobre/','#tributo':'/o-show/','#agenda':'/agenda/','#midias':'/midia/','#contato':'/contato/'};if(m[h])location.replace(m[h]);})(location.hash)</script>` : '';
-        let html = `<!doctype html>\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${seoHead}<title>${title}</title><meta name="description" content="${description}"><link rel="icon" href="${asset(site.favicon)}">${legacyAnchors}<script>(function(d){d.classList.add('review-js');d.style.setProperty('--hero-h',innerHeight+'px');})(document.documentElement)</script><link rel="preload" href="${base}/css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${base}/css/review-utilities.css"><link rel="stylesheet" href="${base}/css/style.css"><link rel="stylesheet" href="${base}/css/home.css"><script src="${base}/js/i18n.js" defer></script><script src="${base}/js/home.js" defer></script></head><body class="font-inter antialiased ${homeRoute ? 'review-home' : 'review-inner'}"><a class="review-skip" href="#conteudo">${span('skip')}</a>${nav}<main id="conteudo">${bodies[i]}</main>${footer}<button id="back-to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-dj-indigo text-white shadow-lg flex items-center justify-center" aria-label="Topo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 12 6-6 6 6M12 6v14" stroke-width="2"/></svg></button><script id="review-copy" type="application/json">${localized}</script></body></html>\n`;
+        // Google Analytics 4 com aviso de cookies: só nas páginas públicas do site publicado (ver js/consent.js).
+        const consent = production && !isBooking && /^G-[A-Z0-9]+$/.test(analyticsId) ? `<script src="${base}/js/consent.js" data-ga="${analyticsId}" defer></script>` : '';
+        let html = `<!doctype html>\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${seoHead}<title>${title}</title><meta name="description" content="${description}"><link rel="icon" href="${asset(site.favicon)}">${legacyAnchors}<script>(function(d){d.classList.add('review-js');d.style.setProperty('--hero-h',innerHeight+'px');})(document.documentElement)</script><link rel="preload" href="${base}/css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${base}/css/review-utilities.css"><link rel="stylesheet" href="${base}/css/style.css"><link rel="stylesheet" href="${base}/css/home.css"><script src="${base}/js/i18n.js" defer></script><script src="${base}/js/home.js" defer></script>${consent}</head><body class="font-inter antialiased ${homeRoute ? 'review-home' : 'review-inner'}"><a class="review-skip" href="#conteudo">${span('skip')}</a>${nav}<main id="conteudo">${bodies[i]}</main>${footer}<button id="back-to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-dj-indigo text-white shadow-lg flex items-center justify-center" aria-label="Topo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 12 6-6 6 6M12 6v14" stroke-width="2"/></svg></button><script id="review-copy" type="application/json">${localized}</script></body></html>\n`;
         if (production) html = html.replace(/href="([a-z0-9-]+\.html)"/g, (match, file) => PROD_URLS[file] ? `href="${PROD_URLS[file]}"` : match);
         pages[route] = html;
     });
@@ -326,7 +328,7 @@ ${field('message', '<textarea id="f-message" name="message" required rows="5" cl
 // Production site: the new pages at their final addresses, plus sitemap.xml (public pages only).
 function buildSite(output = path.join(ROOT, '_site'), now = new Date()) {
     if (path.resolve(output) !== path.join(ROOT, '_site')) throw new Error('Invalid site output');
-    const pages = renderReviewPages(loadReviewData(), 'pt', now, { production: true });
+    const pages = renderReviewPages(loadReviewData(), 'pt', now, { production: true, analyticsId: analyticsId() });
     for (const [route, html] of Object.entries(pages)) {
         const dir = path.join(output, PROD_URLS[route]);
         fs.mkdirSync(dir, { recursive: true });
@@ -336,6 +338,14 @@ function buildSite(output = path.join(ROOT, '_site'), now = new Date()) {
     const urls = Object.entries(PROD_URLS).filter(([route]) => route !== BOOKING_ROUTE).map(([, url]) => `  <url>\n    <loc>${SITE_URL}${url}</loc>\n    <lastmod>${day}</lastmod>\n  </url>`);
     fs.writeFileSync(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
     return Object.keys(pages).length;
+}
+// ID do GA4 (content/analytics.json; vazio = sem Analytics). A sincronização com o sistema não mexe neste arquivo.
+function analyticsId() {
+    const file = path.join(ROOT, 'content', 'analytics.json');
+    if (!fs.existsSync(file)) return '';
+    const id = String(JSON.parse(fs.readFileSync(file, 'utf8')).ga4_id || '').trim();
+    if (id && !/^G-[A-Z0-9]+$/.test(id)) throw new Error('Invalid GA4 ID in content/analytics.json');
+    return id;
 }
 function loadReviewData() {
     return Object.fromEntries(['home','about','gallery','shows','tribute','videos','site','social_proof','media'].map(name => [name, read(name)]));

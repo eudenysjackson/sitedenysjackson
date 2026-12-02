@@ -100,6 +100,11 @@ for (const lang of ['pt','en','es']) {
         }
     }
     assert.equal(titles.size, Object.keys(prod).length, 'Unique titles');
+    // GA4 only with an ID, only on public pages, never on the review copy.
+    assert(Object.values(prod).every(html => !html.includes('consent.js')), 'No Analytics without an ID');
+    const withGa = renderReviewPages(data, 'pt', new Date('2026-11-29T12:00:00Z'), { production: true, analyticsId: 'G-TEST123' });
+    for (const [route, html] of Object.entries(withGa)) assert.equal(html.includes('<script src="/js/consent.js" data-ga="G-TEST123" defer></script>'), route !== BOOKING_ROUTE, route + ' Analytics tag');
+    assert(Object.values(renderReviewPages(data, 'pt', new Date(), { analyticsId: 'G-TEST123' })).every(html => !html.includes('consent.js')), 'Review copy has no Analytics');
     const homeLd = JSON.parse(prod['index.html'].match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     assert.deepEqual(homeLd['@graph'].map(g => g['@type']), ['WebSite', 'Person']);
     assert(prod['index.html'].includes("'#agenda':'/agenda/'"), 'Old one-page anchors redirect to the new pages');
