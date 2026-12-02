@@ -351,9 +351,9 @@
       "es": "En Instagram"
     },
     "contact_heading": {
-      "pt": "Contato",
-      "en": "Contact",
-      "es": "Contacto"
+      "pt": "Contato e contratação",
+      "en": "Contact and booking",
+      "es": "Contacto y contrataciones"
     },
     "form_title": {
       "pt": "Envie sua mensagem",
@@ -361,9 +361,9 @@
       "es": "Envíanos un mensaje"
     },
     "form_intro": {
-      "pt": "Para contratação, informe os dados do evento. Respondemos pelo e-mail ou WhatsApp informado.",
-      "en": "For bookings, please share the event details. We will reply by email or WhatsApp.",
-      "es": "Para contrataciones, indica los datos del evento. Respondemos por correo o WhatsApp."
+      "pt": "Para contratar Na Ponta dos Pés, o show tributo a Michael Jackson, informe os dados do evento: cidade, local e data. Atendemos teatros, arenas, festivais e eventos, e respondemos pelo e-mail ou WhatsApp informado.",
+      "en": "To book Na Ponta dos Pés, the Michael Jackson tribute show, please share the event details: city, venue and date. We work with theaters, arenas, festivals and events, and will reply by email or WhatsApp.",
+      "es": "Para contratar Na Ponta dos Pés, el show tributo a Michael Jackson, indica los datos del evento: ciudad, lugar y fecha. Atendemos teatros, arenas, festivales y eventos, y respondemos por correo o WhatsApp."
     },
     "field_name": {
       "pt": "Nome *",
@@ -933,7 +933,7 @@
     },
     "contato.html": {
       "title": "Contrate o show tributo a Michael Jackson | Denys Jackson",
-      "description": "Fale com a produção de Na Ponta dos Pés para contratar o show tributo a Michael Jackson para teatros, arenas, festivais e eventos. WhatsApp e e-mail."
+      "description": "Contrate Na Ponta dos Pés, show tributo a Michael Jackson com Denys Jackson, do Rio de Janeiro, para teatros, arenas, festivais e eventos. WhatsApp e e-mail."
     },
     "material-contratante-np26.html": {
       "title": "Material para contratantes | Denys Jackson",
