@@ -97,7 +97,7 @@ function build(output = path.join(ROOT, '_site'), { production = process.argv.in
     // Publish only public assets. Git, dependencies, local APIs and backups stay out.
     fs.rmSync(path.join(output, 'prototipo'), { recursive: true, force: true });
     fs.mkdirSync(output, { recursive: true });
-    for (const name of ['admin', 'content', 'css', 'js', 'images', 'CNAME', 'robots.txt']) {
+    for (const name of ['content', 'css', 'js', 'images', 'CNAME', 'robots.txt']) {
         fs.cpSync(path.join(ROOT, name), path.join(output, name), { recursive: true, filter: p => !p.endsWith('.bak') });
     }
     const site = require('./build-home-prototype');
