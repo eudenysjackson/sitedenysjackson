@@ -44,7 +44,7 @@ function thumbnail(image) {
 function render(source, data) {
     const { about, gallery, shows, tribute, videos, site, social_proof } = data;
     let html = source;
-    html = fill(html, 'about-photo', about.main_photo ? `<img src="${url(about.main_photo)}" alt="Denys Jackson" class="w-full h-full object-cover" decoding="async">` : '');
+    html = fill(html, 'about-photo', about.main_photo ? `<img src="${url(about.main_photo)}" alt="Denys Jackson, artista tributo a Michael Jackson" class="w-full h-full object-cover" decoding="async">` : '');
     html = fill(html, 'about-bio', String(about.bio_pt || '').split('\n').filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join('\n'));
     for (const key of ['mission', 'objective', 'community']) html = fill(html, 'about-' + key, esc(about[key + '_pt']));
     const photos = gallery.photos.map(p => p.photo || p);
