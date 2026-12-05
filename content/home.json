@@ -286,9 +286,9 @@
       "es": "Nuevas fechas próximamente"
     },
     "agenda_follow": {
-      "pt": "Acompanhe nossas redes para saber das próximas apresentações.",
-      "en": "Follow our social channels for upcoming performances.",
-      "es": "Sigue nuestras redes para conocer las próximas presentaciones."
+      "pt": "Acompanhe nossas redes para saber das próximas apresentações de Na Ponta dos Pés, o show tributo a Michael Jackson. Para levar o espetáculo ao seu teatro, festival ou evento, fale com a produção.",
+      "en": "Follow our social channels for upcoming performances of Na Ponta dos Pés, the Michael Jackson tribute show. To bring the show to your theater, festival or event, contact the production team.",
+      "es": "Sigue nuestras redes para conocer las próximas presentaciones de Na Ponta dos Pés, el show tributo a Michael Jackson. Para llevar el espectáculo a tu teatro, festival o evento, habla con la producción."
     },
     "buy_ticket": {
       "pt": "Comprar ingresso",
@@ -925,7 +925,7 @@
     },
     "agenda.html": {
       "title": "Agenda de shows | Tributo a Michael Jackson | Denys Jackson",
-      "description": "Próximas apresentações de Na Ponta dos Pés, o show tributo a Michael Jackson de Denys Jackson: datas, locais e ingressos. Leve o show para a sua cidade."
+      "description": "Agenda de Na Ponta dos Pés, o show tributo a Michael Jackson com Denys Jackson, do Rio de Janeiro. Veja as próximas datas ou leve o show para a sua cidade."
     },
     "na-midia.html": {
       "title": "Denys Jackson na mídia | TV, rádio e jornais",
